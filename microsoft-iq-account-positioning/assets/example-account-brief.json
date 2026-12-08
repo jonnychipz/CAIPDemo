@@ -1,0 +1,1909 @@
+{
+ "kind": "microsoft-iq-account-brief",
+ "schemaVersion": 1,
+ "classification": "Microsoft Confidential",
+ "skill": "microsoft-iq-account-positioning",
+ "generated": "2026-11-30",
+ "run": {
+  "date": "2026-11-30",
+  "mode": "fixture",
+  "host": "Fictional example (no pull)",
+  "pulled": "2026-11-30T09:00:00",
+  "runtime": {
+   "mode": "fixture",
+   "auth": "none",
+   "calls": 0,
+   "seconds": 0
+  },
+  "period": {
+   "lastClosedMonth": "2026-10",
+   "lastClosedMonthName": "October 2026",
+   "fiscalYear": "FY27",
+   "window12": "Nov-25 to Oct-26",
+   "pipelineAsOf": "2026-11-27"
+  },
+  "sources": [
+   {
+    "key": "abp",
+    "name": "AzureBlueParadox",
+    "workspace": "BICOE_Prod_BICore_Azure03",
+    "collected": true,
+    "resolved": "synthetic fixture"
+   },
+   {
+    "key": "caip",
+    "name": "CAIP ACR & Pipeline",
+    "workspace": "Business Precision",
+    "collected": true,
+    "resolved": "synthetic fixture"
+   },
+   {
+    "key": "cs",
+    "name": "FY27 Copilot Studio E2E Pipeline",
+    "workspace": "BizApps Reporting",
+    "collected": true,
+    "resolved": "synthetic fixture"
+   },
+   {
+    "key": "cat",
+    "name": "Copilot Studio CAT",
+    "workspace": "Power CAT Team",
+    "collected": true,
+    "resolved": "synthetic fixture"
+   },
+   {
+    "key": "m365",
+    "name": "M365 Copilot",
+    "workspace": "Modern Work & Security Reporting",
+    "collected": true,
+    "resolved": "synthetic fixture"
+   },
+   {
+    "key": "adi",
+    "name": "Azure Data Insights",
+    "workspace": "HelixFabric-Insights",
+    "collected": true,
+    "resolved": "synthetic fixture"
+   },
+   {
+    "key": "macc",
+    "name": "MACC Finance",
+    "workspace": "MACC Finance",
+    "collected": true,
+    "resolved": "synthetic fixture"
+   },
+   {
+    "key": "aifd",
+    "name": "AI Foundry Dashboard",
+    "workspace": "Business Precision",
+    "collected": true,
+    "resolved": "synthetic fixture"
+   },
+   {
+    "key": "p360",
+    "name": "Power BI 360",
+    "workspace": "Power BI",
+    "collected": true,
+    "resolved": "synthetic fixture"
+   },
+   {
+    "key": "aiwf",
+    "name": "MSXI_AIWFUsageAndExcellence",
+    "workspace": "BICOE_Prod_BICore_AIBS",
+    "collected": true,
+    "resolved": "synthetic fixture"
+   },
+   {
+    "key": "rw",
+    "name": "MSXI_Remote_Work_GTM_FY27",
+    "workspace": "ABS LXP for Managed - Prod",
+    "collected": true,
+    "resolved": "synthetic fixture"
+   },
+   {
+    "key": "ghub",
+    "name": "GHCP and Dev Services Hub",
+    "workspace": "Business Precision",
+    "collected": true,
+    "resolved": "synthetic fixture"
+   }
+  ],
+  "workiq": {
+   "collected": true,
+   "window": {
+    "days": 90,
+    "from": "2026-09-01",
+    "to": "2026-11-30"
+   },
+   "host": "Copilot app (Work IQ tools)",
+   "calls": {
+    "ask": 4,
+    "search": 2,
+    "fetch": 6,
+    "retrieve": 1
+   },
+   "skipped": {
+    "sensitive": 1,
+    "unavailable": []
+   }
+  },
+  "warnings": []
+ },
+ "account": {
+  "name": "Contoso Health Plans",
+  "tpid": "1234567",
+  "ou": "US HLS",
+  "segment": "Strategic",
+  "industry": "Health",
+  "vertical": "Payor",
+  "territory": "USA.HLS.STR.GLOBALDS.01",
+  "resolvedFrom": "name",
+  "fictional": true,
+  "resolution": {
+   "query": "Contoso Health Plans",
+   "how": "name",
+   "otherMatches": 0
+  },
+  "msxAccounts": []
+ },
+ "usage": {
+  "services": [
+   {
+    "k": "github",
+    "n": "GitHub",
+    "c": "var(--gh)",
+    "metrics": [
+     {
+      "label": "GitHub Copilot seats",
+      "value": 430,
+      "display": "430",
+      "format": "n",
+      "collected": true,
+      "source": "GHCP and Dev Services Hub (Business Precision)",
+      "period": "October 2026"
+     },
+     {
+      "label": "GitHub Enterprise seats, licensed and metered",
+      "value": 1256,
+      "display": "1,256",
+      "format": "n",
+      "collected": true,
+      "source": "GHCP and Dev Services Hub (Business Precision)",
+      "period": "October 2026"
+     },
+     {
+      "label": "GitHub Copilot active users",
+      "value": 322,
+      "display": "322",
+      "format": "n",
+      "collected": true,
+      "source": "GHCP and Dev Services Hub (Business Precision)",
+      "period": "October 2026"
+     },
+     {
+      "label": "GitHub Copilot ACR, 12 months",
+      "value": 28807,
+      "display": "$29K",
+      "format": "$",
+      "collected": true,
+      "source": "CAIP ACR & Pipeline (Business Precision)",
+      "period": "Nov-25 to Oct-26"
+     }
+    ]
+   },
+   {
+    "k": "work",
+    "n": "Work IQ: Microsoft 365 Copilot and Cowork",
+    "iq": "work",
+    "metrics": [
+     {
+      "label": "Microsoft 365 Copilot paid seats",
+      "value": 4072,
+      "display": "4,072",
+      "format": "n",
+      "collected": true,
+      "source": "M365 Copilot (Modern Work & Security Reporting)",
+      "period": "latest in the source, pulled 2026-11-30"
+     },
+     {
+      "label": "Eligible seats",
+      "value": 12187,
+      "display": "12,187",
+      "format": "n",
+      "collected": true,
+      "source": "M365 Copilot (Modern Work & Security Reporting)",
+      "period": "latest in the source"
+     },
+     {
+      "label": "Penetration of eligible seats",
+      "value": 0.334,
+      "display": "33%",
+      "format": "%",
+      "collected": true,
+      "source": "M365 Copilot (Modern Work & Security Reporting)",
+      "period": "latest in the source"
+     },
+     {
+      "label": "Wall to wall",
+      "value": false,
+      "display": "No",
+      "format": "yn",
+      "collected": true,
+      "source": "M365 Copilot (Modern Work & Security Reporting)",
+      "period": "paid flag, or 80%+ of eligible"
+     },
+     {
+      "label": "Cowork credit users",
+      "value": null,
+      "display": "none on record",
+      "format": "n",
+      "collected": true,
+      "source": "M365 Copilot (Modern Work & Security Reporting)",
+      "period": "October 2026, month to date at the month end"
+     },
+     {
+      "label": "Cowork credits",
+      "value": null,
+      "display": "none on record",
+      "format": "n",
+      "collected": true,
+      "source": "M365 Copilot (Modern Work & Security Reporting)",
+      "period": "October 2026"
+     },
+     {
+      "label": "Microsoft 365 Copilot agent monthly users",
+      "value": 703,
+      "display": "703",
+      "format": "n",
+      "collected": true,
+      "source": "MSXI_Remote_Work_GTM_FY27 (ABS LXP for Managed - Prod)",
+      "period": "FY27 Modern Work position"
+     }
+    ]
+   },
+   {
+    "k": "fabric",
+    "n": "Fabric IQ: Power BI and the data estate",
+    "iq": "fabric",
+    "metrics": [
+     {
+      "label": "Power BI monthly users",
+      "value": 30754,
+      "display": "30,754",
+      "format": "n",
+      "collected": true,
+      "source": "Azure Data Insights (HelixFabric-Insights)",
+      "period": "last 28 days, pulled 2026-11-30"
+     },
+     {
+      "label": "Power BI users, year on year",
+      "value": 0.421,
+      "display": "42%",
+      "format": "%",
+      "collected": true,
+      "source": "Azure Data Insights (HelixFabric-Insights)",
+      "period": "year on year"
+     },
+     {
+      "label": "Talk to your data users",
+      "value": 604,
+      "display": "604",
+      "format": "n",
+      "collected": true,
+      "source": "Power BI 360 (Power BI)",
+      "period": "October 2026"
+     },
+     {
+      "label": "Share of Power BI users who talk to their data",
+      "value": 0.021719587184005178,
+      "display": "2.2%",
+      "format": "%",
+      "collected": true,
+      "source": "Power BI 360 (Power BI)",
+      "period": "October 2026"
+     },
+     {
+      "label": "Hindered: met Copilot in Power BI switched off",
+      "value": 1471,
+      "display": "1,471",
+      "format": "n",
+      "collected": true,
+      "source": "Power BI 360 (Power BI)",
+      "period": "October 2026"
+     },
+     {
+      "label": "Fabric ACR, 12 months",
+      "value": 621953,
+      "display": "$622K",
+      "format": "$",
+      "collected": true,
+      "source": "CAIP ACR & Pipeline (Business Precision)",
+      "period": "Nov-25 to Oct-26"
+     },
+     {
+      "label": "Azure Databricks ACR, 12 months",
+      "value": 0,
+      "display": "none on record",
+      "format": "$",
+      "collected": true,
+      "source": "CAIP ACR & Pipeline (Business Precision)",
+      "period": "Nov-25 to Oct-26"
+     }
+    ]
+   },
+   {
+    "k": "foundry",
+    "n": "Foundry IQ: knowledge and retrieval",
+    "iq": "foundry",
+    "metrics": [
+     {
+      "label": "Azure AI Search ACR, 12 months",
+      "value": 8410,
+      "display": "$8K",
+      "format": "$",
+      "collected": true,
+      "source": "CAIP ACR & Pipeline (Business Precision)",
+      "period": "Nov-25 to Oct-26"
+     },
+     {
+      "label": "SharePoint monthly active users",
+      "value": 9747,
+      "display": "9,747",
+      "format": "n",
+      "collected": true,
+      "source": "MSXI_AIWFUsageAndExcellence (BICOE_Prod_BICore_AIBS)",
+      "period": "latest in the source"
+     },
+     {
+      "label": "Tools & IQ Foundry pillar met",
+      "value": false,
+      "display": "No",
+      "format": "yn",
+      "collected": true,
+      "source": "AI Foundry Dashboard (Business Precision)",
+      "period": "October 2026"
+     }
+    ]
+   },
+   {
+    "k": "web",
+    "n": "Web IQ: web grounding",
+    "iq": "web",
+    "metrics": [
+     {
+      "label": "Web IQ ACR, 12 months",
+      "value": 183,
+      "display": "$183",
+      "format": "$",
+      "collected": true,
+      "source": "CAIP ACR & Pipeline (Business Precision)",
+      "period": "Nov-25 to Oct-26"
+     },
+     {
+      "label": "Grounding with Bing ACR, 12 months",
+      "value": 157,
+      "display": "$157",
+      "format": "$",
+      "collected": true,
+      "source": "CAIP ACR & Pipeline (Business Precision)",
+      "period": "Nov-25 to Oct-26"
+     }
+    ]
+   },
+   {
+    "k": "agents",
+    "n": "Agents: Microsoft Foundry and Copilot Studio",
+    "c": "var(--iqa)",
+    "metrics": [
+     {
+      "label": "Microsoft Foundry ACR, 12 months",
+      "value": 75133,
+      "display": "$75K",
+      "format": "$",
+      "collected": true,
+      "source": "CAIP ACR & Pipeline (Business Precision)",
+      "period": "Nov-25 to Oct-26"
+     },
+     {
+      "label": "Foundry builders (without the IQ meters), 12 months",
+      "value": 66382,
+      "display": "$66K",
+      "format": "$",
+      "collected": true,
+      "source": "CAIP ACR & Pipeline (Business Precision)",
+      "period": "Nov-25 to Oct-26"
+     },
+     {
+      "label": "Foundry adoption pillars met",
+      "value": "0 of 4, not yet acquired",
+      "display": "0 of 4, not yet acquired",
+      "format": "txt",
+      "collected": true,
+      "source": "AI Foundry Dashboard (Business Precision)",
+      "period": "October 2026"
+     },
+     {
+      "label": "Agent tokens",
+      "value": 0,
+      "display": "none on record",
+      "format": "k",
+      "collected": true,
+      "source": "AI Foundry Dashboard (Business Precision)",
+      "period": "October 2026"
+     },
+     {
+      "label": "Agent share of all Foundry tokens",
+      "value": 0.0,
+      "display": "none on record",
+      "format": "%",
+      "collected": true,
+      "source": "AI Foundry Dashboard (Business Precision)",
+      "period": "October 2026"
+     },
+     {
+      "label": "Copilot Studio ACR, 12 months",
+      "value": 0,
+      "display": "none on record",
+      "format": "$",
+      "collected": true,
+      "source": "FY27 Copilot Studio E2E Pipeline (BizApps Reporting)",
+      "period": "Nov-25 to Oct-26"
+     },
+     {
+      "label": "Copilot Studio credit packs",
+      "value": 0,
+      "display": "none on record",
+      "format": "n",
+      "collected": true,
+      "source": "FY27 Copilot Studio E2E Pipeline (BizApps Reporting)",
+      "period": "October 2026"
+     },
+     {
+      "label": "Copilot Studio messages, 28 days",
+      "value": null,
+      "display": "none on record",
+      "format": "k",
+      "collected": true,
+      "source": "Copilot Studio CAT (Power CAT Team)",
+      "period": "last 28 days"
+     },
+     {
+      "label": "Published Copilot Studio agents",
+      "value": null,
+      "display": "none on record",
+      "format": "n",
+      "collected": true,
+      "source": "Copilot Studio CAT (Power CAT Team)",
+      "period": "latest"
+     }
+    ]
+   },
+   {
+    "k": "pipeline",
+    "n": "IQ pipeline and commercial",
+    "c": "var(--brand)",
+    "metrics": [
+     {
+      "label": "Open IQ pipeline, FY27",
+      "value": 294893.0,
+      "display": "$295K",
+      "format": "$",
+      "collected": true,
+      "source": "CAIP ACR & Pipeline (Business Precision)",
+      "period": "FY27, milestones created to 2026-11-27"
+     },
+     {
+      "label": "Open IQ milestones",
+      "value": 2,
+      "display": "2",
+      "format": "n",
+      "collected": true,
+      "source": "CAIP ACR & Pipeline (Business Precision)",
+      "period": "FY27"
+     },
+     {
+      "label": "Open Foundry pipeline, FY27",
+      "value": 833497.0,
+      "display": "$833K",
+      "format": "$",
+      "collected": true,
+      "source": "CAIP ACR & Pipeline (Business Precision)",
+      "period": "FY27"
+     },
+     {
+      "label": "MACC",
+      "value": "In place, Enterprise Agreement, ends 2029-12",
+      "display": "In place, Enterprise Agreement, ends 2029-12",
+      "format": "txt",
+      "collected": true,
+      "source": "MACC Finance (MACC Finance)",
+      "period": "latest MACC month"
+     },
+     {
+      "label": "Microsoft IQ sales programs",
+      "value": null,
+      "display": "not collected",
+      "format": "txt",
+      "collected": false,
+      "source": "MSX (Dynamics 365 Sales)",
+      "period": "not read",
+      "why": "Not read: run programs in the Copilot app (Cowork has no MSX reader)."
+     }
+    ]
+   }
+  ],
+  "monthly": {
+   "months": [
+    "May 26",
+    "Jun 26",
+    "Jul 26",
+    "Aug 26",
+    "Sep 26",
+    "Oct 26"
+   ],
+   "series": [
+    {
+     "name": "Fabric ACR",
+     "unit": "$",
+     "source": "CAIP ACR & Pipeline (Business Precision)",
+     "values": [
+      53502,
+      50785,
+      51406,
+      56967,
+      56865,
+      56022
+     ]
+    },
+    {
+     "name": "Microsoft Foundry ACR",
+     "unit": "$",
+     "source": "CAIP ACR & Pipeline (Business Precision)",
+     "values": [
+      6328,
+      6634,
+      6478,
+      6945,
+      6665,
+      7003
+     ]
+    },
+    {
+     "name": "Azure AI Search ACR",
+     "unit": "$",
+     "source": "CAIP ACR & Pipeline (Business Precision)",
+     "values": [
+      742,
+      680,
+      691,
+      785,
+      732,
+      811
+     ]
+    },
+    {
+     "name": "Web IQ ACR",
+     "unit": "$",
+     "source": "CAIP ACR & Pipeline (Business Precision)",
+     "values": [
+      15,
+      16,
+      18,
+      17,
+      17,
+      19
+     ]
+    },
+    {
+     "name": "Grounding with Bing ACR",
+     "unit": "$",
+     "source": "CAIP ACR & Pipeline (Business Precision)",
+     "values": [
+      13,
+      14,
+      13,
+      14,
+      14,
+      14
+     ]
+    },
+    {
+     "name": "GitHub Copilot ACR",
+     "unit": "$",
+     "source": "CAIP ACR & Pipeline (Business Precision)",
+     "values": [
+      2512,
+      2594,
+      2491,
+      2648,
+      2708,
+      2751
+     ]
+    }
+   ]
+  }
+ },
+ "positioning": {
+  "archetype": {
+   "key": "D",
+   "name": "Fabric IQ-led",
+   "short": "Fabric IQ-led",
+   "color": "#0F7B6C",
+   "rule": "Power BI at scale, or Fabric or Azure Databricks at the high bar; Copilot below the high bar.",
+   "why": "The business meaning is already modeled. Fabric IQ turns it into context every agent can use, under the security the models already carry.",
+   "lead": "Your semantic models already define how the business runs. Fabric IQ gives every agent that meaning, as the person asking.",
+   "steps": [
+    "Start with the semantic model leaders trust most: Copilot answers from it today (semantic models in Fabric IQ are generally available).",
+    "Follow the data path on the account (Power BI on the lakehouse, Databricks first, Fabric first or Power BI first).",
+    "Ground a Fabric data agent or a Foundry agent on the same model, with row-level and object-level security enforced on every call.",
+    "Where operations need entities, relationships and actions, introduce the ontology, and say it is in preview.",
+    "Add Work IQ for who is involved and Web IQ for what is changing outside: one shared picture."
+   ],
+   "watch": [
+    "Ontologies are in preview: never claim GA.",
+    "Never position against Azure Databricks: it is a first-party service and a partner."
+   ]
+  },
+  "tier": 3,
+  "tierText": "one layer high",
+  "entryIq": "fabric",
+  "entryName": "Fabric IQ",
+  "entryQuestion": "What is the business impact?",
+  "entrySay": "Your semantic models already define how the business runs. Fabric IQ gives every agent that meaning, answering as the person asking.",
+  "entryHow": "archetype",
+  "entryNote": "",
+  "opener": "Your people already run the business on Power BI (30,754 monthly users) and work in Copilot (4,072 seats). Your semantic models already define how the business runs. Fabric IQ gives every agent that meaning, as the person asking.",
+  "layers": [
+   {
+    "layer": "W",
+    "name": "Work IQ",
+    "iq": "work",
+    "represents": "How your people work",
+    "level": "em",
+    "evidence": [
+     "4,072 paid Microsoft 365 Copilot seats of 12,187 eligible (33%)"
+    ],
+    "next": "High at 10,000 seats or wall to wall (80% of eligible): 5,928 seats to go"
+   },
+   {
+    "layer": "B",
+    "name": "Fabric IQ",
+    "iq": "fabric",
+    "represents": "The state of the business",
+    "level": "hi",
+    "evidence": [
+     "30,754 Power BI monthly users",
+     "Fabric $622K over 12 months"
+    ],
+    "next": "At the high bar"
+   },
+   {
+    "layer": "K",
+    "name": "Foundry IQ",
+    "iq": "foundry",
+    "represents": "Institutional knowledge",
+    "level": "no",
+    "evidence": [
+     "Azure AI Search $8K over 12 months"
+    ],
+    "next": "Emerging at $10K of Azure AI Search, or the Tools & IQ Foundry pillar"
+   },
+   {
+    "layer": "X",
+    "name": "Web IQ",
+    "iq": "web",
+    "represents": "The real world",
+    "level": "no",
+    "evidence": [
+     "Web IQ and Grounding with Bing $340 over 12 months"
+    ],
+    "next": "Emerging at $1K over 12 months"
+   },
+   {
+    "layer": "A",
+    "name": "Agent builders",
+    "iq": "foundry",
+    "represents": "Who consumes the IQs",
+    "level": "em",
+    "evidence": [
+     "Foundry builders $66K over 12 months"
+    ],
+    "next": "High at $250K of Foundry builders, Copilot Studio at scale ($25K, 20 packs, 100,000 messages in 28 days or 1,000 published agents), or 5M agent tokens with a 5% share"
+   }
+  ],
+  "overlays": [
+   {
+    "k": "dev",
+    "name": "Developers",
+    "d": "GitHub Copilot runs here: the product engineering agent (Foundry IQ, Work IQ and GitHub Copilot) works from current specifications, code context, decisions and team standards. Ontologies in GitHub Copilot are in preview."
+   },
+   {
+    "k": "pipe",
+    "name": "IQ pipeline in flight",
+    "d": "IQ milestones are already open on the account: protect and commit them before opening new ones."
+   }
+  ],
+  "dataPath": {
+   "t": "Fabric first",
+   "lead": "OneLake is already the estate: build Fabric IQ on their semantic models",
+   "d": "Semantic models carry the measures and row-level security. Ground agents on them, and add the ontology where operations need entities and actions (preview).",
+   "k": "fab"
+  },
+  "usagePlays": [
+   {
+    "k": "ttd",
+    "name": "Turn on talk to your data",
+    "line": "Turn on talk to your data: 30,754 Power BI users and Copilot at scale, few people talk to their data yet (1,471 hindered last month: a switch is off)."
+   },
+   {
+    "k": "ghiq",
+    "name": "Bring the IQs into GitHub",
+    "line": "Bring the IQs into GitHub: 430 GitHub Copilot and 1,256 Enterprise seats, with Copilot and Power BI at scale."
+   }
+  ],
+  "frontierPlays": [
+   {
+    "k": "workshop",
+    "name": "Technical Workshop",
+    "when": "Every archetype from Compound IQ to Emerging",
+    "d": "End to end, or the module that matches the entry IQ: work context, business context or knowledge integration."
+   },
+   {
+    "k": "caf",
+    "name": "Cloud Accelerate Factory",
+    "when": "A pre-defined agent scenario is ready (IQ-ready, Work IQ-led, Fabric IQ-led, Foundry IQ-led)",
+    "d": "Zero-cost deployment assistance to reach production faster. Nominate in Sales Agent or FAFA."
+   },
+   {
+    "k": "credits",
+    "name": "Agent credits (33%, up to $500K)",
+    "when": "Pro developers build on Foundry ($50K+ of Foundry builder ACR) or Foundry pipeline of $50K+",
+    "d": "Credits on incremental eligible agent spend: Foundry Models (excluding Anthropic), Foundry Tools and GitHub."
+   },
+   {
+    "k": "flex",
+    "name": "AI Flex Plan",
+    "when": "Two or more eligible AI workloads run (Foundry, Copilot Credits, GitHub)",
+    "d": "One commitment across Foundry, Copilot Credits, GitHub AI, Security and Microsoft IQ; path set by the MACC."
+   }
+  ],
+  "patterns": [
+   {
+    "k": "why",
+    "name": "The number and the why behind it",
+    "iqs": [
+     "fabric",
+     "foundry",
+     "work"
+    ],
+    "why": "30,754 Power BI users and 9,747 SharePoint users: the numbers and the documents behind them are both in use.",
+    "line": "Power BI and Copilot answer what happened from the semantic model; Foundry IQ adds why, from the documents behind it (contracts, procedures, inspection and incident reports), with each user’s access. One answer, both sources, cited.",
+    "useCase": "Ask about a KPI in Copilot and get the number from the semantic model with the reasons from the documents behind it",
+    "how": [
+     "Start where talk to your data is on: Copilot answers from the semantic models leaders trust.",
+     "Build a Foundry IQ knowledge base on the SharePoint libraries that explain the numbers.",
+     "Put both behind one agent: a Copilot Studio agent with the Fabric data agent and the knowledge base, a Foundry agent with both as tools, or one knowledge base that combines the documents and the Fabric data agent (preview).",
+     "Measure on their own questions: answer quality, citations and time to an answer."
+    ],
+    "where": [
+     "Microsoft 365 Copilot",
+     "Copilot Studio",
+     "Microsoft Foundry"
+    ],
+    "status": "Fabric IQ in Microsoft 365 Copilot Chat and Cowork: GA. Fabric data agents: GA (in Copilot Studio: GA; in Microsoft Copilot: coming). Foundry IQ SharePoint (indexed) source: GA. A Fabric data agent as a Foundry IQ knowledge source: preview.",
+    "say": "Ask about a number and get the reason behind it in the same answer: the figure from the reports you already trust, the explanation from your own documents, and each person sees only what they already have access to.",
+    "ask": "Which KPI do your leaders ask about most, and where do the documents that explain it live?"
+   },
+   {
+    "k": "meaning",
+    "name": "One business meaning for every agent",
+    "iqs": [
+     "fabric",
+     "foundry"
+    ],
+    "why": "Fabric $622K over 12 months: give every agent the same business meaning.",
+    "line": "Fabric data agents answer from the same semantic models as the reports, and Foundry agents and Copilot Studio reuse them, so every agent counts revenue, margin or downtime the same way. The ontology (preview) adds entities, relationships and actions across systems; OneLake mirroring and shortcuts bring the other platforms in, alongside them.",
+    "useCase": "Agents that use the same definitions as the reports leaders trust",
+    "how": [
+     "Pick the semantic model behind the most-used reports.",
+     "Publish a Fabric data agent on it and call it from Copilot Studio and a Foundry agent.",
+     "Mirror or shortcut the other platforms into OneLake instead of copying them.",
+     "Introduce the ontology where operations need entities and actions, and say it is in preview."
+    ],
+    "where": [
+     "Microsoft Fabric",
+     "Microsoft Foundry",
+     "Copilot Studio"
+    ],
+    "status": "Semantic models and Fabric data agents: GA (a data agent takes up to five sources, ontologies and Microsoft Graph included). Ontologies and the ontology MCP server: preview. OneLake shortcuts and mirrored items as Foundry IQ sources: preview.",
+    "say": "Every assistant uses the same definitions as the reports your leaders trust, so the answers agree.",
+    "ask": "Which numbers do different teams define differently today?"
+   },
+   {
+    "k": "meeting",
+    "name": "From the meeting to the metric",
+    "iqs": [
+     "work",
+     "fabric"
+    ],
+    "why": "4,072 Microsoft 365 Copilot seats and 30,754 Power BI users: decisions happen in meetings, on numbers from the semantic models.",
+    "line": "Work IQ knows the meeting, the people and what was decided; Fabric IQ brings the latest governed number. Copilot prepares the review with both, and Cowork carries the follow-ups.",
+    "useCase": "Business reviews prepared from the latest KPIs and the decisions already made",
+    "how": [
+     "Pick one recurring review: an executive business review or a weekly operations call.",
+     "Approve the semantic model behind its KPIs for Copilot and add descriptions.",
+     "Prepare the review in Copilot from the meeting history (Work IQ) and the KPIs (Fabric IQ); let Cowork run the follow-ups.",
+     "Capture the review as a business plugin, so every team prepares it the same way."
+    ],
+    "where": [
+     "Microsoft 365 Copilot",
+     "Copilot Cowork",
+     "Teams"
+    ],
+    "status": "Fabric IQ in Microsoft 365 Copilot Chat and Cowork: GA. Power BI semantic models in Microsoft Copilot: GA. Business plugins are new at Ignite (Frontier program): do not quote a release state.",
+    "say": "Walk into every review with the latest numbers and what was decided last time, prepared for you, with the follow-ups already assigned.",
+    "ask": "Which recurring review takes your teams the most preparation today?"
+   }
+  ],
+  "otherIqs": [
+   {
+    "iq": "work",
+    "name": "Work IQ",
+    "adds": "Adds who owns the metric, the meeting where it is discussed and the follow-up in Teams and Outlook: the number reaches the people who act on it."
+   },
+   {
+    "iq": "foundry",
+    "name": "Foundry IQ",
+    "adds": "Adds the documents behind the number (contracts, procedures, incident reports): the why behind the what."
+   },
+   {
+    "iq": "web",
+    "name": "Web IQ",
+    "adds": "Adds the outside signal that moves the number: prices, regulations, demand."
+   }
+  ],
+  "motions": {
+   "line": "Fabric Go Big builds the foundation, Go Big wins the workload, AI Flex Plan wins the commitment.",
+   "sequence": [
+    "fgb",
+    "gb",
+    "flex"
+   ],
+   "fgb": "fit",
+   "flexWorkloads": [
+    "Foundry",
+    "GitHub"
+   ],
+   "path": {
+    "t": "Mid-term MACC on EA",
+    "s": "EA mid-term: commit to AI through a Pre-Purchase Plan now, then AI Flex Plan at the renewal",
+    "k": "midterm"
+   },
+   "items": [
+    {
+     "k": "fgb",
+     "name": "Fabric Go Big",
+     "line": "Builds the data foundation: OneLake and Fabric, with Fabric IQ on top.",
+     "why": "Fits Fabric Go Big: Fabric $622K over 12 months and 30,754 Power BI users",
+     "levers": [
+      {
+       "t": "Corp ECIF and ACO (Frontier workloads)",
+       "v": "$500K+ ACR",
+       "d": "Post-sales projects over $500K ACR where at least 60% of first-year ACR comes from Frontier workloads: Databases, Fabric, Foundry and GitHub. Below that mix, local Field ECIF."
+      },
+      {
+       "t": "Field ECIF and ACO",
+       "v": "All sizes",
+       "d": "Pre-sales for every Azure workload and size; post-sales for the other workloads over $500K ACR. Conditional, service-specific and time-based ACO (CACO, SS-CACO, TACO) accelerate MCA-E consumption."
+      },
+      {
+       "t": "Partner-nominated",
+       "v": "$5K to $500K",
+       "d": "Below the large-deal threshold: pre-sales about $50K to $500K, post-sales $5K to $500K (a smaller ceiling for SMB)."
+      },
+      {
+       "t": "Migration ECIF",
+       "v": "Up to $500K",
+       "d": "ECIF up to $500K at 5:1 ROI for P to F, Synapse to Fabric and ADF to Fabric (FY27 recap, Oct 2026)."
+      },
+      {
+       "t": "Cloud Accelerate Factory and Migration Factory",
+       "v": "No cost",
+       "d": "Microsoft-funded delivery for committed, deployment-ready projects. Nominate P to F to Migration Factory at aka.ms/cmf in MCEM stages 1 to 3; engage Factory before the ECIF request where a dedicated pool migrates."
+      },
+      {
+       "t": "Fabric 50% Challenge (pilot)",
+       "v": "50% or less",
+       "d": "Up to 20 nominated customers: MCA or MCA-E with a MACC, $1M+ ACR and F64 or larger. Targets the tools moved to Fabric at 50% or less of today’s cost, with migration and dual run co-funded. Approval first."
+      }
+     ]
+    },
+    {
+     "k": "gb",
+     "name": "Foundry Go Big",
+     "line": "Wins the agent workload: frontier models and agents on Foundry, grounded in Foundry IQ.",
+     "why": "Foundry Go Big candidate: Foundry $75K over 12 months and $833K of Foundry pipeline open",
+     "levers": [
+      {
+       "t": "PAYGO empowerment on GPT-5 and GPT-6",
+       "v": "Up to 25%",
+       "d": "Customers with an active MACC of $1M+ a year; 20% without a MACC. Net-new workloads on eligible models (aka.ms/AOAIEmpowerment). Authorization Blue."
+      },
+      {
+       "t": "PTU reservations",
+       "v": "Up to 10%",
+       "d": "10% on 1-month and 5% on 12-month reservations; Global, Data Zone and Regional. For steady, latency-sensitive volume. PTU draws down before an AI Flex Plan."
+      },
+      {
+       "t": "Agent Build credits (Service Specific CACO)",
+       "v": "33%",
+       "d": "33% credits on incremental eligible ACR, up to $500K, at 3:1 ROI on first-year incremental ACR. Foundry and GitHub. Request through Frontier Accelerate for Azure."
+      },
+      {
+       "t": "Factory delivery and Agents EDE",
+       "v": "18% | 25%",
+       "d": "Cloud Accelerate Factory: no-cost, hands-on delivery for eligible, approved scope (build and test agents, reference architectures, hand over for UAT). Agents EDE (paid Unified): 18% single year, 25% multi year, to reach production."
+      }
+     ]
+    },
+    {
+     "k": "flex",
+     "name": "AI Flex Plan",
+     "line": "Wins the commitment: one plan across Foundry, Copilot Credits, GitHub AI, Security and Microsoft IQ.",
+     "why": "AI Flex Plan fit: Foundry and GitHub run together (path: Mid-term MACC on EA)",
+     "levers": [
+      {
+       "t": "Mid-term MACC on EA",
+       "v": "",
+       "d": "Do not disrupt the MACC: commit to AI through a Pre-Purchase Plan now, then move to MCA-E and AI Flex Plan at renewal."
+      }
+     ]
+    }
+   ],
+   "asOf": "30 Nov 2026",
+   "internal": "Internal only. Terms change: confirm current terms in EmpGuide or with your CE and Deal Desk before you quote.",
+   "stale": false
+  },
+  "pipeline": {
+   "state": "flight",
+   "stateName": "IQ pipeline in flight",
+   "case": "protect",
+   "caseName": "Protect",
+   "caseText": "IQ pipeline in flight: commit the rest, clear the blockers and keep usage current.",
+   "open": 294893.0,
+   "committed": 0,
+   "blocked": 1,
+   "milestones": [
+    {
+     "id": "7-6C7E348F5F",
+     "name": "Regulatory change watch for compliance (fictional)",
+     "workload": "Grounding with Bing",
+     "iq": "web",
+     "status": "On Track",
+     "commitment": "Uncommitted",
+     "fy": 185259,
+     "month": "2027-05",
+     "stage": "Stage 2 Inspire & Design",
+     "link": ""
+    },
+    {
+     "id": "7-E7D59C3300",
+     "name": "Benefit knowledge base for complex case advocacy (fictional)",
+     "workload": "Azure AI Search",
+     "iq": "foundry",
+     "status": "Blocked",
+     "commitment": "Uncommitted",
+     "fy": 109634,
+     "month": "2027-04",
+     "stage": "Stage 1 Listen & Consult",
+     "link": ""
+    }
+   ],
+   "asOf": "2026-11-27",
+   "note": "IQ pipeline is the Foundry, Fabric and Databricks milestones whose workload names an IQ layer (the IQ map of microsoft-iq-account-positioning). Work IQ milestones sit with Modern Work, outside CAIP, so they are not counted."
+  },
+  "engagement": {
+   "module": "business context",
+   "path": "Technical Workshop module for business context (shared business meaning), then Validate on their semantic model.",
+   "workshop": "Technical Workshop: end to end, or modules for work context, business context or knowledge integration. It designs an integrated Microsoft IQ solution with the customer’s technical team and moves to a proof of concept.",
+   "stages": [
+    {
+     "k": "Demonstrate",
+     "s": "PoC",
+     "d": "Show the value with simulated data."
+    },
+    {
+     "k": "Validate",
+     "s": "Pilot",
+     "d": "Real sample output on their data, in their environment or a Microsoft one. A snapshot, no live integration."
+    },
+    {
+     "k": "Scale",
+     "s": "Production",
+     "d": "Real-time integration with their systems, a functional implementation in production."
+    }
+   ],
+   "phases": [
+    "Discover the business question, users, current workflow, authoritative sources and risk profile.",
+    "Curate a focused business plugin with a named owner, approved sources, skills and expected questions.",
+    "Connect only the IQs and connectors the first scenario needs.",
+    "Test quality, permissions, provenance, cost, latency and failure modes with representative users.",
+    "Publish to a controlled audience with change-management guidance, and publish proven skills.",
+    "Operate and improve: monitor usage, quality, freshness, cost and policy signals; evaluate and re-tune.",
+    "Scale with more teams, reusable skills and additional agent surfaces."
+   ],
+   "frontierPublic": ""
+  },
+  "nextSteps": [
+   "1 IQ milestone blocked ($110K in FY27): clear the blocker first.",
+   "Lead with Fabric IQ: 30,754 people use Power BI every month, Fabric runs at $622K over 12 months. Start with the semantic model leaders trust most: Copilot answers from it today.",
+   "Data path: Fabric first (30,754 monthly Power BI users, Fabric $622K a year). OneLake is already the estate: build Fabric IQ on their semantic models.",
+   "GitHub Copilot runs at $29K over 12 months: position the product engineering agent on Foundry IQ and Work IQ, working from current specifications, code context and team standards.",
+   "Protect the IQ pipeline in flight: $295K still to land in FY27 on 2 open IQ milestones ($0 committed). Commit the rest and keep usage current in MSX.",
+   "Fund it: one AI Flex Plan across Foundry and GitHub (Mid-term MACC on EA), agent credits on new Foundry spend (Foundry builders $66K over 12 months) and the Cloud Accelerate Factory for the first predefined agent scenario."
+  ],
+  "discovery": [
+   {
+    "id": "trust1",
+    "group": "Accuracy and trust",
+    "q": "As your AI usage scales and data grows, how are you ensuring your agents stay accurate?"
+   },
+   {
+    "id": "reuse3",
+    "group": "Reuse, speed and cost",
+    "q": "Where do you see duplication and rework slowing down your AI solutions from reaching production at scale?"
+   },
+   {
+    "id": "ctx3",
+    "group": "Business context",
+    "q": "Where are your teams still rebuilding the same AI capabilities, and what is preventing reuse of context across projects?"
+   },
+   {
+    "id": "pattern-why",
+    "group": "IQ pattern: The number and the why behind it",
+    "q": "Which KPI do your leaders ask about most, and where do the documents that explain it live?"
+   },
+   {
+    "id": "pattern-meaning",
+    "group": "IQ pattern: One business meaning for every agent",
+    "q": "Which numbers do different teams define differently today?"
+   },
+   {
+    "id": "pattern-meeting",
+    "group": "IQ pattern: From the meeting to the metric",
+    "q": "Which recurring review takes your teams the most preparation today?"
+   }
+  ],
+  "listenFor": [
+   "Teams starting from scratch for each agent",
+   "Repeated integrations, grounding and RAG rebuilds",
+   "Inconsistent or generic answers, accuracy checks before anything ships",
+   "Pilots blocked by identity, security or compliance",
+   "Token costs rising",
+   "Agent sprawl, or no view of which agents create value"
+  ],
+  "objections": [
+   {
+    "k": "diy",
+    "hear": "“We can build this ourselves with Graph, search, vector databases and custom RAG.”",
+    "say": "You can assemble the components, but you then own context assembly, permissions, identity, retrieval planning, source governance, skill distribution, lifecycle, evaluation, hosting and ongoing adaptation for every agent. The value is governed, reusable intelligence and a path to production, not another search endpoint."
+   },
+   {
+    "k": "md",
+    "hear": "“Why not keep one markdown file and point every agent at it?”",
+    "say": "That works for a small team and is a useful starting pattern. At enterprise scale you also need inheritance, permissions, endorsement, labels, source references, versioning, audit, conflict management and lifecycle controls. Business plugins keep the simplicity and add enterprise governance."
+   },
+   {
+    "k": "lockin",
+    "hear": "“Is this a Microsoft lock-in strategy?”",
+    "say": "It is open by design: model-diverse, framework-agnostic, connected to hundreds of third-party sources and reaching third-party assistants. Be transparent that identity, governance and commercial behavior depend on the products used."
+   },
+   {
+    "k": "separate",
+    "hear": "“Why should we trust Microsoft to unify products that still feel separate?”",
+    "say": "Acknowledge it: the products have distinct experiences and commercial models today, and that does not change overnight. Show what works now, name what is in preview and describe the direction separately."
+   },
+   {
+    "k": "cost",
+    "hear": "“Will this increase Fabric capacity or token costs?”",
+    "say": "It can add retrieval, indexing, evaluation, agent and application consumption, while reducing duplicated pipelines and unnecessary context. Model the workload with budgets and telemetry. Never promise lower total cost without a measured scenario."
+   },
+   {
+    "k": "google",
+    "hear": "“Google already has one agent platform.”",
+    "say": "Google fetches work context through connectors, which copy data into Google Cloud or send queries across with broad tenant consent. Microsoft grounds every agent in how the company actually works (the Microsoft 365 work graph, Fabric data and ontologies, line-of-business systems and connectors), captured once and reused with Entra identity, Purview permissions and Agent 365 governance already attached."
+   }
+  ],
+  "priority": {
+   "shown": false,
+   "why": "Priority in the propensity view is a percentile within one page of accounts (an OU or a team). One account has no peers, so this brief shows the IQ depth, each layer against its bars and the IQ pipeline case instead."
+  },
+  "hub": {
+   "kind": "industry",
+   "org": "Caldova Health",
+   "title": "Authorization Command Center",
+   "line": "Prior authorizations at risk before scheduled procedures",
+   "url": "https://aka.ms/IQExperienceHub#/explore/iq-caldova-health"
+  }
+ },
+ "workiq": {
+  "collected": true,
+  "summary": "Over the last 90 days you met Contoso Health Plans’ operations, claims, data, care management and provider network leaders. One thread runs through them: member and claim questions that need the semantic models and the people’s work together. Complex post-care claim cases are the first priority; Copilot in Power BI waits on a governance review, and the Fabric capacity decision is due in January.",
+  "timeline": [
+   {
+    "id": "t1",
+    "date": "2026-09-16",
+    "kind": "meeting",
+    "title": "Member experience review: complex claim cases",
+    "what": "Megan Bowen asked how advocates could resolve complex post-care claim cases without chasing five systems; the cases that age past thirty days drive most complaints.",
+    "who": [
+     "Megan Bowen",
+     "Isaiah Langer",
+     "Adele Vance",
+     "you"
+    ]
+   },
+   {
+    "id": "t2",
+    "date": "2026-10-01",
+    "kind": "mail",
+    "title": "Follow-up: claim denial reasons in Copilot",
+    "what": "Isaiah Langer asked whether Copilot could explain denial reasons from the claims semantic model; Lee Gu confirmed Copilot in Power BI stays off until a governance review closes, and agreed a pilot with the claims analytics team.",
+    "who": [
+     "Isaiah Langer",
+     "Lee Gu",
+     "you"
+    ]
+   },
+   {
+    "id": "t3",
+    "date": "2026-10-22",
+    "kind": "meeting",
+    "title": "Care management: care gap outreach",
+    "what": "Patti Fernandez described outreach lists built by hand each month from claims and care plans, and asked for help prioritizing members.",
+    "who": [
+     "Patti Fernandez",
+     "you"
+    ]
+   },
+   {
+    "id": "t4",
+    "date": "2026-11-05",
+    "kind": "chat",
+    "title": "Teams thread: provider directory accuracy",
+    "what": "Diego Siciliani wants provider directory changes caught before members call; provider data arrives from many sources.",
+    "who": [
+     "Diego Siciliani",
+     "you"
+    ]
+   },
+   {
+    "id": "t5",
+    "date": "2026-11-18",
+    "kind": "meeting",
+    "title": "Planning the case desk walkthrough",
+    "what": "The account team agreed to show an agentic case desk for complex claim cases to the member experience leaders in December. The claims platform developers are piloting GitHub Copilot.",
+    "who": [
+     "Megan Bowen",
+     "Adele Vance",
+     "you"
+    ]
+   },
+   {
+    "id": "t6",
+    "date": "2026-11-24",
+    "kind": "mail",
+    "title": "Fabric capacity: decision timing",
+    "what": "Nestor Wilke confirmed that the Fabric capacity decision is due by the end of January.",
+    "who": [
+     "Nestor Wilke",
+     "you"
+    ]
+   }
+  ],
+  "asks": [
+   {
+    "text": "Show advocates resolving a complex post-care claim case from start to finish",
+    "from": "Megan Bowen",
+    "date": "2026-09-16"
+   },
+   {
+    "text": "Explain claim denial reasons from the claims semantic model",
+    "from": "Isaiah Langer",
+    "date": "2026-10-01"
+   },
+   {
+    "text": "A plan to turn on Copilot in Power BI with the controls the data team needs",
+    "from": "Lee Gu",
+    "date": "2026-10-01"
+   }
+  ],
+  "decisions": [
+   {
+    "text": "Pilot Copilot in Power BI with the claims analytics team first",
+    "date": "2026-10-01"
+   },
+   {
+    "text": "Show the case desk walkthrough to the member experience leaders in December",
+    "date": "2026-11-18"
+   }
+  ],
+  "stakeholders": [
+   {
+    "name": "Megan Bowen",
+    "role": "Chief Operating Officer",
+    "org": "customer",
+    "lastTouch": "2026-11-18",
+    "notes": "Executive sponsor; owns the member experience goals."
+   },
+   {
+    "name": "Isaiah Langer",
+    "role": "VP Claims",
+    "org": "customer",
+    "lastTouch": "2026-10-01",
+    "notes": "Wants denial reasons explained in plain words."
+   },
+   {
+    "name": "Lee Gu",
+    "role": "Director, Data and Analytics",
+    "org": "customer",
+    "lastTouch": "2026-10-01",
+    "notes": "Owns the semantic models and the Copilot in Power BI governance review."
+   },
+   {
+    "name": "Patti Fernandez",
+    "role": "Director, Care Management",
+    "org": "customer",
+    "lastTouch": "2026-10-22",
+    "notes": "Runs the care gap outreach."
+   },
+   {
+    "name": "Diego Siciliani",
+    "role": "VP Provider Network",
+    "org": "customer",
+    "lastTouch": "2026-11-05",
+    "notes": "Owns provider directory accuracy."
+   },
+   {
+    "name": "Nestor Wilke",
+    "role": "Procurement Manager",
+    "org": "customer",
+    "lastTouch": "2026-11-24",
+    "notes": "Runs the Fabric capacity decision."
+   },
+   {
+    "name": "Adele Vance",
+    "role": "Solution Engineer, Data and AI",
+    "org": "microsoft",
+    "lastTouch": "2026-11-18",
+    "notes": "Ran the Fabric session in September."
+   }
+  ],
+  "documents": [
+   {
+    "id": "d1",
+    "title": "Complex case backlog review (sample)",
+    "date": "2026-09-16",
+    "why": "The aging cases an agentic case desk would work first."
+   },
+   {
+    "id": "d2",
+    "title": "Claims semantic model notes",
+    "date": "2026-10-01",
+    "why": "The definitions a denial-reasons agent must use."
+   },
+   {
+    "id": "d3",
+    "title": "Provider directory change log template",
+    "date": "2026-11-05",
+    "why": "How directory changes are tracked today."
+   }
+  ],
+  "followUps": [
+   {
+    "text": "Send the Copilot in Power BI governance checklist to Lee Gu",
+    "owner": "you",
+    "due": "2026-12-05",
+    "status": "open"
+   },
+   {
+    "text": "Prepare the case desk walkthrough for the December review",
+    "owner": "Adele Vance",
+    "due": "2026-12-10",
+    "status": "open"
+   },
+   {
+    "text": "Book the Technical Workshop (business context module) with Megan Bowen’s team",
+    "owner": "you",
+    "due": "2026-12-12",
+    "status": "open"
+   }
+  ],
+  "positioned": [
+   {
+    "what": "Copilot answering from a semantic model",
+    "when": "2026-09-16",
+    "reaction": "Well received; blocked by the Power BI tenant setting."
+   },
+   {
+    "what": "GitHub Copilot for the claims platform developers",
+    "when": "2026-11-18",
+    "reaction": "Pilot under way."
+   }
+  ]
+ },
+ "handoff": {
+  "useCases": [
+   {
+    "name": "Resolving complex post-care claim cases",
+    "department": "Member Services and Advocacy",
+    "why": "Megan Bowen asked for advocates to resolve complex post-care claim cases without chasing five systems, the backlog review shows the cases that age, and the December walkthrough gives it a stage.",
+    "evidence": [
+     {
+      "ref": "t1",
+      "kind": "meeting",
+      "title": "Member experience review: complex claim cases",
+      "date": "2026-09-16",
+      "link": ""
+     },
+     {
+      "ref": "d1",
+      "kind": "document",
+      "title": "Complex case backlog review (sample)",
+      "date": "2026-09-16",
+      "link": ""
+     },
+     {
+      "ref": "t5",
+      "kind": "meeting",
+      "title": "Planning the case desk walkthrough",
+      "date": "2026-11-18",
+      "link": ""
+     }
+    ],
+    "entryIq": "fabric",
+    "iqs": [
+     "fabric",
+     "work",
+     "foundry",
+     "web"
+    ],
+    "pattern": "plugins",
+    "agents": [
+     {
+      "name": "Case Resolution Planner",
+      "job": "Ranks the open cases, reads the claim and plans the work.",
+      "runtime": "prompt",
+      "iqs": [
+       "fabric",
+       "work"
+      ],
+      "sources": [
+       "Claims and cases semantic model",
+       "Advocates’ work context"
+      ],
+      "approval": ""
+     },
+     {
+      "name": "Benefit Rules Analyst",
+      "job": "Checks the plan’s benefit rules and the public rules that apply.",
+      "runtime": "prompt",
+      "iqs": [
+       "foundry",
+       "web",
+       "fabric"
+      ],
+      "sources": [
+       "Benefit documents (a Foundry IQ knowledge base)",
+       "Web IQ"
+      ],
+      "approval": ""
+     },
+     {
+      "name": "Advocate Liaison",
+      "job": "Keeps the member and the advocate team informed in Teams.",
+      "runtime": "copilot-studio",
+      "iqs": [
+       "work"
+      ],
+      "sources": [
+       "Advocate team context"
+      ],
+      "approval": ""
+     },
+     {
+      "name": "Claim Adjustment Agent",
+      "job": "Prepares the claim adjustment for the advocate to approve.",
+      "runtime": "hosted",
+      "framework": "Microsoft Agent Framework",
+      "iqs": [
+       "foundry",
+       "fabric"
+      ],
+      "sources": [
+       "Claims system",
+       "Adjustment procedures"
+      ],
+      "approval": "The advocate approves the adjustment before it posts."
+     },
+     {
+      "name": "Case Watch",
+      "job": "Watches the case until it closes and flags anything that stalls.",
+      "runtime": "hosted",
+      "framework": "Microsoft Agent Framework",
+      "iqs": [
+       "fabric",
+       "work",
+       "web"
+      ],
+      "sources": [
+       "Claims and cases semantic model",
+       "Web IQ"
+      ],
+      "approval": ""
+     }
+    ],
+    "orchestration": {
+     "pattern": "Sequential, with a human decision",
+     "how": "An Agent Framework workflow on a hosted agent: plan, check the rules, prepare the adjustment the advocate approves, then watch the case to closure."
+    },
+    "personas": [
+     {
+      "role": "Director, Complex Case Advocacy"
+     },
+     {
+      "role": "Member advocate"
+     }
+    ],
+    "leadExperience": "console",
+    "webIq": {
+     "verticals": [
+      "news",
+      "browse"
+     ],
+     "query": "Surprise billing protections and coverage rules for post-acute care claims this year"
+    },
+    "patternName": "Capture the process once: business plugins",
+    "rank": 1
+   },
+   {
+    "name": "Claim denial reasons in plain words",
+    "department": "Claims",
+    "why": "Isaiah Langer asked for denial reasons explained from the claims semantic model, and the claims analytics pilot is agreed.",
+    "evidence": [
+     {
+      "ref": "t2",
+      "kind": "mail",
+      "title": "Follow-up: claim denial reasons in Copilot",
+      "date": "2026-10-01",
+      "link": ""
+     },
+     {
+      "ref": "d2",
+      "kind": "document",
+      "title": "Claims semantic model notes",
+      "date": "2026-10-01",
+      "link": ""
+     }
+    ],
+    "entryIq": "fabric",
+    "iqs": [
+     "fabric",
+     "work"
+    ],
+    "pattern": "why",
+    "agents": [
+     {
+      "name": "Denial reasons analyst",
+      "job": "Answers why claims were denied, from the claims semantic model, and what changed.",
+      "runtime": "prompt",
+      "iqs": [
+       "fabric",
+       "work"
+      ],
+      "sources": [
+       "Claims semantic model (Fabric IQ)",
+       "Claims team work context (Work IQ)"
+      ],
+      "approval": ""
+     }
+    ],
+    "personas": [
+     {
+      "role": "VP Claims"
+     }
+    ],
+    "leadExperience": "copilot",
+    "patternName": "The number and the why behind it",
+    "rank": 2
+   },
+   {
+    "name": "Care gap outreach priorities",
+    "department": "Care Management",
+    "why": "Patti Fernandez builds the outreach lists by hand each month from claims and care plans and asked for help prioritizing members.",
+    "evidence": [
+     {
+      "ref": "t3",
+      "kind": "meeting",
+      "title": "Care management: care gap outreach",
+      "date": "2026-10-22",
+      "link": ""
+     }
+    ],
+    "entryIq": "fabric",
+    "iqs": [
+     "fabric",
+     "foundry",
+     "work"
+    ],
+    "pattern": "kb",
+    "agents": [
+     {
+      "name": "Outreach planner",
+      "job": "Proposes each month’s outreach priorities from care gaps and care plans.",
+      "runtime": "copilot-studio",
+      "iqs": [
+       "fabric",
+       "foundry",
+       "work"
+      ],
+      "sources": [
+       "Care gaps (Fabric IQ)",
+       "Care programs (Foundry IQ)"
+      ],
+      "approval": "A care manager approves the list before outreach starts."
+     }
+    ],
+    "personas": [
+     {
+      "role": "Director, Care Management"
+     }
+    ],
+    "leadExperience": "teams",
+    "patternName": "One knowledge base, every agent, each user’s access",
+    "rank": 3
+   },
+   {
+    "name": "Provider directory accuracy watch",
+    "department": "Provider Network",
+    "why": "Diego Siciliani wants directory changes caught before members call; the data arrives from many sources.",
+    "evidence": [
+     {
+      "ref": "t4",
+      "kind": "chat",
+      "title": "Teams thread: provider directory accuracy",
+      "date": "2026-11-05",
+      "link": ""
+     },
+     {
+      "ref": "d3",
+      "kind": "document",
+      "title": "Provider directory change log template",
+      "date": "2026-11-05",
+      "link": ""
+     }
+    ],
+    "entryIq": "web",
+    "iqs": [
+     "web",
+     "fabric",
+     "work"
+    ],
+    "pattern": "market",
+    "agents": [
+     {
+      "name": "Directory change monitor",
+      "job": "Spots provider changes in public sources and the incoming feeds.",
+      "runtime": "hosted",
+      "framework": "Microsoft Agent Framework",
+      "iqs": [
+       "web",
+       "fabric"
+      ],
+      "sources": [
+       "Web IQ",
+       "Provider data (Fabric IQ)"
+      ],
+      "approval": ""
+     },
+     {
+      "name": "Directory update drafter",
+      "job": "Drafts the update for the provider data team.",
+      "runtime": "prompt",
+      "iqs": [
+       "work"
+      ],
+      "sources": [
+       "Provider data team work context"
+      ],
+      "approval": "The provider data team approves every change."
+     }
+    ],
+    "orchestration": {
+     "pattern": "Sequential, with a human approval",
+     "how": "An Agent Framework workflow on a hosted agent."
+    },
+    "personas": [
+     {
+      "role": "VP Provider Network"
+     }
+    ],
+    "leadExperience": "console",
+    "webIq": {
+     "verticals": [
+      "places",
+      "browse"
+     ],
+     "query": "Family medicine clinics in Columbus, Ohio: addresses, phone numbers and opening hours"
+    },
+    "patternName": "The outside signal, the inside response",
+    "rank": 4
+   }
+  ],
+  "useCasesBasis": "work-context",
+  "useCasesNote": "Curated from your own work context about the account: each use case cites the meeting, thread or document it came from.",
+  "emphasis": {
+   "lead": "fabric",
+   "order": [
+    "fabric",
+    "work",
+    "foundry",
+    "web"
+   ],
+   "why": "The entry IQ of the Fabric IQ-led archetype; the others follow the account’s own usage (high, then emerging, then none)."
+  },
+  "prepGuide": {
+   "meta": {
+    "tpid": "1234567",
+    "vertical": "Payor",
+    "ou": "US HLS",
+    "segment": "Strategic"
+   },
+   "snapshot": [
+    {
+     "label": "Archetype",
+     "value": "Fabric IQ-led"
+    },
+    {
+     "label": "IQ depth",
+     "value": "Tier 3: one layer high"
+    },
+    {
+     "label": "Entry IQ",
+     "value": "Fabric IQ"
+    },
+    {
+     "label": "Lead usage play",
+     "value": "Turn on talk to your data"
+    },
+    {
+     "label": "First commercial motion",
+     "value": "Fabric Go Big"
+    },
+    {
+     "label": "IQ pipeline",
+     "value": "IQ pipeline in flight (Protect)"
+    }
+   ],
+   "usageHeadline": [
+    "Work IQ: 4,072 Microsoft 365 Copilot seats (33% of eligible)",
+    "Fabric IQ: 30,754 Power BI users; 2.2% talk to their data; 1,471 hindered last month; Fabric $622K",
+    "Foundry IQ: 9,747 SharePoint users and Azure AI Search $8K",
+    "Agents: Foundry $75K (builders $66K) and 0 of 4 Foundry pillars",
+    "GitHub: 430 Copilot seats, 1,256 Enterprise seats and 322 active Copilot users"
+   ],
+   "opportunities": [
+    {
+     "name": "Regulatory change watch for compliance (fictional) (7-6C7E348F5F)",
+     "stage": "Stage 2 Inspire & Design",
+     "area": "Grounding with Bing",
+     "play": "Web IQ",
+     "pipe": "$185K FY27 · On Track · Uncommitted"
+    },
+    {
+     "name": "Benefit knowledge base for complex case advocacy (fictional) (7-E7D59C3300)",
+     "stage": "Stage 1 Listen & Consult",
+     "area": "Azure AI Search",
+     "play": "Foundry IQ",
+     "pipe": "$110K FY27 · Blocked · Uncommitted"
+    }
+   ],
+   "usage6m": {
+    "months": [
+     "May 26",
+     "Jun 26",
+     "Jul 26",
+     "Aug 26",
+     "Sep 26",
+     "Oct 26"
+    ],
+    "series": [
+     {
+      "name": "Fabric ACR",
+      "unit": "$",
+      "source": "CAIP ACR & Pipeline (Business Precision)",
+      "values": [
+       53502,
+       50785,
+       51406,
+       56967,
+       56865,
+       56022
+      ]
+     },
+     {
+      "name": "Microsoft Foundry ACR",
+      "unit": "$",
+      "source": "CAIP ACR & Pipeline (Business Precision)",
+      "values": [
+       6328,
+       6634,
+       6478,
+       6945,
+       6665,
+       7003
+      ]
+     },
+     {
+      "name": "Azure AI Search ACR",
+      "unit": "$",
+      "source": "CAIP ACR & Pipeline (Business Precision)",
+      "values": [
+       742,
+       680,
+       691,
+       785,
+       732,
+       811
+      ]
+     },
+     {
+      "name": "Web IQ ACR",
+      "unit": "$",
+      "source": "CAIP ACR & Pipeline (Business Precision)",
+      "values": [
+       15,
+       16,
+       18,
+       17,
+       17,
+       19
+      ]
+     },
+     {
+      "name": "Grounding with Bing ACR",
+      "unit": "$",
+      "source": "CAIP ACR & Pipeline (Business Precision)",
+      "values": [
+       13,
+       14,
+       13,
+       14,
+       14,
+       14
+      ]
+     },
+     {
+      "name": "GitHub Copilot ACR",
+      "unit": "$",
+      "source": "CAIP ACR & Pipeline (Business Precision)",
+      "values": [
+       2512,
+       2594,
+       2491,
+       2648,
+       2708,
+       2751
+      ]
+     }
+    ]
+   },
+   "discovery": [
+    {
+     "q": "As your AI usage scales and data grows, how are you ensuring your agents stay accurate?",
+     "listen": "Teams starting from scratch for each agent"
+    },
+    {
+     "q": "Where do you see duplication and rework slowing down your AI solutions from reaching production at scale?",
+     "listen": "Repeated integrations, grounding and RAG rebuilds"
+    },
+    {
+     "q": "Where are your teams still rebuilding the same AI capabilities, and what is preventing reuse of context across projects?",
+     "listen": "Inconsistent or generic answers, accuracy checks before anything ships"
+    },
+    {
+     "q": "Which KPI do your leaders ask about most, and where do the documents that explain it live?",
+     "listen": "Pilots blocked by identity, security or compliance"
+    },
+    {
+     "q": "Which numbers do different teams define differently today?",
+     "listen": "Token costs rising"
+    },
+    {
+     "q": "Which recurring review takes your teams the most preparation today?",
+     "listen": "Agent sprawl, or no view of which agents create value"
+    }
+   ],
+   "talkTrack": [
+    "Your people already run the business on Power BI (30,754 monthly users) and work in Copilot (4,072 seats). Your semantic models already define how the business runs. Fabric IQ gives every agent that meaning, as the person asking.",
+    "Your semantic models already define how the business runs. Fabric IQ gives every agent that meaning, answering as the person asking.",
+    "Work IQ adds: Adds who owns the metric, the meeting where it is discussed and the follow-up in Teams and Outlook: the number reaches the people who act on it.",
+    "Foundry IQ adds: Adds the documents behind the number (contracts, procedures, incident reports): the why behind the what.",
+    "Web IQ adds: Adds the outside signal that moves the number: prices, regulations, demand."
+   ],
+   "objections": [
+    {
+     "q": "“We can build this ourselves with Graph, search, vector databases and custom RAG.”",
+     "a": "You can assemble the components, but you then own context assembly, permissions, identity, retrieval planning, source governance, skill distribution, lifecycle, evaluation, hosting and ongoing adaptation for every agent. The value is governed, reusable intelligence and a path to production, not another search endpoint."
+    },
+    {
+     "q": "“Why not keep one markdown file and point every agent at it?”",
+     "a": "That works for a small team and is a useful starting pattern. At enterprise scale you also need inheritance, permissions, endorsement, labels, source references, versioning, audit, conflict management and lifecycle controls. Business plugins keep the simplicity and add enterprise governance."
+    },
+    {
+     "q": "“Is this a Microsoft lock-in strategy?”",
+     "a": "It is open by design: model-diverse, framework-agnostic, connected to hundreds of third-party sources and reaching third-party assistants. Be transparent that identity, governance and commercial behavior depend on the products used."
+    },
+    {
+     "q": "“Why should we trust Microsoft to unify products that still feel separate?”",
+     "a": "Acknowledge it: the products have distinct experiences and commercial models today, and that does not change overnight. Show what works now, name what is in preview and describe the direction separately."
+    },
+    {
+     "q": "“Will this increase Fabric capacity or token costs?”",
+     "a": "It can add retrieval, indexing, evaluation, agent and application consumption, while reducing duplicated pipelines and unnecessary context. Model the workload with budgets and telemetry. Never promise lower total cost without a measured scenario."
+    },
+    {
+     "q": "“Google already has one agent platform.”",
+     "a": "Google fetches work context through connectors, which copy data into Google Cloud or send queries across with broad tenant consent. Microsoft grounds every agent in how the company actually works (the Microsoft 365 work graph, Fabric data and ontologies, line-of-business systems and connectors), captured once and reused with Entra identity, Purview permissions and Agent 365 governance already attached."
+    }
+   ],
+   "engagement": [
+    "Technical Workshop, business context module: Technical Workshop module for business context (shared business meaning), then Validate on their semantic model.",
+    "Demonstrate (PoC): Show the value with simulated data.",
+    "Validate (Pilot): Real sample output on their data, in their environment or a Microsoft one. A snapshot, no live integration.",
+    "Scale (Production): Real-time integration with their systems, a functional implementation in production."
+   ],
+   "nextSteps": [
+    "1 IQ milestone blocked ($110K in FY27): clear the blocker first.",
+    "Lead with Fabric IQ: 30,754 people use Power BI every month, Fabric runs at $622K over 12 months. Start with the semantic model leaders trust most: Copilot answers from it today.",
+    "Data path: Fabric first (30,754 monthly Power BI users, Fabric $622K a year). OneLake is already the estate: build Fabric IQ on their semantic models.",
+    "GitHub Copilot runs at $29K over 12 months: position the product engineering agent on Foundry IQ and Work IQ, working from current specifications, code context and team standards.",
+    "Protect the IQ pipeline in flight: $295K still to land in FY27 on 2 open IQ milestones ($0 committed). Commit the rest and keep usage current in MSX.",
+    "Fund it: one AI Flex Plan across Foundry and GitHub (Mid-term MACC on EA), agent credits on new Foundry spend (Foundry builders $66K over 12 months) and the Cloud Accelerate Factory for the first predefined agent scenario."
+   ],
+   "commercial": [
+    {
+     "motion": "Fabric Go Big",
+     "why": "Fits Fabric Go Big: Fabric $622K over 12 months and 30,754 Power BI users",
+     "line": "Builds the data foundation: OneLake and Fabric, with Fabric IQ on top."
+    },
+    {
+     "motion": "Foundry Go Big",
+     "why": "Foundry Go Big candidate: Foundry $75K over 12 months and $833K of Foundry pipeline open",
+     "line": "Wins the agent workload: frontier models and agents on Foundry, grounded in Foundry IQ."
+    },
+    {
+     "motion": "AI Flex Plan",
+     "why": "AI Flex Plan fit: Foundry and GitHub run together (path: Mid-term MACC on EA)",
+     "line": "Wins the commitment: one plan across Foundry, Copilot Credits, GitHub AI, Security and Microsoft IQ."
+    }
+   ],
+   "commercialAsOf": "30 Nov 2026"
+  },
+  "nextPrompt": "Use the microsoft-iq-field-experience-builder skill to build the Microsoft IQ experience and its Seller Prep Guide for Contoso Health Plans, starting from the account brief at assets/example-account-brief.json. Lead with the use case \"Resolving complex post-care claim cases\" in Member Services and Advocacy; the persona is a Director, Complex Case Advocacy; lead with Fabric IQ and ground the agents in Fabric IQ, Work IQ, Foundry IQ and Web IQ; lead with the console experience. Design the team from the process.",
+  "scaffold": "python3 assets/scaffold.py --account-brief \"assets/example-account-brief.json\" --out <work-folder>"
+ },
+ "guardrails": [
+  "Microsoft Confidential: internal seller preparation only. Never put the page, its numbers or its compete text in front of a customer.",
+  "Give a release state per capability. Never one state for Microsoft IQ as a whole.",
+  "No IQ is a model or a model tier, and Microsoft IQ is not tied to one model provider.",
+  "Agent 365 sits alongside Microsoft IQ, not inside it.",
+  "Microsoft IQ does not remove the need for underlying licenses or consumption. Never promise lower total cost.",
+  "Never quote internal research statistics, internal usage caps or draft pricing. Never quote a platform price.",
+  "Ontologies are in preview: never claim GA. Do not mention any future rebranding of the Work IQ API.",
+  "Fabric, Foundry and GitHub keep their own brands: nothing is folded into Microsoft IQ.",
+  "Never position against Azure Databricks. Credit competitor strengths; no absolute claims.",
+  "Customer names and claims are approval-sensitive. Commercial terms are dated: confirm before quoting.",
+  "This brief, its usage numbers, its archetype and its Work IQ context are Microsoft Confidential: they never go into a demo, a customer email or anything a customer sees."
+ ]
+}

@@ -1,0 +1,168 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://aka.ms/microsoftiqdemoskill/schemas/account-brief-1.json",
+ "title": "Microsoft IQ account brief",
+ "description": "The hand-off from microsoft-iq-account-positioning to microsoft-iq-field-experience-builder: one account, its usage across services, the Microsoft IQ positioning framework applied to it, the seller's own Work IQ context, and ranked use cases. Microsoft Confidential: internal field preparation only. Nothing in it ever goes into a demo or to a customer.",
+ "type": "object",
+ "required": ["kind", "schemaVersion", "classification", "generated", "run", "account", "usage", "positioning", "workiq", "handoff", "guardrails"],
+ "properties": {
+  "kind": {"const": "microsoft-iq-account-brief", "description": "Identifies the file."},
+  "schemaVersion": {"const": 1},
+  "classification": {"const": "Microsoft Confidential", "description": "Always Microsoft Confidential."},
+  "skill": {"type": "string", "description": "The skill that wrote it."},
+  "generated": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "description": "The date the brief was built (the person's local date)."},
+  "run": {
+   "type": "object",
+   "description": "How the brief was made: the mode, the runtime, the period and every source.",
+   "required": ["date", "mode", "period", "sources", "warnings"],
+   "properties": {
+    "date": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "mode": {"enum": ["live", "fixture"], "description": "live: read from Power BI, MSX and Work IQ as the signed-in person. fixture: the fictional packaged example."},
+    "host": {"type": "string", "description": "Where the pull ran: the Copilot app (local Python) or Copilot Cowork (the script runner)."},
+    "pulled": {"type": "string"},
+    "runtime": {"type": "object", "description": "The Power BI mode, the sign-in and the number of calls."},
+    "period": {
+     "type": "object",
+     "required": ["lastClosedMonth", "fiscalYear", "window12"],
+     "properties": {
+      "lastClosedMonth": {"type": "string", "pattern": "^\\d{4}-\\d{2}$"},
+      "lastClosedMonthName": {"type": "string"},
+      "fiscalYear": {"type": "string", "pattern": "^FY\\d{2}$"},
+      "window12": {"type": "string", "description": "The 12 closed months the ACR figures cover."},
+      "pipelineAsOf": {"type": ["string", "null"]}
+     }
+    },
+    "sources": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/source"}},
+    "workiq": {"type": "object", "description": "The Work IQ read: collected, window, host, calls and the skipped counts (sensitive items are counted, never described)."},
+    "warnings": {"type": "array", "items": {"type": "string"}}
+   }
+  },
+  "account": {
+   "type": "object",
+   "required": ["name", "tpid", "fictional"],
+   "properties": {
+    "name": {"type": "string", "minLength": 1},
+    "tpid": {"type": "string", "pattern": "^\\d+$", "description": "The top parent id (TPID) in MSX."},
+    "ou": {"type": "string"},
+    "segment": {"type": "string"},
+    "industry": {"type": "string"},
+    "vertical": {"type": "string"},
+    "territory": {"type": "string"},
+    "resolvedFrom": {"type": "string", "description": "name or tpid: how the account was found."},
+    "fictional": {"type": "boolean", "description": "true only for the packaged fictional example."},
+    "msxAccounts": {"type": "array", "items": {"type": "object"}, "description": "MSX account records under the TPID, when the program read ran."}
+   }
+  },
+  "usage": {
+   "type": "object",
+   "required": ["services", "monthly"],
+   "properties": {
+    "services": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/service"}, "description": "GitHub first, then the four IQs, the agents, and the IQ pipeline and commercial."},
+    "monthly": {
+     "type": "object",
+     "required": ["months", "series"],
+     "properties": {
+      "months": {"type": "array", "items": {"type": "string"}, "description": "The last six closed months."},
+      "series": {"type": "array", "items": {"type": "object", "required": ["name", "unit", "source", "values"],
+                 "properties": {"name": {"type": "string"}, "unit": {"type": "string"}, "source": {"type": "string"}, "values": {"type": "array", "items": {"type": "number"}}}}}
+     }
+    }
+   }
+  },
+  "positioning": {
+   "type": "object",
+   "required": ["archetype", "tier", "entryIq", "opener", "layers", "overlays", "dataPath", "usagePlays", "frontierPlays", "patterns", "otherIqs", "motions", "pipeline", "engagement",
+                "nextSteps", "discovery", "objections", "priority"],
+   "properties": {
+    "archetype": {"type": "object", "required": ["key", "name", "rule"], "properties": {"key": {"enum": ["A", "B", "C", "D", "E", "F", "G"]}, "name": {"type": "string"}, "rule": {"type": "string"}}},
+    "tier": {"type": "integer", "minimum": 1, "maximum": 5, "description": "IQ depth: 1 = three or more layers high ... 5 = nothing at the emerging bar."},
+    "entryIq": {"enum": ["", "work", "fabric", "foundry", "web"]},
+    "opener": {"type": "string", "minLength": 1},
+    "layers": {"type": "array", "minItems": 5, "maxItems": 5, "items": {"type": "object", "required": ["layer", "level", "evidence", "next"],
+               "properties": {"layer": {"enum": ["W", "B", "K", "X", "A"]}, "level": {"enum": ["hi", "em", "no"]}, "evidence": {"type": "array", "items": {"type": "string"}}, "next": {"type": "string"}}}},
+    "overlays": {"type": "array", "items": {"type": "object"}},
+    "dataPath": {"type": "object"},
+    "usagePlays": {"type": "array", "items": {"type": "object", "required": ["k", "name", "line"], "properties": {"k": {"enum": ["ttd", "fiqsp", "cowork", "pillars", "ghiq"]}}}},
+    "frontierPlays": {"type": "array", "items": {"type": "object"}},
+    "patterns": {"type": "array", "maxItems": 3, "items": {"type": "object", "required": ["k", "name", "iqs", "why", "status"]}},
+    "otherIqs": {"type": "array", "items": {"type": "object"}},
+    "motions": {"type": "object", "required": ["sequence", "items", "asOf"],
+                "properties": {"sequence": {"type": "array", "items": {"enum": ["fgb", "gb", "flex", "fa"]}}, "items": {"type": "array", "items": {"type": "object"}}, "asOf": {"type": "string"}}},
+    "pipeline": {"type": "object", "required": ["state", "case", "open", "milestones"],
+                 "properties": {"state": {"enum": ["none", "thin", "flight"]}, "case": {"enum": ["protect", "refresh", "create", "later"]}, "open": {"type": "number"},
+                                "milestones": {"type": "array", "items": {"type": "object", "properties": {"iq": {"enum": ["work", "fabric", "foundry", "web", "", null]}}},
+                                               "description": "The IQ milestones (id, name, workload, iq: the IQ layer the workload maps to, status, commitment, fy, month: the close month, stage, link into MSX). microsoft-iq-use-case-explorer reads them for its IQ pipeline overlay."},
+                                "note": {"type": "string", "description": "What counts as IQ pipeline: Foundry, Fabric and Databricks milestones whose workload names an IQ layer; Work IQ milestones sit with Modern Work and are not counted."}}},
+    "engagement": {"type": "object", "required": ["module", "path", "stages"], "description": "Technical Workshop (the module that matches the entry IQ), then Demonstrate, Validate and Scale. No build path is hard-coded here."},
+    "nextSteps": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "discovery": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["q"]}},
+    "objections": {"type": "array", "items": {"type": "object", "required": ["hear", "say"]}},
+    "priority": {"type": "object", "required": ["shown", "why"], "description": "A propensity priority is a percentile within a page of accounts: it is shown only from a peer page, labeled with its scope and date.",
+                 "properties": {"shown": {"type": "boolean"}, "why": {"type": "string"}}}
+   }
+  },
+  "workiq": {
+   "type": "object",
+   "required": ["collected"],
+   "description": "The seller's own Work IQ context about the account, read only. Internal outputs only.",
+   "properties": {
+    "collected": {"type": "boolean"},
+    "why": {"type": "string"},
+    "summary": {"type": "string"},
+    "timeline": {"type": "array", "items": {"$ref": "#/$defs/event"}},
+    "asks": {"type": "array", "items": {"type": "object", "required": ["text"]}},
+    "decisions": {"type": "array", "items": {"type": "object", "required": ["text"]}},
+    "stakeholders": {"type": "array", "items": {"type": "object", "required": ["name", "role", "org"],
+                     "properties": {"org": {"enum": ["customer", "microsoft", "partner", "other"]}}}},
+    "documents": {"type": "array", "items": {"type": "object", "required": ["title"]}},
+    "followUps": {"type": "array", "items": {"type": "object", "required": ["text"]}},
+    "positioned": {"type": "array", "items": {"type": "object", "required": ["what"]}}
+   }
+  },
+  "handoff": {
+   "type": "object",
+   "required": ["useCases", "useCasesBasis", "useCasesNote", "emphasis", "prepGuide", "nextPrompt"],
+   "properties": {
+    "useCases": {"type": "array", "minItems": 1, "maxItems": 7, "items": {"$ref": "#/$defs/useCase"}},
+    "useCasesBasis": {"enum": ["work-context", "starters"], "description": "work-context: curated from the seller's own Work IQ context, each citing its evidence. starters: from the archetype and the IQ patterns, only when Work IQ found nothing."},
+    "useCasesNote": {"type": "string"},
+    "emphasis": {"type": "object", "required": ["lead", "order", "why"],
+                 "properties": {"lead": {"enum": ["work", "fabric", "foundry", "web"]}, "order": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"enum": ["work", "fabric", "foundry", "web"]}}}},
+    "prepGuide": {"type": "object", "required": ["meta", "snapshot", "usageHeadline", "opportunities", "usage6m", "discovery", "talkTrack", "objections", "engagement", "nextSteps", "commercial"],
+                  "description": "What the Seller Prep Guide takes from the brief (scaffold.py --account-brief)."},
+    "nextPrompt": {"type": "string", "minLength": 40, "description": "The prompt that builds the experience with microsoft-iq-field-experience-builder."},
+    "scaffold": {"type": "string"}
+   }
+  },
+  "guardrails": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+ },
+ "$defs": {
+  "source": {"type": "object", "required": ["key", "name", "workspace", "collected"],
+             "properties": {"key": {"type": "string"}, "name": {"type": "string"}, "workspace": {"type": "string"}, "collected": {"type": "boolean"}, "resolved": {"type": "string"}}},
+  "service": {"type": "object", "required": ["k", "n", "metrics"],
+              "properties": {"k": {"enum": ["github", "work", "fabric", "foundry", "web", "agents", "pipeline"]}, "n": {"type": "string"}, "metrics": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/metric"}}}},
+  "metric": {"type": "object", "required": ["label", "display", "format", "collected", "source", "period"], "description": "One value with its source and period. A source that could not be read says not collected; nothing is ever estimated.",
+             "properties": {"label": {"type": "string"}, "display": {"type": "string"}, "format": {"enum": ["n", "$", "k", "%", "yn", "txt"]}, "collected": {"type": "boolean"}, "source": {"type": "string"},
+                            "period": {"type": "string"}, "why": {"type": "string"}}},
+  "event": {"type": "object", "required": ["id", "date", "kind", "title"],
+            "properties": {"id": {"type": "string"}, "date": {"type": "string"}, "kind": {"enum": ["meeting", "mail", "email", "chat", "thread", "document", "task", "call", "note", "other"]},
+                           "title": {"type": "string", "minLength": 1}, "what": {"type": "string"}, "who": {"type": "array", "items": {"type": "string"}}, "link": {"type": "string"}}},
+  "evidence": {"type": "object", "required": ["title"], "description": "The meeting, thread or document a use case came from (ref = a timeline or document id of the workiq block).",
+               "properties": {"ref": {"type": "string"}, "kind": {"type": "string"}, "title": {"type": "string", "minLength": 1}, "date": {"type": "string"}, "link": {"type": "string"}}},
+  "agent": {"type": "object", "required": ["name", "runtime", "iqs"], "description": "A suggested agent: its runtime (a Foundry prompt agent, a Foundry hosted agent with its framework, or a Copilot Studio agent), its IQ sources and any human approval step.",
+            "properties": {"name": {"type": "string"}, "job": {"type": "string"}, "runtime": {"enum": ["prompt", "hosted", "copilot-studio"]}, "framework": {"type": "string"},
+                           "iqs": {"type": "array", "items": {"enum": ["work", "fabric", "foundry", "web"]}}, "sources": {"type": "array", "items": {"type": "string"}}, "approval": {"type": "string"}}},
+  "useCase": {"type": "object", "required": ["rank", "name", "why", "iqs", "entryIq", "evidence", "personas", "leadExperience"],
+              "properties": {"rank": {"type": "integer", "minimum": 1}, "name": {"type": "string", "minLength": 3}, "department": {"type": "string"}, "why": {"type": "string", "minLength": 1},
+                             "evidence": {"type": "array", "items": {"$ref": "#/$defs/evidence"}}, "entryIq": {"enum": ["work", "fabric", "foundry", "web"]},
+                             "iqs": {"type": "array", "minItems": 1, "items": {"enum": ["work", "fabric", "foundry", "web"]}}, "pattern": {"type": "string"}, "patternName": {"type": "string"},
+                             "agents": {"type": "array", "items": {"$ref": "#/$defs/agent"}},
+                             "orchestration": {"type": "object", "description": "The pattern and how it runs: multi-agent orchestration is an Agent Framework workflow on a hosted agent."},
+                             "personas": {"type": "array", "items": {"type": "object", "required": ["role"]}}, "leadExperience": {"enum": ["console", "copilot", "teams", "website", "voice"]},
+                             "basis": {"type": "string"},
+                             "webIq": {"type": "object", "required": ["verticals"], "additionalProperties": false,
+                                       "description": "Test it in the Web IQ Playground (https://webiq.microsoft.ai/playground): the verticals that matter for the use case, in the shared Web IQ vocabulary's keys ('auto' may lead; 'web' is implied), and one public query to try: plain words, no person, ID, amount or Work IQ content, and no access, release or performance words.",
+                                       "properties": {"verticals": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"enum": ["auto", "web", "news", "images", "videos", "places", "browse"]}},
+                                                      "query": {"type": "string", "minLength": 3}}}}}
+ }
+}

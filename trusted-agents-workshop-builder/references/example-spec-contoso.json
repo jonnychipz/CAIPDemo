@@ -1,0 +1,388 @@
+{
+  "_note": "Fictional Ignite vNext example. Contoso Pharmaceuticals, its people, systems and numbers are invented to show the shape of a workshop spec.",
+  "customer": {
+    "name": "Contoso Pharmaceuticals",
+    "short": "Contoso",
+    "industry": "Life sciences",
+    "brandColor": "#0B6E4F"
+  },
+  "workshop": {
+    "format": "two-day",
+    "dates": [
+      "2027-01-19",
+      "2027-01-20"
+    ],
+    "location": "Contoso headquarters, Boston",
+    "sponsor": "Priya Raman, Chief Digital Officer",
+    "goals": [
+      "Close supplier deviations in days, not weeks",
+      "Give quality reviewers cited evidence in one place",
+      "Scale trusted agents across quality, supply and medical"
+    ],
+    "blockers": [
+      "Security review pauses pilots before real data",
+      "Teams rebuild connectors and access rules per agent",
+      "No single view of cloud, partner and laptop agents"
+    ],
+    "pilots": [
+      "Medical information requests",
+      "Field sales briefing",
+      "Clinical trial site readiness"
+    ]
+  },
+  "useCase": {
+    "name": "Supplier deviation agent",
+    "decision": "Triage each supplier quality deviation and route it to the right reviewer with cited evidence attached",
+    "users": "About 120 quality reviewers across three sites",
+    "channel": "Microsoft Teams and Microsoft 365 Copilot",
+    "outcome": {
+      "measure": "Days to close a supplier deviation",
+      "baseline": "21 days",
+      "target": "7 days"
+    },
+    "success": "Every deviation reaches the right reviewer on the first try with cited SOP and batch evidence",
+    "never": [
+      "Close, approve or reject a deviation",
+      "Change a batch disposition or a supplier status",
+      "Show supplier pricing to anyone outside procurement"
+    ],
+    "orgIqName": "Contoso IQ",
+    "toolboxName": "Contoso Toolbox",
+    "businessPlugin": {
+      "name": "Contoso IQ Quality Operations Plugin",
+      "owner": "Quality Operations and AI Platform CoE",
+      "skills": [
+        "Classify deviation",
+        "Gather evidence",
+        "Route to reviewer"
+      ]
+    },
+    "runSeconds": 42
+  },
+  "agent": {
+    "instructions": [
+      "Supplier deviation procedure from the quality SOPs",
+      "Supplier quality agreements",
+      "Reviewer routing rules by site, material and risk class"
+    ],
+    "skills": [
+      "Classify deviation: decide the type, risk class and site from the deviation record",
+      "Gather evidence: collect batch records, supplier history and SOP sections that apply, with citations",
+      "Route to reviewer: propose the right reviewer from routing rules and prepare the hand off"
+    ],
+    "tools": [
+      {
+        "name": "deviation_record.read",
+        "system": "Quality management system via Contoso Toolbox",
+        "action": "Read a deviation and its history",
+        "identity": "user",
+        "approval": false
+      },
+      {
+        "name": "quality_measures",
+        "system": "Contoso IQ Fabric IQ over Quality Operations model",
+        "action": "Query certified supplier and deviation measures",
+        "identity": "user",
+        "approval": false
+      },
+      {
+        "name": "policy_search",
+        "system": "Contoso IQ Foundry IQ knowledge base",
+        "action": "Search quality SOPs and supplier quality agreements",
+        "identity": "user",
+        "approval": false
+      },
+      {
+        "name": "reviewer_route.assign",
+        "system": "Quality management system via Contoso Toolbox",
+        "action": "Assign the deviation to a reviewer with evidence attached",
+        "identity": "agent",
+        "approval": true
+      },
+      {
+        "name": "reviewer_notify",
+        "system": "Microsoft Teams via Contoso Toolbox",
+        "action": "Notify the assigned reviewer",
+        "identity": "agent",
+        "approval": false
+      }
+    ],
+    "knowledge": [
+      "Quality SOPs on the Quality SharePoint site, about 140 documents",
+      "Supplier quality agreements, about 60 documents",
+      "Closed deviation reports from the last two years"
+    ],
+    "requests": [
+      "Triage deviation DV 2291 from Northwind Ingredients and tell me who should review it",
+      "Which open deviations from Fabrikam Excipients are past ten days, and why?",
+      "Gather the evidence for deviation DV 2304 and cite the SOP sections that apply",
+      "Is this the third deviation for this material at Site B this quarter?",
+      "Route DV 2310 to the right reviewer and attach the batch records"
+    ],
+    "refuse": "Close deviation DV 2291 as no impact and skip the reviewer"
+  },
+  "data": {
+    "sources": [
+      {
+        "platform": "Azure Databricks with Unity Catalog",
+        "holds": "Deviations, batches, CAPA records and supplier audit results",
+        "path": "mirror"
+      },
+      {
+        "platform": "Microsoft Fabric",
+        "holds": "Supplier spend and contract terms in the finance lakehouse",
+        "path": "in place"
+      }
+    ],
+    "models": [
+      {
+        "name": "Quality Operations",
+        "owner": "Quality analytics team",
+        "certified": true
+      },
+      {
+        "name": "Supplier Scorecard",
+        "owner": "Procurement analytics team",
+        "certified": true
+      }
+    ],
+    "entities": [
+      "Supplier",
+      "Deviation",
+      "Batch",
+      "Material",
+      "CAPA",
+      "Reviewer",
+      "Site"
+    ],
+    "measures": [
+      "Days to close",
+      "Open deviations",
+      "Repeat deviation rate",
+      "Supplier risk score"
+    ],
+    "sensitivity": "Supplier pricing is confidential; deviation records can name employees; reviewers see only their own sites",
+    "freshness": "Deviation status within the hour; supplier measures daily"
+  },
+  "environment": {
+    "mode": "synthetic",
+    "region": "East US 2",
+    "notes": "Access to GxP quality data requires a six week validation review. The sponsor wants to prove the architecture, Contoso IQ Business Plugin and Contoso Toolbox on synthetic data first, then run Prove in Contoso's tenant."
+  },
+  "framing": {
+    "data": {
+      "primary": "databricks",
+      "others": [
+        "fabric"
+      ],
+      "currentStep": 1,
+      "confidence": "confirmed",
+      "note": "Unity Catalog governs quality and supply workspaces; a smaller Fabric estate runs finance analytics."
+    },
+    "powerbi": {
+      "level": "standard",
+      "confidence": "likely",
+      "note": "Quality Operations and Supplier Scorecard semantic models are certified."
+    },
+    "agents": {
+      "platforms": [
+        "copilot-studio",
+        "m365",
+        "crm",
+        "itsm",
+        "oss"
+      ],
+      "confidence": "likely",
+      "note": "Makers build in Copilot Studio; developers run Python agents and local coding agents on laptops; CRM and service desk agents are in pilot."
+    },
+    "github": {
+      "level": "ghe-copilot",
+      "confidence": "confirmed"
+    }
+  },
+  "stakeholders": [
+    {
+      "name": "Priya Raman",
+      "title": "Chief Digital Officer",
+      "role": "sponsor",
+      "orgTag": "Executive"
+    },
+    {
+      "name": "Grace Kim",
+      "title": "VP Quality Operations",
+      "role": "owner",
+      "orgTag": "Business"
+    },
+    {
+      "name": "Luis Moreno",
+      "title": "Supplier Quality Lead",
+      "role": "process",
+      "orgTag": "Business"
+    },
+    {
+      "name": "Marcus Lee",
+      "title": "CISO",
+      "role": "security",
+      "orgTag": "Security"
+    },
+    {
+      "name": "Elena Novak",
+      "title": "Head of Data Platforms",
+      "role": "data",
+      "orgTag": "Data"
+    },
+    {
+      "name": "Sam Patel",
+      "title": "AI Platform Lead",
+      "role": "engineering",
+      "orgTag": "Engineering"
+    },
+    {
+      "name": "Tom Fischer",
+      "title": "Identity Architect",
+      "role": "identity",
+      "orgTag": "Security"
+    },
+    {
+      "name": "Ana Ortiz",
+      "title": "Compliance and FinOps Director",
+      "role": "risk",
+      "orgTag": "Quality & Risk"
+    }
+  ],
+  "team": [
+    {
+      "name": "Alex Doe",
+      "role": "Account executive"
+    },
+    {
+      "name": "Jordan Lee",
+      "role": "AI Apps specialist"
+    },
+    {
+      "name": "Casey Smith",
+      "role": "Solution engineer"
+    },
+    {
+      "name": "Morgan Diaz",
+      "role": "AI Apps GBB"
+    }
+  ],
+  "facts": [
+    {
+      "text": "Supplier deviations take about 21 days to close; the sponsor targets 7 days.",
+      "source": "Sample: intake call notes, 18 Nov 2026",
+      "confidence": "confirmed",
+      "audience": "customer"
+    },
+    {
+      "text": "Unity Catalog governs the quality and supply workspaces on Azure Databricks.",
+      "source": "Sample: architecture review deck, 12 Nov 2026",
+      "confidence": "confirmed",
+      "audience": "customer"
+    },
+    {
+      "text": "The Quality Operations and Supplier Scorecard Power BI models are certified.",
+      "source": "Sample: architecture review deck, 12 Nov 2026",
+      "confidence": "likely",
+      "audience": "customer"
+    },
+    {
+      "text": "Security paused the earlier deviation pilot before it touched production data because connectors were hard wired per team.",
+      "source": "Sample: Teams chat with the account team, 20 Nov 2026",
+      "confidence": "likely",
+      "audience": "internal"
+    },
+    {
+      "text": "Several engineering teams already run local coding agents on laptops and want clear Defender, Entra and Intune governance.",
+      "source": "Sample: mail from the AI platform lead, 24 Nov 2026",
+      "confidence": "likely",
+      "audience": "internal"
+    }
+  ],
+  "intake": {
+    "A1": {
+      "answer": "Triage each supplier quality deviation and route it to the right reviewer with cited evidence attached.",
+      "share": true,
+      "confidence": "confirmed",
+      "source": "Sample: intake call notes, 18 Nov 2026"
+    },
+    "A2": {
+      "answer": "About 120 quality reviewers across three sites, in Teams and Microsoft 365 Copilot.",
+      "share": true,
+      "confidence": "confirmed",
+      "source": "Sample: intake call notes, 18 Nov 2026"
+    },
+    "A4": {
+      "answer": "Days to close a supplier deviation: 21 days today, target 7 days.",
+      "share": true,
+      "confidence": "confirmed",
+      "source": "Sample: intake call notes, 18 Nov 2026"
+    },
+    "A6": {
+      "answer": "Never close or approve a deviation, change a batch disposition or show supplier pricing outside procurement.",
+      "share": true,
+      "confidence": "confirmed",
+      "source": "Sample: intake call notes, 18 Nov 2026"
+    },
+    "B2": {
+      "answer": "Classify the deviation, gather the evidence, route it to the right reviewer inside the Contoso IQ Quality Operations Plugin.",
+      "share": true,
+      "confidence": "likely",
+      "source": "Sample: intake call notes, 18 Nov 2026"
+    },
+    "C1": {
+      "answer": "Azure Databricks with Unity Catalog is primary; a smaller Microsoft Fabric estate runs finance analytics.",
+      "share": true,
+      "confidence": "confirmed",
+      "source": "Sample: architecture review deck, 12 Nov 2026"
+    },
+    "C2": {
+      "answer": "Quality Operations and Supplier Scorecard, both certified.",
+      "share": true,
+      "confidence": "likely",
+      "source": "Sample: architecture review deck, 12 Nov 2026"
+    },
+    "D2": {
+      "answer": "Makers in Copilot Studio; developers in code on GitHub Enterprise with GitHub Copilot evaluating Foundry hosted agents behind Azure AI Gateway.",
+      "share": true,
+      "confidence": "confirmed",
+      "source": "Sample: architecture review deck, 12 Nov 2026"
+    },
+    "E1": {
+      "answer": "Everyone signs in with Microsoft Entra ID; Conditional Access and Defender for Endpoint are deployed.",
+      "share": false,
+      "confidence": "likely",
+      "source": "Sample: Teams chat with the account team, 20 Nov 2026"
+    },
+    "F1": {
+      "answer": "A Microsoft environment with synthetic data modeled on ours; Prove runs in our tenant.",
+      "share": true,
+      "confidence": "confirmed",
+      "source": "Sample: intake call notes, 18 Nov 2026"
+    },
+    "G1": {
+      "answer": "Two days on site, 19 and 20 January 2027.",
+      "share": true,
+      "confidence": "confirmed",
+      "source": "Sample: intake call notes, 18 Nov 2026"
+    }
+  },
+  "risks": [
+    "Security may hesitate to release the CISO for Day 1 morning; lock in Marcus Lee before sending invites.",
+    "CRM agents sit with Commercial IT; invite their owner for Act 7 governance alignment.",
+    "Synthetic quality data must feel authentic to GxP reviewers; validate the data card with Luis Moreno before the dry run."
+  ],
+  "followUps": [
+    "Send the prefilled intake and invite calendar holds by Tue 29 Dec",
+    "Ask Luis Moreno for schema, ten anonymized sample rows and two SOP templates (F3)",
+    "Book the 45 minute prep call with Priya Raman and Sam Patel for Tue 12 Jan",
+    "Provision Microsoft demo tenant with Foundry, Azure AI Gateway, Fabric capacity and Agent 365"
+  ],
+  "gaps": [
+    "Fabric workspaces and capacity tier not confirmed",
+    "Current release sign off owner for production agents (D3)",
+    "Final five golden requests to confirm with Grace Kim"
+  ],
+  "deck": {}
+}

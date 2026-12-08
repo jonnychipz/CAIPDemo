@@ -1,0 +1,2263 @@
+{
+ "kind": "microsoft-iq-discovery-brief",
+ "schemaVersion": 1,
+ "label": "Suggestions drawn from patterns, not measurements",
+ "run": {
+  "date": "2026-11-30",
+  "window": {
+   "days": 30,
+   "from": "2026-10-31",
+   "to": "2026-11-30"
+  },
+  "mode": "fixture",
+  "host": "Fixture: no live data was read",
+  "consent": {
+   "scopeShown": true,
+   "confirmed": true,
+   "by": "Fixture for testing: no person's data was read",
+   "readOnly": true,
+   "sources": [
+    "Sent mail: subjects and dates",
+    "Teams chats you sent",
+    "Calendar: recurring meetings",
+    "Planner tasks",
+    "Documents you can open: titles, kinds and labels",
+    "SharePoint sites and libraries you open: names and counts",
+    "Excel workbooks you edit again and again: titles and how often",
+    "Power BI semantic models you use: names and whether Copilot can answer from them",
+    "Systems named in your work",
+    "Team lens, on for this run: work themes from the team channel, shared plans and trackers"
+   ],
+   "excluded": [
+    "Message and document bodies",
+    "Items labeled Highly Confidential",
+    "HR, medical, legal-privileged and personal items",
+    "Private calendar items",
+    "The data inside semantic models: names and settings only"
+   ],
+   "files": [
+    "discovery-brief.json",
+    "discovery-report.html"
+   ]
+  },
+  "calls": {
+   "ask": 0,
+   "retrieve": 0,
+   "fetch": 0,
+   "search": 0,
+   "callFunction": 0,
+   "fabricIQ": 0
+  },
+  "skipped": {
+   "sensitive": 6,
+   "unavailable": [
+    "To Do lists: not available in this tenant"
+   ]
+  },
+  "notes": [
+   "Fictional fixture for testing the skills; every organization, count and theme in it is invented."
+  ]
+ },
+ "organization": {
+  "name": "Contoso Manufacturing",
+  "short": "Contoso",
+  "industry": "Industrial equipment manufacturing",
+  "department": "Supplier Quality",
+  "fictional": true
+ },
+ "persona": {
+  "role": "Supplier Quality Manager",
+  "team": "Supplier Quality, Global Operations",
+  "reportsTo": "Director of Quality",
+  "focus": [
+   "Supplier corrective actions (8D)",
+   "Escapes found at incoming inspection",
+   "The weekly supplier scorecard",
+   "New supplier qualification (PPAP)"
+  ]
+ },
+ "signals": {
+  "mail": {
+   "sent": 486,
+   "basis": "exact",
+   "clusters": [
+    {
+     "id": "m1",
+     "theme": "Follow-ups to suppliers on overdue corrective-action (8D) responses",
+     "count": 41,
+     "basis": "exact",
+     "cadence": "weekly",
+     "cue": "following up",
+     "audience": "external",
+     "attachments": 6
+    },
+    {
+     "id": "m2",
+     "theme": "The weekly supplier scorecard sent to buyers and plant quality leads",
+     "count": 4,
+     "basis": "exact",
+     "cadence": "weekly",
+     "cue": "scorecard attached",
+     "audience": "internal",
+     "attachments": 4
+    },
+    {
+     "id": "m3",
+     "theme": "Requests to plants for nonconformance photos and lot numbers",
+     "count": 27,
+     "basis": "exact",
+     "cadence": "ad-hoc",
+     "cue": "can you send",
+     "audience": "internal",
+     "attachments": 0
+    },
+    {
+     "id": "m4",
+     "theme": "Deviation and waiver approval requests to engineering",
+     "count": 14,
+     "basis": "exact",
+     "cadence": "weekly",
+     "cue": "please approve",
+     "audience": "internal",
+     "attachments": 9
+    },
+    {
+     "id": "m5",
+     "theme": "Status updates on open escapes to the plant managers",
+     "count": 18,
+     "basis": "exact",
+     "cadence": "weekly",
+     "cue": "status update",
+     "audience": "internal",
+     "attachments": 2
+    },
+    {
+     "id": "m6",
+     "theme": "Document requests to new suppliers for their PPAP submission",
+     "count": 16,
+     "basis": "exact",
+     "cadence": "ad-hoc",
+     "cue": "please submit",
+     "audience": "external",
+     "attachments": 5
+    },
+    {
+     "id": "m7",
+     "theme": "Replies to buyers asking whether a supplier is on hold",
+     "count": 22,
+     "basis": "exact",
+     "cadence": "ad-hoc",
+     "cue": "is it on hold",
+     "audience": "internal",
+     "attachments": 0
+    }
+   ]
+  },
+  "chat": {
+   "sent": null,
+   "basis": "about",
+   "clusters": [
+    {
+     "id": "c1",
+     "theme": "Buyers asking about a supplier's status, holds and open lots",
+     "count": 31,
+     "basis": "about",
+     "cadence": "daily",
+     "cue": "on hold?",
+     "audience": "internal"
+    },
+    {
+     "id": "c2",
+     "theme": "Escapes handed over from plant quality to supplier quality",
+     "count": 19,
+     "basis": "about",
+     "cadence": "weekly",
+     "cue": "can you take this",
+     "audience": "internal"
+    },
+    {
+     "id": "c3",
+     "theme": "Reminders to quality engineers about 8D steps that are due",
+     "count": 24,
+     "basis": "about",
+     "cadence": "weekly",
+     "cue": "reminder",
+     "audience": "internal"
+    }
+   ]
+  },
+  "meetings": {
+   "total": 58,
+   "basis": "exact",
+   "recurring": [
+    {
+     "id": "e1",
+     "purpose": "Weekly supplier escalation review",
+     "cadence": "weekly",
+     "occurrences": 4,
+     "minutes": 60,
+     "organizer": true,
+     "roles": [
+      "Supplier quality engineer",
+      "Buyer",
+      "Plant quality lead"
+     ]
+    },
+    {
+     "id": "e2",
+     "purpose": "Monthly supplier performance review with category managers",
+     "cadence": "monthly",
+     "occurrences": 1,
+     "minutes": 90,
+     "organizer": true,
+     "roles": [
+      "Category manager",
+      "Buyer"
+     ]
+    },
+    {
+     "id": "e3",
+     "purpose": "Daily plant quality stand-up for two plants",
+     "cadence": "daily",
+     "occurrences": 20,
+     "minutes": 15,
+     "organizer": false,
+     "roles": [
+      "Plant quality lead",
+      "Production supervisor"
+     ]
+    },
+    {
+     "id": "e4",
+     "purpose": "Material review board for nonconforming parts",
+     "cadence": "biweekly",
+     "occurrences": 2,
+     "minutes": 60,
+     "organizer": false,
+     "roles": [
+      "Quality engineer",
+      "Manufacturing engineer",
+      "Buyer"
+     ]
+    }
+   ]
+  },
+  "tasks": {
+   "open": 23,
+   "done": 41,
+   "basis": "exact",
+   "clusters": [
+    {
+     "id": "t1",
+     "theme": "Follow up on overdue supplier 8D steps",
+     "count": 18,
+     "basis": "exact",
+     "source": "planner"
+    },
+    {
+     "id": "t2",
+     "theme": "Update the supplier scorecard tracker",
+     "count": 4,
+     "basis": "exact",
+     "source": "planner"
+    },
+    {
+     "id": "t3",
+     "theme": "Review PPAP submissions from new suppliers",
+     "count": 9,
+     "basis": "exact",
+     "source": "planner"
+    }
+   ]
+  },
+  "documents": {
+   "basis": "exact",
+   "items": [
+    {
+     "id": "d1",
+     "kind": "sop",
+     "title": "Supplier corrective action procedure (8D)",
+     "level": "department",
+     "location": "Quality management system library",
+     "updated": "2026-08",
+     "label": "General"
+    },
+    {
+     "id": "d2",
+     "kind": "process",
+     "title": "Nonconforming material process",
+     "level": "organization",
+     "location": "Operations policies site",
+     "updated": "2026-05",
+     "label": "General"
+    },
+    {
+     "id": "d3",
+     "kind": "raci",
+     "title": "Supplier quality roles and responsibilities (RACI)",
+     "level": "department",
+     "location": "Supplier Quality team site",
+     "updated": "2026-03"
+    },
+    {
+     "id": "d4",
+     "kind": "template",
+     "title": "8D report template",
+     "level": "department",
+     "location": "Quality management system library",
+     "updated": "2026-02"
+    },
+    {
+     "id": "d5",
+     "kind": "tracker",
+     "title": "Open supplier corrective actions tracker (Excel)",
+     "level": "team",
+     "location": "Supplier Quality team site",
+     "updated": "2026-11"
+    },
+    {
+     "id": "d6",
+     "kind": "dashboard",
+     "title": "Supplier quality scorecard (Power BI report)",
+     "level": "department",
+     "location": "Quality analytics workspace",
+     "updated": "2026-11",
+     "label": "Confidential"
+    },
+    {
+     "id": "d7",
+     "kind": "policy",
+     "title": "Approved supplier list policy",
+     "level": "organization",
+     "location": "Procurement policies site",
+     "updated": "2026-01",
+     "label": "General"
+    },
+    {
+     "id": "d8",
+     "kind": "playbook",
+     "title": "Supplier escalation playbook",
+     "level": "department",
+     "location": "Supplier Quality team site",
+     "updated": "2026-07"
+    }
+   ]
+  },
+  "systems": [
+   {
+    "id": "s1",
+    "name": "ERP",
+    "category": "erp",
+    "status": "in-use",
+    "evidence": {
+     "mail": 36,
+     "chat": 12,
+     "meetings": 4,
+     "documents": 3
+    },
+    "basis": "about",
+    "iqPath": "fabric",
+    "note": "Receipts, lots, holds and open orders"
+   },
+   {
+    "id": "s2",
+    "name": "Quality management system (QMS)",
+    "category": "quality",
+    "status": "in-use",
+    "evidence": {
+     "mail": 29,
+     "chat": 8,
+     "meetings": 4,
+     "documents": 5
+    },
+    "basis": "about",
+    "iqPath": "fabric",
+    "note": "Nonconformances and corrective actions"
+   },
+   {
+    "id": "s3",
+    "name": "Supplier portal",
+    "category": "line-of-business",
+    "status": "in-use",
+    "evidence": {
+     "mail": 21,
+     "chat": 3,
+     "meetings": 1,
+     "documents": 1
+    },
+    "basis": "about",
+    "iqPath": "connector",
+    "note": "Where suppliers upload 8D reports and PPAP files"
+   },
+   {
+    "id": "s4",
+    "name": "Power BI supplier quality scorecard",
+    "category": "bi",
+    "status": "in-use",
+    "evidence": {
+     "mail": 9,
+     "chat": 4,
+     "meetings": 3,
+     "documents": 1
+    },
+    "basis": "about",
+    "iqPath": "fabric",
+    "note": "Semantic model over the QMS and ERP"
+   },
+   {
+    "id": "s5",
+    "name": "Excel corrective actions tracker",
+    "category": "spreadsheet",
+    "status": "in-use",
+    "evidence": {
+     "mail": 14,
+     "chat": 6,
+     "meetings": 2,
+     "documents": 1,
+     "tasks": 4
+    },
+    "basis": "about",
+    "iqPath": "work",
+    "note": "Kept by hand next to the QMS"
+   },
+   {
+    "id": "s6",
+    "name": "Product lifecycle management (PLM)",
+    "category": "line-of-business",
+    "status": "in-use",
+    "evidence": {
+     "mail": 7,
+     "chat": 2,
+     "meetings": 1,
+     "documents": 2
+    },
+    "basis": "about",
+    "iqPath": "foundry",
+    "note": "Drawings, specifications and revisions"
+   },
+   {
+    "id": "s7",
+    "name": "Supplier risk monitoring service",
+    "category": "analytics",
+    "status": "considered",
+    "evidence": {
+     "mail": 6,
+     "meetings": 2
+    },
+    "basis": "about",
+    "iqPath": "web",
+    "note": "Two vendor demos discussed in the monthly review"
+   },
+   {
+    "id": "s8",
+    "name": "Copilot Studio agent for buyer questions",
+    "category": "ai",
+    "status": "piloting",
+    "evidence": {
+     "chat": 3,
+     "meetings": 2
+    },
+    "basis": "about",
+    "iqPath": "work",
+    "note": "A pilot discussed in two meetings"
+   }
+  ],
+  "semanticModels": {
+   "basis": "about",
+   "source": "fixture",
+   "items": [
+    {
+     "id": "b1",
+     "name": "SQ Scorecard v3",
+     "generic": "a supplier quality semantic model",
+     "workspace": "QA Analytics - Prod",
+     "reports": 2,
+     "use": {
+      "count": 9,
+      "basis": "about",
+      "what": "The weekly supplier scorecard review and escape trends by supplier"
+     },
+     "access": "build",
+     "endorsement": "certified",
+     "label": "Confidential",
+     "copilot": {
+      "chat": "yes",
+      "powerBI": "yes",
+      "approved": "yes",
+      "prepared": "yes",
+      "note": "Its owner set up AI instructions and verified answers and marked it Approved for Copilot",
+      "status": "ready"
+     },
+     "roleUse": "Ask Copilot which suppliers' escape rates rose this month and draft the scorecard story before the weekly review",
+     "systems": [
+      "s1",
+      "s2",
+      "s4"
+     ]
+    },
+    {
+     "id": "b2",
+     "name": "Incoming Inspection",
+     "generic": "an incoming inspection semantic model",
+     "workspace": "Plant Quality",
+     "reports": 1,
+     "use": {
+      "count": 6,
+      "basis": "about",
+      "what": "Lot results and holds at incoming inspection"
+     },
+     "access": "view",
+     "endorsement": "promoted",
+     "label": "General",
+     "copilot": {
+      "chat": "yes",
+      "powerBI": "yes",
+      "approved": "no",
+      "prepared": "no",
+      "note": "Copilot can answer from it, but its owner has not prepared it for AI or approved it",
+      "status": "needs-prep"
+     },
+     "roleUse": "Find which lots from a supplier failed inspection this week, and what is on hold, without opening the report",
+     "systems": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "id": "b3",
+     "name": "Supplier Spend & OTD",
+     "generic": "a supplier spend and delivery semantic model",
+     "workspace": "Procurement BI",
+     "reports": 1,
+     "use": {
+      "count": 3,
+      "basis": "about",
+      "what": "Spend and on-time delivery before a supplier escalation"
+     },
+     "access": "view",
+     "endorsement": "none",
+     "copilot": {
+      "chat": "to-check",
+      "powerBI": "no",
+      "approved": "to-check",
+      "prepared": "to-check",
+      "note": "Its workspace has no Copilot capacity; paste its link into Copilot Chat with a test question to check",
+      "status": "to-check"
+     },
+     "roleUse": "Bring a supplier's spend and on-time delivery into an escalation decision",
+     "systems": [
+      "s1"
+     ]
+    },
+    {
+     "id": "b4",
+     "name": "Warranty Returns",
+     "generic": "a warranty returns semantic model",
+     "workspace": "Service Analytics",
+     "reports": 1,
+     "use": {
+      "count": 2,
+      "basis": "about",
+      "what": "Field returns tied to a supplier's parts"
+     },
+     "access": "view",
+     "endorsement": "none",
+     "label": "Restricted",
+     "copilot": {
+      "chat": "no",
+      "powerBI": "no",
+      "approved": "no",
+      "prepared": "no",
+      "note": "A data loss prevention policy keeps Copilot from using content with its label",
+      "status": "not-available"
+     },
+     "roleUse": "Connect field returns to a supplier's escapes, once its owner makes it available to Copilot",
+     "systems": []
+    }
+   ]
+  },
+  "content": {
+   "basis": "exact",
+   "source": "fixture",
+   "items": [
+    {
+     "id": "r1",
+     "kind": "site",
+     "title": "Supplier Quality team site",
+     "generic": "the supplier quality team site",
+     "level": "team",
+     "opened": {
+      "count": 14,
+      "basis": "exact",
+      "unit": "documents"
+     },
+     "cadence": "weekly",
+     "lastUsed": "2026-11",
+     "what": "The RACI, the escalation playbook and the corrective actions tracker",
+     "iqPath": "work",
+     "documents": [
+      "d3",
+      "d5",
+      "d8"
+     ],
+     "label": "General"
+    },
+    {
+     "id": "r2",
+     "kind": "library",
+     "title": "Quality management system library",
+     "generic": "the quality procedures library",
+     "location": "Quality site",
+     "level": "department",
+     "opened": {
+      "count": 9,
+      "basis": "exact",
+      "unit": "documents"
+     },
+     "cadence": "weekly",
+     "lastUsed": "2026-11",
+     "what": "The 8D procedure and template, checked against each supplier response",
+     "iqPath": "foundry",
+     "documents": [
+      "d1",
+      "d4"
+     ],
+     "label": "General"
+    },
+    {
+     "id": "r3",
+     "kind": "news",
+     "title": "Plant quality news",
+     "generic": "the plant quality news page",
+     "location": "Operations hub",
+     "level": "organization",
+     "opened": {
+      "count": 8,
+      "basis": "about",
+      "unit": "visits"
+     },
+     "cadence": "weekly",
+     "lastUsed": "2026-11",
+     "what": "Escapes and containment notices from the plants",
+     "iqPath": "work"
+    },
+    {
+     "id": "r4",
+     "kind": "library",
+     "title": "Supplier 8D responses",
+     "generic": "the library of supplier 8D responses",
+     "location": "Supplier Quality team site",
+     "level": "department",
+     "opened": {
+      "count": 22,
+      "basis": "exact",
+      "unit": "documents"
+     },
+     "cadence": "daily",
+     "lastUsed": "2026-11",
+     "what": "Each supplier's 8D report as it arrives",
+     "iqPath": "foundry",
+     "label": "General"
+    },
+    {
+     "id": "r5",
+     "kind": "site",
+     "title": "Operations policies site",
+     "generic": "the operations policies site",
+     "level": "organization",
+     "opened": {
+      "count": 4,
+      "basis": "exact",
+      "unit": "documents"
+     },
+     "cadence": "monthly",
+     "lastUsed": "2026-10",
+     "what": "The nonconforming material process and the approved supplier list policy",
+     "iqPath": "foundry",
+     "documents": [
+      "d2",
+      "d7"
+     ],
+     "label": "General"
+    },
+    {
+     "id": "r6",
+     "kind": "document",
+     "title": "Open supplier corrective actions tracker",
+     "generic": "the corrective actions tracker",
+     "location": "Supplier Quality team site",
+     "level": "team",
+     "opened": {
+      "count": 12,
+      "basis": "told",
+      "unit": "visits"
+     },
+     "cadence": "daily",
+     "lastUsed": "2026-11",
+     "what": "Updated after every supplier reply",
+     "iqPath": "work",
+     "documents": [
+      "d5"
+     ]
+    }
+   ]
+  },
+  "workbooks": {
+   "basis": "about",
+   "source": "fixture",
+   "items": [
+    {
+     "id": "w1",
+     "title": "Supplier scorecard workbook",
+     "count": 4,
+     "basis": "about",
+     "cadence": "weekly",
+     "from": "two exports",
+     "iqPath": "fabric"
+    },
+    {
+     "id": "w2",
+     "title": "Escape Pareto by supplier, rebuilt before the escalation review",
+     "count": 4,
+     "basis": "about",
+     "cadence": "weekly",
+     "from": "the QMS export",
+     "iqPath": "fabric"
+    },
+    {
+     "id": "w3",
+     "title": "8D aging list: days overdue per supplier",
+     "count": 12,
+     "basis": "about",
+     "from": "the corrective actions tracker",
+     "iqPath": "fabric"
+    }
+   ]
+  },
+  "lookups": {
+   "basis": "told",
+   "items": [
+    {
+     "id": "q1",
+     "question": "Which suppliers are on hold right now, and which lots?",
+     "cadence": "weekly",
+     "iq": "fabric"
+    },
+    {
+     "id": "q2",
+     "question": "What the corrective action procedure requires for containment",
+     "cadence": "weekly",
+     "iq": "foundry"
+    },
+    {
+     "id": "q3",
+     "question": "Public recalls or notices about a part we buy",
+     "cadence": "monthly",
+     "iq": "web"
+    }
+   ]
+  },
+  "team": {
+   "optIn": true,
+   "size": 6,
+   "basis": "about",
+   "heldBack": 1,
+   "themes": [
+    {
+     "id": "g1",
+     "kind": "process",
+     "title": "Still waiting on supplier 8D responses",
+     "people": 5,
+     "where": [
+      "team-channel",
+      "shared-tracker"
+     ],
+     "cue": "still waiting on the 8D",
+     "detail": "Late 8D responses come up again and again in the team channel, and the shared tracker's overdue column keeps growing.",
+     "ask": "Which supplier 8D responses have you waited on longest, and what would help you close them?"
+    },
+    {
+     "id": "g2",
+     "kind": "tool",
+     "title": "Re-keying escapes into the QMS and the tracker",
+     "people": 4,
+     "where": [
+      "team-channel",
+      "shared-plan"
+     ],
+     "cue": "entered it twice",
+     "detail": "The same escape is typed into the QMS and then into the tracker, and the two drift apart.",
+     "ask": "Where do you enter the same escape twice, and which copy do you trust?"
+    },
+    {
+     "id": "g3",
+     "kind": "request",
+     "title": "Rebuilding escape status for the plant managers",
+     "people": 3,
+     "where": [
+      "team-channel",
+      "shared-tracker"
+     ],
+     "cue": "can you send me the latest",
+     "detail": "Plant managers ask for the latest status on open escapes, so it gets rebuilt by hand several times a week.",
+     "ask": "How often are you asked for an escape's status, and where do you go to rebuild it?"
+    },
+    {
+     "id": "g4",
+     "kind": "request",
+     "title": "Buyers asking engineers about holds",
+     "people": 4,
+     "where": [
+      "team-channel",
+      "requests-to-you"
+     ],
+     "cue": "is it on hold?",
+     "detail": "Buyers ask engineers directly whether a supplier is on hold, and the questions are passed on to you.",
+     "ask": "How many hold questions reach you in a week, and what do you look up to answer them?"
+    },
+    {
+     "id": "g5",
+     "kind": "process",
+     "title": "How-to questions on the 8D procedure",
+     "people": 3,
+     "where": [
+      "team-channel"
+     ],
+     "cue": "how do I fill in D4",
+     "detail": "Questions about completing the root cause and containment steps of the 8D procedure keep coming up in the team channel.",
+     "ask": "Which 8D steps raise the most questions, and where do you look for the answer?"
+    }
+   ]
+  }
+ },
+ "patterns": [
+  {
+   "id": "p1",
+   "kind": "chaser",
+   "title": "Chasing suppliers for overdue 8D responses",
+   "evidence": {
+    "mail": 41,
+    "meetings": 4,
+    "tasks": 18,
+    "documents": 2
+   },
+   "signals": [
+    "m1",
+    "t1",
+    "e1",
+    "d1",
+    "d5"
+   ],
+   "basis": "exact",
+   "perMonth": 45,
+   "minutesEach": 8,
+   "roles": [
+    "Supplier quality engineer",
+    "Supplier quality contact (external)",
+    "Buyer"
+   ],
+   "systems": [
+    "s2",
+    "s3",
+    "s5"
+   ],
+   "painWords": [
+    "following up",
+    "past due",
+    "no response yet"
+   ],
+   "iq": [
+    "work",
+    "fabric",
+    "foundry"
+   ],
+   "strength": 4
+  },
+  {
+   "id": "p2",
+   "kind": "recurring-report",
+   "title": "Weekly supplier scorecard assembled by hand",
+   "evidence": {
+    "mail": 4,
+    "meetings": 1,
+    "tasks": 4,
+    "documents": 2
+   },
+   "signals": [
+    "m2",
+    "t2",
+    "e2",
+    "d5",
+    "d6"
+   ],
+   "basis": "exact",
+   "perMonth": 4,
+   "minutesEach": 150,
+   "roles": [
+    "Buyer",
+    "Plant quality lead",
+    "Category manager"
+   ],
+   "systems": [
+    "s1",
+    "s2",
+    "s4",
+    "s5"
+   ],
+   "painWords": [
+    "copy into",
+    "out of date"
+   ],
+   "iq": [
+    "fabric",
+    "work"
+   ],
+   "strength": 3
+  },
+  {
+   "id": "p3",
+   "kind": "recurring-request",
+   "title": "Buyers asking whether a supplier is on hold",
+   "evidence": {
+    "mail": 22,
+    "chat": 31,
+    "documents": 1
+   },
+   "signals": [
+    "m7",
+    "c1",
+    "d7"
+   ],
+   "basis": "about",
+   "perMonth": 53,
+   "minutesEach": 5,
+   "roles": [
+    "Buyer"
+   ],
+   "systems": [
+    "s1",
+    "s2",
+    "s8"
+   ],
+   "painWords": [
+    "is it on hold",
+    "which lots"
+   ],
+   "iq": [
+    "fabric",
+    "foundry",
+    "work"
+   ],
+   "strength": 3
+  },
+  {
+   "id": "p4",
+   "kind": "handoff",
+   "title": "Escapes handed from plant quality to supplier quality",
+   "evidence": {
+    "mail": 27,
+    "chat": 19,
+    "meetings": 20,
+    "documents": 1
+   },
+   "signals": [
+    "m3",
+    "c2",
+    "e3",
+    "d2"
+   ],
+   "basis": "about",
+   "perMonth": 19,
+   "minutesEach": 25,
+   "roles": [
+    "Plant quality lead",
+    "Supplier quality engineer",
+    "Production supervisor"
+   ],
+   "systems": [
+    "s1",
+    "s2"
+   ],
+   "painWords": [
+    "missing lot numbers",
+    "send photos"
+   ],
+   "iq": [
+    "work",
+    "fabric",
+    "foundry"
+   ],
+   "strength": 3
+  },
+  {
+   "id": "p5",
+   "kind": "approval",
+   "title": "Deviation and waiver approvals routed to engineering",
+   "evidence": {
+    "mail": 14,
+    "meetings": 2,
+    "documents": 2
+   },
+   "signals": [
+    "m4",
+    "e4",
+    "d2",
+    "d3"
+   ],
+   "basis": "exact",
+   "perMonth": 14,
+   "minutesEach": 20,
+   "roles": [
+    "Manufacturing engineer",
+    "Quality engineer",
+    "Buyer"
+   ],
+   "systems": [
+    "s2",
+    "s6"
+   ],
+   "painWords": [
+    "please approve",
+    "which revision"
+   ],
+   "iq": [
+    "foundry",
+    "work",
+    "plugin"
+   ],
+   "strength": 3
+  },
+  {
+   "id": "p6",
+   "kind": "status-update",
+   "title": "Status updates on open escapes for plant managers",
+   "evidence": {
+    "mail": 18,
+    "meetings": 4
+   },
+   "signals": [
+    "m5",
+    "e1"
+   ],
+   "basis": "exact",
+   "perMonth": 18,
+   "minutesEach": 10,
+   "roles": [
+    "Plant manager"
+   ],
+   "systems": [
+    "s5"
+   ],
+   "painWords": [
+    "status update",
+    "any update"
+   ],
+   "iq": [
+    "work",
+    "fabric"
+   ],
+   "strength": 3
+  },
+  {
+   "id": "p7",
+   "kind": "templated-message",
+   "title": "PPAP document requests to new suppliers",
+   "evidence": {
+    "mail": 16,
+    "tasks": 9,
+    "documents": 1
+   },
+   "signals": [
+    "m6",
+    "t3"
+   ],
+   "basis": "exact",
+   "perMonth": 16,
+   "minutesEach": 12,
+   "roles": [
+    "New supplier contact (external)",
+    "Buyer"
+   ],
+   "systems": [
+    "s3",
+    "s6"
+   ],
+   "painWords": [
+    "please submit",
+    "missing element"
+   ],
+   "iq": [
+    "foundry",
+    "work",
+    "connector"
+   ],
+   "strength": 3
+  },
+  {
+   "id": "p8",
+   "kind": "reconciliation",
+   "title": "Keeping the tracker in step with the QMS",
+   "evidence": {
+    "chat": 24,
+    "tasks": 4,
+    "documents": 1
+   },
+   "signals": [
+    "c3",
+    "t2",
+    "d5"
+   ],
+   "basis": "about",
+   "perMonth": 8,
+   "minutesEach": 30,
+   "roles": [
+    "Quality engineer"
+   ],
+   "systems": [
+    "s2",
+    "s5"
+   ],
+   "painWords": [
+    "out of sync",
+    "copy over"
+   ],
+   "iq": [
+    "fabric"
+   ],
+   "strength": 2
+  }
+ ],
+ "useCases": [
+  {
+   "id": "u1",
+   "name": "Supplier corrective action follow-through",
+   "oneLine": "Agents chase, assemble and review each supplier corrective action; the Supplier Quality Manager decides on containment or a hold.",
+   "patterns": [
+    "p1",
+    "p4",
+    "p6",
+    "p8"
+   ],
+   "systems": [
+    "s1",
+    "s2",
+    "s3",
+    "s5"
+   ],
+   "iq": {
+    "work": "The follow-up threads, plant handoffs in Teams and the escalation review, as the signed-in engineer",
+    "fabric": "Suppliers, lots, escapes and 8D status from the supplier quality semantic model and the ERP",
+    "foundry": "The 8D procedure, the 8D template and the escalation playbook, with citations",
+    "web": "Public notices that affect a supplier's part, when one applies",
+    "connectors": "The supplier portal, through a connector or an MCP server",
+    "plugin": "A Supplier Corrective Actions business plugin with the procedure, skills and approvals"
+   },
+   "shape": "team",
+   "why": "41 follow-up emails, 18 follow-up tasks, 27 requests for lot details and 18 status emails in 30 days all serve one process that crosses three teams and four systems.",
+   "whatChanges": "Engineers stop chasing and re-keying: agents draft each follow-up, assemble the escape packet and keep one status; people review the 8D and decide.",
+   "firstStep": "This week, ask Microsoft 365 Copilot to list every open corrective action with its last supplier reply and draft the follow-ups for review.",
+   "evolution": [
+    {
+     "stage": "today",
+     "text": "Engineers chase 8D responses by email, key escape details into the QMS and the tracker, and rebuild status for the plants each week."
+    },
+    {
+     "stage": "copilot",
+     "text": "In Microsoft 365 Copilot, the engineer asks for every open follow-up and drafts the chasers from the threads and the tracker."
+    },
+    {
+     "stage": "agent",
+     "text": "A follow-up agent watches due dates in the QMS, drafts each chaser with what is missing and keeps the tracker in step."
+    },
+    {
+     "stage": "team",
+     "text": "A team of agents assembles the escape packet, reviews the 8D against the procedure and prepares the hold decision; the manager approves."
+    },
+    {
+     "stage": "plugin",
+     "text": "A Supplier Corrective Actions business plugin packages the procedure, skills, sources and approvals, governed with the organization's other agents."
+    }
+   ],
+   "ratings": {
+    "data": {
+     "value": 4,
+     "why": "The QMS and ERP feed a trusted semantic model; the tracker and the supplier portal need a connector"
+    },
+    "approval": {
+     "value": 5,
+     "why": "A supplier hold and an escalation letter are formal decisions a person makes"
+    },
+    "value": {
+     "value": 5,
+     "why": "Escapes reach the line and repeat escapes cost rework and late shipments"
+    }
+   },
+   "grounding": {
+    "models": [
+     "b2",
+     "b1"
+    ],
+    "content": [
+     "r4",
+     "r2",
+     "r6",
+     "r1"
+    ],
+    "note": "The 8D responses and procedures you open every week, the tracker you update daily and the inspection lots behind each escape"
+   },
+   "factors": {
+    "frequency": 5,
+    "effort": 5,
+    "people": 5,
+    "data": 4,
+    "approval": 5,
+    "value": 5
+   },
+   "evidenceTotal": 183,
+   "perMonth": 90.0,
+   "hoursPerMonth": 20.9,
+   "score": 96,
+   "rank": 1,
+   "orchestration": "sequential"
+  },
+  {
+   "id": "u2",
+   "name": "Supplier status answers for buyers",
+   "oneLine": "Grow the buyer-questions pilot so it answers hold and lot questions from the semantic model and the supplier list policy.",
+   "patterns": [
+    "p3"
+   ],
+   "systems": [
+    "s1",
+    "s2",
+    "s8"
+   ],
+   "iq": {
+    "work": "Who asked before and what was answered",
+    "fabric": "Holds, open lots and receipts by supplier",
+    "foundry": "The approved supplier list policy",
+    "web": null,
+    "connectors": null,
+    "plugin": null
+   },
+   "shape": "improve",
+   "why": "53 questions a month from buyers, by mail and chat, ask the same thing: is this supplier on hold and which lots are affected.",
+   "whatChanges": "Buyers get a cited answer in Teams at once; the engineer answers only the exceptions.",
+   "firstStep": "List the ten questions buyers asked most this month and test them against the pilot agent.",
+   "evolution": [
+    {
+     "stage": "today",
+     "text": "Buyers ask by mail or chat and an engineer looks up the hold in the QMS and the ERP."
+    },
+    {
+     "stage": "copilot",
+     "text": "Buyers ask Microsoft 365 Copilot, which answers from the semantic model the scorecard already uses."
+    },
+    {
+     "stage": "agent",
+     "text": "The pilot agent answers in Teams with the hold, the lots and the policy that applies, and cites each one."
+    },
+    {
+     "stage": "team",
+     "text": "It hands hold-release requests to the corrective-action team of agents for a person to approve."
+    },
+    {
+     "stage": "plugin",
+     "text": "The answers become a skill in the Supplier Corrective Actions business plugin, measured and improved over time."
+    }
+   ],
+   "ratings": {
+    "data": {
+     "value": 4,
+     "why": "Holds and lots are in the semantic model"
+    },
+    "approval": {
+     "value": 3,
+     "why": "Answers need no approval; releases do"
+    },
+    "value": {
+     "value": 3,
+     "why": "Saves engineer time and buyer waiting time"
+    }
+   },
+   "grounding": {
+    "models": [
+     "b2",
+     "b3"
+    ],
+    "content": [
+     "r1"
+    ],
+    "note": "The inspection and spend models answer most buyer questions; the team site holds the hold decisions"
+   },
+   "factors": {
+    "frequency": 4,
+    "effort": 2,
+    "people": 1,
+    "data": 4,
+    "approval": 3,
+    "value": 3
+   },
+   "evidenceTotal": 54,
+   "perMonth": 53.0,
+   "hoursPerMonth": 4.4,
+   "score": 51,
+   "rank": 5,
+   "orchestration": "handoff"
+  },
+  {
+   "id": "u3",
+   "name": "Weekly supplier scorecard, assembled and explained",
+   "oneLine": "Copilot builds the weekly scorecard from the semantic model and explains what changed, instead of copying into Excel.",
+   "patterns": [
+    "p2",
+    "p8"
+   ],
+   "systems": [
+    "s1",
+    "s2",
+    "s4",
+    "s5"
+   ],
+   "iq": {
+    "work": "Notes from the escalation review and the monthly performance review",
+    "fabric": "The supplier quality semantic model and its measures",
+    "foundry": null,
+    "web": null,
+    "connectors": null,
+    "plugin": null
+   },
+   "shape": "assist",
+   "why": "The scorecard takes about 150 minutes a week by hand, and the tracker is reconciled with the QMS about 8 times a month.",
+   "whatChanges": "The scorecard comes from one semantic model with the why behind each change; the tracker is retired.",
+   "firstStep": "This week, paste the supplier quality semantic model's link into Copilot Chat and ask which suppliers moved most since last week.",
+   "evolution": [
+    {
+     "stage": "today",
+     "text": "The scorecard is copied together from the QMS, the ERP and the tracker every week."
+    },
+    {
+     "stage": "copilot",
+     "text": "In Microsoft 365 Copilot, the manager asks the Copilot-ready supplier quality semantic model what moved and drafts the scorecard story from it."
+    },
+    {
+     "stage": "agent",
+     "text": "A scheduled agent writes the scorecard summary and posts it for review."
+    },
+    {
+     "stage": "team",
+     "text": "It hands suppliers that trend worse to the corrective-action agents."
+    },
+    {
+     "stage": "plugin",
+     "text": "The scorecard becomes a skill in the business plugin, with the same measures everywhere."
+    }
+   ],
+   "ratings": {
+    "data": {
+     "value": 5,
+     "why": "The semantic model already exists"
+    },
+    "approval": {
+     "value": 3,
+     "why": "A review, not a formal approval"
+    },
+    "value": {
+     "value": 3,
+     "why": "Time back each week and one version of the truth"
+    }
+   },
+   "grounding": {
+    "models": [
+     "b1",
+     "b3"
+    ],
+    "content": [
+     "r6",
+     "r3"
+    ],
+    "note": "A certified, Copilot-ready scorecard model plus the tracker and plant news you already read each week"
+   },
+   "factors": {
+    "frequency": 3,
+    "effort": 4,
+    "people": 4,
+    "data": 5,
+    "approval": 3,
+    "value": 3
+   },
+   "evidenceTotal": 40,
+   "perMonth": 12.0,
+   "hoursPerMonth": 14.0,
+   "score": 72,
+   "rank": 2,
+   "orchestration": "handoff"
+  },
+  {
+   "id": "u4",
+   "name": "Deviation and waiver packet preparation",
+   "oneLine": "An agent prepares each deviation request with the drawing revision, the history and the procedure, ready for engineering approval.",
+   "patterns": [
+    "p5"
+   ],
+   "systems": [
+    "s2",
+    "s6"
+   ],
+   "iq": {
+    "work": "The request thread and the material review board notes",
+    "fabric": "Past deviations for the part and the supplier",
+    "foundry": "The nonconforming material process and the drawing specifications",
+    "web": null,
+    "connectors": "The PLM system for the current revision",
+    "plugin": null
+   },
+   "shape": "agent",
+   "why": "14 approval requests a month go to engineering, and the same question comes back each time: which revision applies.",
+   "whatChanges": "Engineering approves a complete, cited packet instead of asking for the missing pieces.",
+   "firstStep": "Write down what a complete deviation request holds and check last month's requests against it.",
+   "evolution": [
+    {
+     "stage": "today",
+     "text": "Requests go by email with attachments; engineering asks for the revision and the history."
+    },
+    {
+     "stage": "copilot",
+     "text": "Copilot drafts the request from the thread and the process document."
+    },
+    {
+     "stage": "agent",
+     "text": "An agent assembles the packet with the revision from PLM and past decisions for the part."
+    },
+    {
+     "stage": "team",
+     "text": "It joins the corrective-action team when a deviation comes from a supplier escape."
+    },
+    {
+     "stage": "plugin",
+     "text": "Deviation rules become guidance in the business plugin, with the approval kept in the policy."
+    }
+   ],
+   "ratings": {
+    "data": {
+     "value": 3,
+     "why": "PLM needs a connector; past decisions are in the QMS"
+    },
+    "approval": {
+     "value": 5,
+     "why": "Every deviation needs an engineering approval"
+    },
+    "value": {
+     "value": 4,
+     "why": "Faster approvals keep parts moving"
+    }
+   },
+   "grounding": {
+    "models": [
+     "b2"
+    ],
+    "content": [
+     "r2",
+     "r5"
+    ],
+    "note": "The procedures library and the policies site you open for every deviation"
+   },
+   "factors": {
+    "frequency": 3,
+    "effort": 2,
+    "people": 3,
+    "data": 3,
+    "approval": 5,
+    "value": 4
+   },
+   "evidenceTotal": 18,
+   "perMonth": 14.0,
+   "hoursPerMonth": 4.7,
+   "score": 64,
+   "rank": 3,
+   "orchestration": "handoff"
+  },
+  {
+   "id": "u5",
+   "name": "New supplier PPAP intake",
+   "oneLine": "An agent checks each PPAP submission against the required elements and drafts the request for what is missing.",
+   "patterns": [
+    "p7"
+   ],
+   "systems": [
+    "s3",
+    "s6"
+   ],
+   "iq": {
+    "work": "The request threads with each new supplier",
+    "fabric": null,
+    "foundry": "The PPAP requirements and the part specifications",
+    "web": null,
+    "connectors": "The supplier portal, where files are uploaded",
+    "plugin": null
+   },
+   "shape": "agent",
+   "why": "16 document requests and 9 review tasks in 30 days repeat the same checklist for each new supplier.",
+   "whatChanges": "Suppliers learn at once what is missing; engineers review complete submissions.",
+   "firstStep": "Turn the PPAP checklist into a short prompt and try it on one recent submission.",
+   "evolution": [
+    {
+     "stage": "today",
+     "text": "Engineers compare each submission with the checklist and email the supplier."
+    },
+    {
+     "stage": "copilot",
+     "text": "Copilot compares a submission with the checklist and drafts the email."
+    },
+    {
+     "stage": "agent",
+     "text": "An agent checks every new upload in the portal and drafts the request for review."
+    },
+    {
+     "stage": "team",
+     "text": "It hands complete submissions to the engineer for approval."
+    },
+    {
+     "stage": "plugin",
+     "text": "Qualification becomes a scenario in the supplier quality business plugin."
+    }
+   ],
+   "ratings": {
+    "data": {
+     "value": 3,
+     "why": "Files are in the portal; requirements are in documents"
+    },
+    "approval": {
+     "value": 4,
+     "why": "An engineer approves each qualification"
+    },
+    "value": {
+     "value": 3,
+     "why": "Faster onboarding of new suppliers"
+    }
+   },
+   "grounding": {
+    "content": [
+     "r5",
+     "r1"
+    ],
+    "note": "The approved supplier list policy and the team site's intake checklist"
+   },
+   "factors": {
+    "frequency": 3,
+    "effort": 2,
+    "people": 2,
+    "data": 3,
+    "approval": 4,
+    "value": 3
+   },
+   "evidenceTotal": 26,
+   "perMonth": 16.0,
+   "hoursPerMonth": 3.2,
+   "score": 55,
+   "rank": 4,
+   "orchestration": "sequential"
+  }
+ ],
+ "skills": [
+  {
+   "id": "k1",
+   "useCase": "u1",
+   "name": "supplier-8d-chaser",
+   "title": "Chase an overdue 8D",
+   "description": "Drafts a follow-up to a supplier whose 8D response is overdue or incomplete: what is missing, which 8D step it belongs to and when it is due, from the corrective actions tracker, the supplier's last reply and the 8D procedure. Use when you ask to \"chase the 8D\", \"follow up with the supplier on the corrective action\" or \"draft the 8D reminders\". Drafts only: you review and send.",
+   "when": [
+    "chase the 8D",
+    "follow up with the supplier on the corrective action",
+    "draft the 8D reminders"
+   ],
+   "steps": [
+    "Find the corrective actions in the tracker that are past due or missing a step",
+    "Read the supplier's last reply in your mail for each one",
+    "Check what the 8D procedure expects at that step",
+    "Draft one follow-up per supplier with what is missing and the due date",
+    "List the drafts for your review"
+   ],
+   "uses": {
+    "iq": [
+     "work",
+     "foundry"
+    ],
+    "content": [
+     "r6",
+     "r2",
+     "r4"
+    ],
+    "systems": [
+     "s2",
+     "s5"
+    ]
+   },
+   "output": "One draft follow-up per supplier, with what is missing and when it is due, ready for you to review and send",
+   "guardrails": [
+    "Drafts only: you review and send every message",
+    "Never shares pricing or another supplier's details"
+   ],
+   "where": "copilot-chat",
+   "stage": "copilot",
+   "outcomes": [
+    {
+     "label": "Rank by risk",
+     "why": "Chase the riskiest suppliers first",
+     "icon": "trend",
+     "goal": "it puts the riskiest chasers first, by days overdue and the risk of the affected part",
+     "change": "Add a step that orders the open 8D steps by days overdue and by the risk of the affected part, and say in each draft why it is near the top."
+    },
+    {
+     "label": "Escalate after two misses",
+     "why": "Follow the escalation playbook",
+     "icon": "flag",
+     "goal": "it proposes an escalation, with the step from the escalation playbook, when a supplier has missed two chasers",
+     "change": "Add a step that checks how many chasers each supplier has already had. After two, draft an escalation instead, and cite the step in the escalation playbook it follows."
+    },
+    {
+     "label": "A digest for your manager",
+     "why": "One summary instead of many updates",
+     "icon": "report",
+     "goal": "it also writes a short weekly digest of every open chaser for the Director of Quality",
+     "change": "Add a final step that sums up the week's chasers in five lines or fewer: how many went out, the three oldest and any escalations."
+    },
+    {
+     "label": "Write in the supplier's language",
+     "why": "Fewer misunderstandings",
+     "icon": "globe",
+     "goal": "each draft is written in the language the supplier contact uses, with the English beside it for your review",
+     "change": "Add a step that writes each draft in the language the supplier contact uses, and keep the English version beside it so you can review both."
+    }
+   ]
+  },
+  {
+   "id": "k2",
+   "useCase": "u1",
+   "name": "8d-response-review",
+   "title": "Review an 8D against the procedure",
+   "description": "Checks a supplier's 8D response against the 8D procedure and template: which disciplines are complete, which are weak and what to ask for next, citing the procedure for each. Use when you ask to \"review this 8D\", \"check the supplier's corrective action\" or \"is this 8D complete\".",
+   "when": [
+    "review this 8D",
+    "check the supplier's corrective action",
+    "is this 8D complete"
+   ],
+   "steps": [
+    "Open the supplier's 8D response from the library of supplier 8D responses",
+    "Compare each discipline with the 8D procedure and the template",
+    "Mark each discipline complete, weak or missing, citing the procedure",
+    "Suggest the questions to send back to the supplier"
+   ],
+   "uses": {
+    "iq": [
+     "foundry",
+     "work"
+    ],
+    "content": [
+     "r4",
+     "r2"
+    ],
+    "systems": [
+     "s3"
+    ]
+   },
+   "output": "A discipline-by-discipline review with citations, and the questions to send back",
+   "guardrails": [
+    "Cites the procedure for every finding",
+    "You decide whether the 8D is accepted"
+   ],
+   "where": "cowork",
+   "stage": "agent"
+  },
+  {
+   "id": "k3",
+   "useCase": "u1",
+   "name": "supplier-hold-brief",
+   "title": "Prepare a supplier hold decision",
+   "description": "Brings together what you need to decide on a supplier hold: the escape and its lots from the incoming inspection semantic model, the supplier's quality trend from the supplier quality semantic model, the open orders it touches and the escalation playbook's criteria. Use when you ask to \"prepare the hold decision\", \"should we put this supplier on hold\" or \"brief me on the supplier escape\".",
+   "when": [
+    "prepare the hold decision",
+    "should we put this supplier on hold",
+    "brief me on the supplier escape"
+   ],
+   "steps": [
+    "Ask Copilot for the escape's lots and their inspection results",
+    "Ask for the supplier's escape trend over the last six months",
+    "List the open orders a hold would touch",
+    "Lay out the options against the escalation playbook's criteria",
+    "Leave the decision to you"
+   ],
+   "uses": {
+    "iq": [
+     "fabric",
+     "foundry",
+     "work"
+    ],
+    "models": [
+     "b2",
+     "b1"
+    ],
+    "content": [
+     "r1"
+    ],
+    "systems": [
+     "s1"
+    ]
+   },
+   "output": "A one-page brief with the evidence, the options and their effect on open orders, every figure cited",
+   "guardrails": [
+    "A person decides every hold",
+    "Every figure cites the semantic model it came from"
+   ],
+   "where": "cowork",
+   "stage": "team"
+  },
+  {
+   "id": "k4",
+   "useCase": "u3",
+   "name": "scorecard-story",
+   "title": "Explain the weekly scorecard",
+   "description": "Writes the story behind the weekly supplier scorecard from the supplier quality semantic model: which suppliers moved, why, and what to raise in the review, each figure cited. Use when you ask to \"write the scorecard summary\", \"what changed in the supplier scorecard\" or \"prepare the weekly supplier review\".",
+   "when": [
+    "write the scorecard summary",
+    "what changed in the supplier scorecard",
+    "prepare the weekly supplier review"
+   ],
+   "steps": [
+    "Ask Copilot for this week's scorecard measures by supplier",
+    "Compare them with last week and with the targets",
+    "Explain the three biggest moves with the escapes behind them",
+    "Draft the talking points for the review"
+   ],
+   "uses": {
+    "iq": [
+     "fabric",
+     "work"
+    ],
+    "models": [
+     "b1"
+    ],
+    "content": [
+     "r3"
+    ],
+    "systems": [
+     "s4"
+    ]
+   },
+   "output": "A short story and three talking points for the weekly review, each figure cited",
+   "where": "copilot-chat",
+   "stage": "copilot",
+   "outcomes": [
+    {
+     "label": "Lead with the biggest movers",
+     "why": "What changed comes first",
+     "icon": "trend",
+     "goal": "it opens with the three suppliers that moved most and the reason behind each move",
+     "change": "Reorder the output so it opens with the three biggest moves, each with the escapes or deliveries behind it, before the full scorecard."
+    },
+    {
+     "label": "Add the open 8Ds",
+     "why": "Tie the scorecard to the follow-ups",
+     "icon": "repeat",
+     "goal": "each supplier that moved also shows its open corrective actions from the tracker",
+     "change": "Add a step that looks up each supplier that moved in the corrective actions tracker and lists its open 8D steps with their due dates."
+    },
+    {
+     "label": "Make it a Teams post",
+     "why": "Share it where the buyers are",
+     "icon": "chat",
+     "goal": "it ends with a short Teams post for buyers and plant quality leads, ready for your review",
+     "change": "Add a final step that turns the story into a Teams post of eight lines or fewer, with the three moves and where to find the full scorecard."
+    },
+    {
+     "label": "Compare with the targets",
+     "why": "Every supplier against its goal",
+     "icon": "target",
+     "goal": "every supplier is shown against its target, and the ones below target are flagged",
+     "change": "Add a step that compares each supplier's measures with its target and flags the ones below it, with how far below."
+    }
+   ]
+  },
+  {
+   "id": "k5",
+   "useCase": "u3",
+   "name": "tracker-qms-check",
+   "title": "Check the tracker against the QMS",
+   "description": "Finds where the corrective actions tracker and the supplier quality semantic model disagree before the weekly review: actions closed in one and open in the other, missing dates and duplicate rows. Use when you ask to \"reconcile the tracker\", \"check the scorecard data\" or \"what is out of step with the QMS\".",
+   "when": [
+    "reconcile the tracker",
+    "check the scorecard data",
+    "what is out of step with the QMS"
+   ],
+   "steps": [
+    "Read the open rows in the corrective actions tracker",
+    "Ask Copilot for the same corrective actions from the supplier quality semantic model",
+    "List every difference with the row and the record it disagrees with",
+    "Suggest the fix for each, for you to make"
+   ],
+   "uses": {
+    "iq": [
+     "fabric",
+     "work"
+    ],
+    "models": [
+     "b1"
+    ],
+    "content": [
+     "r6"
+    ],
+    "systems": [
+     "s2",
+     "s5"
+    ]
+   },
+   "output": "A list of differences between the tracker and the QMS, with a suggested fix for each",
+   "guardrails": [
+    "Reads only: you change the tracker and the QMS"
+   ],
+   "where": "copilot-chat",
+   "stage": "agent"
+  },
+  {
+   "id": "k6",
+   "useCase": "u2",
+   "name": "supplier-status-answer",
+   "title": "Answer a buyer's supplier question",
+   "description": "Answers a buyer's question about a supplier's status (on hold, open corrective actions, recent escapes) from the incoming inspection semantic model and the team site, in a reply the buyer can act on. Use when a buyer asks \"is this supplier on hold\", \"any open issues with this supplier\" or \"can we order from this supplier\".",
+   "when": [
+    "is this supplier on hold",
+    "any open issues with this supplier",
+    "can we order from this supplier"
+   ],
+   "steps": [
+    "Ask Copilot for the supplier's holds and open escapes",
+    "Check the hold decisions on the team site",
+    "Draft a two-line answer with what the buyer can do"
+   ],
+   "uses": {
+    "iq": [
+     "fabric",
+     "work"
+    ],
+    "models": [
+     "b2"
+    ],
+    "content": [
+     "r1"
+    ],
+    "systems": [
+     "s1",
+     "s2"
+    ]
+   },
+   "output": "A short answer for the buyer, with the hold status and what to do next",
+   "where": "copilot-chat",
+   "stage": "copilot"
+  },
+  {
+   "id": "k7",
+   "useCase": "u4",
+   "name": "deviation-packet",
+   "title": "Assemble a deviation packet",
+   "description": "Assembles a deviation or waiver request: the nonconformance, the drawing revision, the lots affected and the steps of the nonconforming material process, ready for engineering review. Use when you ask to \"prepare the deviation request\", \"build the waiver packet\" or \"what does engineering need for this deviation\".",
+   "when": [
+    "prepare the deviation request",
+    "build the waiver packet",
+    "what does engineering need for this deviation"
+   ],
+   "steps": [
+    "Find the nonconformance and its lots",
+    "Bring in the drawing revision from the PLM",
+    "Follow the nonconforming material process for what the packet needs",
+    "Assemble the packet and list what is still missing"
+   ],
+   "uses": {
+    "iq": [
+     "foundry",
+     "fabric"
+    ],
+    "models": [
+     "b2"
+    ],
+    "content": [
+     "r5",
+     "r2"
+    ],
+    "systems": [
+     "s2",
+     "s6"
+    ]
+   },
+   "output": "A deviation packet ready for engineering review, with what is still missing",
+   "where": "cowork",
+   "stage": "agent"
+  },
+  {
+   "id": "k8",
+   "useCase": "u5",
+   "name": "ppap-request",
+   "title": "Request PPAP documents",
+   "description": "Drafts the PPAP document request for a new supplier from the approved supplier list policy and the part's requirements, with a checklist of what is due and when. Use when you ask to \"send the PPAP request\", \"what PPAP documents do we need\" or \"start the new supplier intake\".",
+   "when": [
+    "send the PPAP request",
+    "what PPAP documents do we need",
+    "start the new supplier intake"
+   ],
+   "steps": [
+    "Read the part's requirements and the approved supplier list policy",
+    "List the PPAP elements the part needs",
+    "Draft the request with a checklist and due dates"
+   ],
+   "uses": {
+    "iq": [
+     "foundry",
+     "work"
+    ],
+    "content": [
+     "r5"
+    ],
+    "systems": [
+     "s3",
+     "s6"
+    ]
+   },
+   "output": "A draft PPAP request with a checklist of documents and due dates",
+   "guardrails": [
+    "Drafts only: you send the request"
+   ],
+   "where": "copilot-chat",
+   "stage": "copilot"
+  }
+ ],
+ "chosen": {
+  "useCase": "u1",
+  "name": "Supplier corrective action follow-through",
+  "appName": "Supplier Quality Desk",
+  "recordNoun": "corrective action",
+  "recordNounPlural": "corrective actions",
+  "why": "It has the most evidence, crosses three teams and four systems, and ends in a formal decision a person keeps: the right shape for a team of agents.",
+  "alternatives": [
+   "u3",
+   "u4",
+   "u5",
+   "u2"
+  ],
+  "audience": {
+   "primary": "Director of Quality",
+   "secondary": [
+    "Plant managers",
+    "Procurement leads",
+    "IT and data team"
+   ],
+   "goal": "Choose a first pilot for supplier quality"
+  },
+  "process": {
+   "span": "from the escape to the verified supplier fix",
+   "basis": "estimate",
+   "today": [
+    {
+     "step": "Log the escape and gather lot numbers and photos",
+     "who": "Plant quality lead",
+     "systems": [
+      "ERP",
+      "QMS",
+      "Email"
+     ],
+     "minutes": 25,
+     "elapsed": 240,
+     "handoff": true,
+     "pain": "Lot numbers and photos arrive in pieces"
+    },
+    {
+     "step": "Open the corrective action and notify the supplier",
+     "who": "Supplier quality engineer",
+     "systems": [
+      "QMS",
+      "Supplier portal"
+     ],
+     "minutes": 20,
+     "elapsed": 60,
+     "pain": "The same details are keyed into two systems"
+    },
+    {
+     "step": "Chase the supplier for containment and the 8D",
+     "who": "Supplier quality engineer",
+     "systems": [
+      "Email",
+      "Excel tracker"
+     ],
+     "minutes": 35,
+     "elapsed": 4320,
+     "pain": "Following up again and again"
+    },
+    {
+     "step": "Review the 8D against the procedure",
+     "who": "Supplier quality engineer",
+     "systems": [
+      "QMS",
+      "PLM"
+     ],
+     "minutes": 30,
+     "elapsed": 120,
+     "handoff": true,
+     "pain": "Each step checked against the procedure by hand"
+    },
+    {
+     "step": "Decide on containment or a supplier hold",
+     "who": "Supplier Quality Manager",
+     "systems": [
+      "QMS",
+      "ERP"
+     ],
+     "minutes": 15,
+     "elapsed": 1440,
+     "handoff": true,
+     "pain": "Deciding with part of the picture"
+    },
+    {
+     "step": "Tell buyers and plants and update the tracker",
+     "who": "Supplier quality engineer",
+     "systems": [
+      "Email",
+      "Teams",
+      "Excel tracker"
+     ],
+     "minutes": 20,
+     "elapsed": 60,
+     "pain": "Status lives in three places"
+    },
+    {
+     "step": "Verify the fix at incoming inspection and close",
+     "who": "Incoming inspector",
+     "systems": [
+      "ERP",
+      "QMS"
+     ],
+     "minutes": 25,
+     "elapsed": 10080,
+     "pain": "Closing waits for the next delivery"
+    }
+   ]
+  },
+  "volume": {
+   "perMonth": 32,
+   "basis": "about",
+   "note": "About 32 corrective actions open each month, from the follow-ups and the tracker; replace it with the QMS count"
+  },
+  "pains": [
+   {
+    "text": "Suppliers are chased by hand",
+    "evidence": "41 follow-up emails and 18 follow-up tasks in 30 days",
+    "patterns": [
+     "p1"
+    ]
+   },
+   {
+    "text": "Escape details arrive in pieces",
+    "evidence": "27 requests for photos and lot numbers and 19 chat handoffs",
+    "patterns": [
+     "p4"
+    ]
+   },
+   {
+    "text": "Status lives in three places",
+    "evidence": "18 status emails and the tracker reconciled about 8 times a month",
+    "patterns": [
+     "p6",
+     "p8"
+    ]
+   }
+  ],
+  "kpis": [
+   {
+    "name": "Days from escape to supplier containment",
+    "baseline": "Median from the QMS, last 90 days",
+    "target": "2 days or less",
+    "owner": "Supplier Quality Manager",
+    "cadence": "Weekly"
+   },
+   {
+    "name": "8D responses past due",
+    "baseline": "The open corrective actions tracker this month",
+    "target": "Half of today's count",
+    "owner": "Supplier Quality Manager",
+    "cadence": "Weekly"
+   },
+   {
+    "name": "Hands-on minutes per corrective action",
+    "baseline": "A time study of 20 recent cases",
+    "target": "From 170 to 70 minutes or less",
+    "owner": "Director of Quality",
+    "cadence": "Monthly"
+   },
+   {
+    "name": "Repeat escapes from the same supplier",
+    "baseline": "QMS, last 12 months",
+    "target": "Down by a third",
+    "owner": "Director of Quality",
+    "cadence": "Quarterly"
+   }
+  ],
+  "data": {
+   "work": [
+    "Supplier follow-up threads and the escalation review",
+    "Plant handoffs in Teams"
+   ],
+   "fabric": [
+    "Supplier quality semantic model: suppliers, lots, escapes, 8D status",
+    "ERP receipts and inspection results in OneLake"
+   ],
+   "foundry": [
+    "Supplier corrective action procedure (8D) and the 8D template",
+    "Supplier escalation playbook",
+    "Approved supplier list policy"
+   ],
+   "web": [
+    "Public notices that affect a supplier's part, such as a published recall"
+   ],
+   "connectors": [
+    "Supplier portal, through a Copilot connector or an MCP server"
+   ]
+  },
+  "approvals": [
+   {
+    "decision": "Place a supplier on hold",
+    "who": "Supplier Quality Manager",
+    "when": "Before the ERP blocks new receipts"
+   },
+   {
+    "decision": "Send an escalation letter to the supplier",
+    "who": "Supplier Quality Manager",
+    "when": "Before anything leaves the company"
+   },
+   {
+    "decision": "Close the corrective action",
+    "who": "Supplier quality engineer",
+    "when": "After incoming inspection verifies the fix"
+   }
+  ],
+  "humanDecision": "Contain at the plant, escalate the supplier or place it on hold, with the cited 8D review in front of the Supplier Quality Manager",
+  "experiences": [
+   {
+    "id": "console",
+    "fit": "featured",
+    "why": "Supplier quality engineers work each corrective action here: the agents' findings, the decision and the follow-through."
+   },
+   {
+    "id": "copilot",
+    "fit": "featured",
+    "why": "The Supplier Quality Manager asks which suppliers are trending worse, answered from the semantic model, then hands the work to the agents."
+   },
+   {
+    "id": "teams",
+    "fit": "featured",
+    "why": "Plant quality leads hand escapes to the agents in the plant quality channel instead of chasing by chat."
+   },
+   {
+    "id": "website",
+    "fit": "optional",
+    "why": "A supplier portal assistant could show suppliers what is outstanding, with no Work IQ; not the first need."
+   },
+   {
+    "id": "voice",
+    "fit": "optional",
+    "why": "A voice line for suppliers' quality contacts is possible later; most of this work happens in writing."
+   }
+  ],
+  "lead": "console",
+  "openQuestions": [
+   "Which plants and suppliers should a pilot cover first?",
+   "Who besides the Supplier Quality Manager may place a supplier on hold?",
+   "Can the supplier portal be reached through a connector or an API today?",
+   "Which semantic model is the source of truth for supplier status?"
+  ],
+  "plugin": {
+   "name": "Supplier Corrective Actions",
+   "owner": "Supplier Quality",
+   "process": "From an escape to a verified supplier fix: containment, the 8D review, the hold decision and closure.",
+   "guidance": [
+    {
+     "level": "Process",
+     "text": "Supplier corrective actions"
+    },
+    {
+     "level": "Scenario",
+     "text": "A repeat escape from the same supplier"
+    },
+    {
+     "level": "Case type",
+     "text": "A dimensional nonconformance found at incoming inspection"
+    }
+   ],
+   "skills": [
+    {
+     "name": "Chase an overdue 8D",
+     "desc": "Drafts the follow-up with what is missing and when it is due"
+    },
+    {
+     "name": "Review an 8D against the procedure",
+     "desc": "Checks each step against the procedure and the template"
+    },
+    {
+     "name": "Prepare a supplier hold decision",
+     "desc": "Brings the evidence, the options and the effect on open orders"
+    },
+    {
+     "name": "Brief the plants and buyers",
+     "desc": "Status by supplier, every figure cited"
+    }
+   ],
+   "tools": [
+    {
+     "name": "Supplier quality semantic model",
+     "iq": "fabric",
+     "access": "Read"
+    },
+    {
+     "name": "Quality procedures knowledge base",
+     "iq": "foundry",
+     "access": "Read"
+    },
+    {
+     "name": "Work IQ",
+     "iq": "work",
+     "access": "Read, employees only"
+    },
+    {
+     "name": "Supplier portal",
+     "iq": "connector",
+     "access": "Read"
+    },
+    {
+     "name": "QMS · update corrective action",
+     "iq": "action",
+     "access": "Write, with approval"
+    },
+    {
+     "name": "ERP · place supplier hold",
+     "iq": "action",
+     "access": "Write, with approval"
+    }
+   ],
+   "sources": [
+    {
+     "title": "Supplier corrective action procedure (8D)",
+     "iq": "foundry"
+    },
+    {
+     "title": "Supplier escalation playbook",
+     "iq": "foundry"
+    },
+    {
+     "title": "Approved supplier list policy",
+     "iq": "foundry"
+    }
+   ],
+   "approvals": [
+    "Supplier hold",
+    "Escalation letters",
+    "Closing a corrective action"
+   ]
+  }
+ }
+}

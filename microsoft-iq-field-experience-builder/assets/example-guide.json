@@ -1,0 +1,724 @@
+{
+ "meta": {
+  "customer": "Contoso Health Plans",
+  "tpid": "Fictional example",
+  "vertical": "Health & Life Sciences · Payor",
+  "useCase": "Resolving complex post-care claim cases",
+  "demoFile": "contoso-health-plans-advocacy-case-desk-demo.html",
+  "persona": "Director, Complex Case Advocacy (Marisol Vance in the demo)",
+  "date": "17 Nov 2026"
+ },
+ "A": {
+  "summary": "A **sample run** of the Microsoft IQ Experience Builder for Contoso Health Plans: an Advocacy Case Desk where five Microsoft Foundry agents resolve complex claim cases after care, with a person deciding before anything changes. The same agents meet people in four places: the operations console, Microsoft Copilot (starting with a plain data question on the Power BI semantic model), a Teams channel and, for customers, a website assistant and a voice line that never use Work IQ.",
+  "snapshot": [
+   {
+    "label": "Vertical",
+    "value": "Health and life sciences · payor"
+   },
+   {
+    "label": "Target persona",
+    "value": "CFO, with the Head of Customer Experience and the CIO"
+   },
+   {
+    "label": "Use case",
+    "value": "Complex post-care claim cases (surprise bills)"
+   },
+   {
+    "label": "Lead IQ",
+    "value": "Fabric IQ, then Foundry IQ for the rule"
+   },
+   {
+    "label": "Channels in the demo",
+    "value": "Console · Microsoft Copilot · Teams · website · voice"
+   },
+   {
+    "label": "MSX and usage",
+    "value": "Not looked up for this sample"
+   }
+  ],
+  "narrative": "Customers who get a surprise bill after care call, chat and wait. Advocates rebuild each case by hand across claims, procedures and provider threads. With Microsoft IQ, agents in Microsoft Foundry reach the claims (Fabric IQ), the procedure and federal rule (Foundry IQ and Web IQ) and the team's commitments (Work IQ, for employees only), and a person approves the fix. Leaders get the numbers in Microsoft Copilot from the semantic model they already trust, and customers get answers on the website and the phone.",
+  "useCaseName": "Advocacy Case Desk: complex post-care claim cases",
+  "leadIQ": "Fabric IQ",
+  "atm": "Contact center and member services (payor)",
+  "selectionNote": "Chosen because it touches every channel the user asked to show and has a public rule to cite. Validate the scenario with the account team before using it with the customer.",
+  "fy27": {
+   "lead": "Agentify your business processes",
+   "entryPoint": "Agentify your business processes",
+   "cue": "\"contact center, member services, call volume, agent assist\" (p.73)",
+   "outcome": "Complex cases resolved faster, with fewer transfers and fewer surprise-bill escalations",
+   "kpi": "Median days to resolve; cases open past 14 days without a plan",
+   "rationale": "The case work spans claims, policy, provider threads and the customer conversation; it needs agents with shared context and a human decision.",
+   "validation": [
+    "Confirm the cue with the account team",
+    "Confirm the lead persona"
+   ]
+  },
+  "options": [
+   {
+    "name": "Complex post-care claim cases (Advocacy Case Desk)",
+    "seed": "Payor cue: contact center and member services (p.73)",
+    "agents": "Case Resolution Planner, Benefit Rules Analyst, Advocate Liaison, Claim Adjustment Agent, Case Watch · Fabric, Foundry, Work, Web IQ",
+    "why": "Shows every channel and a cited public rule",
+    "chosen": true
+   },
+   {
+    "name": "Utilization management",
+    "seed": "Payor cue: intelligent prior authorization (p.73)",
+    "agents": "Intake, policy, clinical review and notification agents",
+    "why": "Strong fit; already shown in other runs"
+   },
+   {
+    "name": "Operational analytics",
+    "seed": "Payor cue: Member 360, real-time operational intelligence (p.73)",
+    "agents": "Copilot on semantic models, then an analyst agent",
+    "why": "Good opener for the Copilot data question"
+   }
+  ]
+ },
+ "B": {
+  "intro": "Opportunity and usage lookups were **not run** for this sample. Run the skill with MSX and Power BI access to fill this section.",
+  "opportunities": [],
+  "usageHeadline": [
+   "Not looked up for this sample run."
+  ],
+  "notes": []
+ },
+ "C": {
+  "vertical": "Health & Life Sciences · Payor",
+  "pages": "67–73",
+  "priority": [
+   {
+    "q": "Where do members experience the most friction today — enrollment, prior authorizations, care coordination, or contact center interactions — and what would eliminating that friction mean for member retention and STAR performance?",
+    "listen": "Surprise bills, repeat calls, transfers, advocacy backlog"
+   },
+   {
+    "q": "If you could deploy AI agents across your operations tomorrow, where would they create the most immediate value — reducing administrative burden in claims, accelerating prior auth decisions, closing care gaps, or detecting fraud and waste — and what measurable outcome would you expect to move in the first 90 days?",
+    "listen": "A named measure and a 90-day horizon"
+   },
+   {
+    "q": "How are you ensuring your agents actually understand how your business works (your data, workflows, people, policies) without you having to teach it every time?",
+    "listen": "Pilots that stall, rebuilt grounding, conflicting answers"
+   }
+  ],
+  "general": [
+   "Where are your biggest cost pressures today — medical cost trend, claims administration, prior authorization volume, or administrative workforce — and how confident are you that your current systems and processes can address them at the scale your organization requires?",
+   "With the January 2027 CMS interoperability and prior authorization API mandates approaching, where does your organization stand on readiness — and what does closing that gap require from a data, technology, and partner perspective?",
+   "Where do members experience the most friction today — enrollment, prior authorizations, care coordination, or contact center interactions — and what would eliminating that friction mean for member retention and STAR performance?",
+   "If you could deploy AI agents across your operations tomorrow, where would they create the most immediate value — reducing administrative burden in claims, accelerating prior auth decisions, closing care gaps, or detecting fraud and waste — and what measurable outcome would you expect to move in the first 90 days?",
+   "What are the 2–3 strategic bets that will determine whether your plan outperforms competitors over the next 3 years — cost-effective care delivery, AI-enabled operational efficiency, expanded membership, or regulatory resilience — and where is the biggest gap between your ambition and your current ability to execute?"
+  ],
+  "compete": [
+   "As AI evolves from insight to autonomous action, what would need to be true—across governance, patient privacy, data, and control—for you to trust AI agents to operate at scale in your organization?",
+   "As you evaluate investments across AI, data, and operations, how are you balancing point solutions versus a unified platform—and what trade-offs are you most concerned about?"
+  ],
+  "persona": {
+   "name": "Chief Experience Officer (p.70)",
+   "questions": [
+    "How are member expectations for personalized, seamless experiences changing — and where do you fall short today?",
+    "What’s preventing you from delivering a true 360-degree view of each member?",
+    "How are you using data and insights to anticipate member needs and personalize engagement?",
+    "Where do legacy systems create friction in the member or employee experience?",
+    "How do you connect experience improvements to retention and revenue?"
+   ]
+  },
+  "cues": [
+   {
+    "cue": "contact center, member services, call volume, agent assist…",
+    "useCase": "Member experience and engagement",
+    "entry": "Agentify your business processes",
+    "heard": "To confirm"
+   },
+   {
+    "cue": "Member 360, real-time operational intelligence, data platform modernization, lakehouse, provider analytics, value-based care contracting",
+    "useCase": "Operational analytics",
+    "entry": "Amplify your intelligence",
+    "heard": "To confirm"
+   }
+  ],
+  "amplifyHero": [
+   "“How are you ensuring your agents actually understand how your business works (your data, workflows, people, policies) without you having to teach it every time?”",
+   "“What would need to be true for you to trust an AI agent to take accurate action in your core business processes?”",
+   "“Where do you see duplication and rework slowing down your AI solutions from reaching production at scale?”"
+  ],
+  "amplifyIndicators": [
+   "Generic, non-grounded answers",
+   "Conflicting answers across agents",
+   "Fragmented signals across systems (hard to access/reuse)",
+   "Low confidence in AI-driven decisions",
+   "Quality declines as data scales",
+   "No compounding intelligence (standalone deployments)",
+   "Pilots stall without shared context",
+   "Teams rebuilding grounding and logic from scratch",
+   "High token usage / slow, bloated responses"
+  ],
+  "platform": [
+   "Where is the customer already getting value: Copilot, Fabric, Foundry or GitHub Copilot?",
+   "What context is missing to deliver a business outcome?",
+   "Which missing IQ unlocks the next outcome?",
+   "Which Power BI semantic models do leaders trust today for this process, and who owns them?",
+   "Where do the policies and knowledge for this process live, and who may see which parts?",
+   "Which platforms hold the data behind today's reports (Databricks, Snowflake, S3), and which Power BI semantic models read them?",
+   "Which agent frameworks and models do your developers use today?",
+   "Which channel matters most for the people on the other side: the website, the phone or the app?",
+   "Which process would you package first as a business plugin, and who curates that know-how today?",
+   "Who would annotate production runs and say what good looks like for the agents' work?",
+   "Which meetings should an agent follow live, and which events (a reply, a file, a status change) should start an agent without a request?",
+   "Do any agents need to run on your own Kubernetes clusters or containers, or is Foundry-hosted fine?"
+  ]
+ },
+ "D": {
+  "opening": "Open on the customer's problem in the CFO's terms: complex claim cases after care cost time and trust, and every day without a plan adds calls and escalations. Say what they will see: agents that do the work with a person in charge, the same agents in Copilot, Teams, the website and the phone, and the numbers from the semantic model they already trust.",
+  "scenes": [
+   {
+    "time": "0:00",
+    "says": "A normal Friday on the case desk: four numbers and three alerts.",
+    "clicks": "Open the demo full screen; point to the KPIs and the first alert.",
+    "expect": "The dashboard with 1,284 open complex cases and 212 open past 14 days without a plan.",
+    "why": "Starts in their work, not in architecture.",
+    "pause": "Ask which number the CFO watches.",
+    "recovery": "Press R to reset.",
+    "transition": "One case is due at 16:00."
+   },
+   {
+    "time": "0:45",
+    "says": "ADV-26-30574: a $4,640 anesthesia bill after in-network surgery, call-back at 16:00. The run starts from an event: Case Watch picked up the 08:42 reply in the billing office thread. Each agent reasons in the open, then folds it into one line that says what it did.",
+    "clicks": "Select **ADV-26-30574**, then **Run advocacy agents**. Select the planner's **What it did** line to show its reasoning. Point to **Powered by** on a reasoning step and the **Returned** answer under it, then to the handoff, where the next agent is @mentioned.",
+    "expect": "The workspace opens; the run clock starts.",
+    "why": "One concrete case makes the value real.",
+    "pause": "",
+    "recovery": "Select ← Dashboard and reopen the case.",
+    "transition": "Watch the agents work."
+   },
+   {
+    "time": "1:15",
+    "says": "Five Foundry agents do about 16 minutes of work before the decision, shown as a time-lapse, and each finding says which IQ it came from. The Claim Adjustment Agent and Case Watch run as hosted agents in Foundry. Each agent uses the model that fits its job, including an Anthropic model for the Benefit Rules Analyst.",
+    "clicks": "Let Investigates run; set the pace to 2× or select **Skip replay** if short on time.",
+    "expect": "Working clocks, progress lines and findings with their IQ labels.",
+    "why": "Honest timing builds trust: agents take minutes, not seconds, and still save days.",
+    "pause": "Point to the Benefit Rules Analyst's progress line (12 min).",
+    "recovery": "Select Skip replay.",
+    "transition": "Here is what no system recorded."
+   },
+   {
+    "time": "2:30",
+    "says": "The Advocate Liaison found the provider's commitment in an email thread: that is Work IQ, inside the organization only. When the liaison asks how to send the confirmation, answer it: agents ask instead of guessing.",
+    "clicks": "Point to the liaison finding; select **Sources** to show what each IQ found, then Esc. Answer the liaison's question with **Secure inbox and post**.",
+    "expect": "The finding with its Work IQ label, then the knowledge view.",
+    "why": "The aha: context people carry in their inboxes.",
+    "pause": "Let the combined answer land.",
+    "recovery": "Esc closes the view.",
+    "transition": "Ask the agents directly."
+   },
+   {
+    "time": "3:30",
+    "says": "Anyone on the case can ask the agents in plain words.",
+    "clicks": "In the case chat, select **Why does the customer owe $4,640?**",
+    "expect": "The consent form has no effect for anesthesiology, so the in-network level applies and the customer owes $296, with three sources.",
+    "why": "Answers are grounded and cited.",
+    "pause": "",
+    "recovery": "",
+    "transition": "Now a person decides."
+   },
+   {
+    "time": "4:30",
+    "says": "Marisol approves; nothing changes before that.",
+    "clicks": "Select **Approve resolution plan** (or show **Revise: this claim only** first). Scroll to **Action receipts**: three allowed, the delete blocked by the admin ceiling.",
+    "expect": "Executes and Monitors run; the dashboard KPI moves 212 → 197.",
+    "why": "Human in charge, visible consequence.",
+    "pause": "",
+    "recovery": "Press R to reset.",
+    "transition": "How does it work?"
+   },
+   {
+    "time": "6:00",
+    "says": "How it works: the Contoso IQ lane of business plugins, the four IQs plus 350+ connectors, the request, the handoffs, Fabric IQ, Foundry IQ (now with the knowledge graph) and the harness, with where each agent runs.",
+    "clicks": "Select **How it works** (it opens on the **Microsoft IQ** tab); point to **Why a toolbox** (single sign-in, one version, guardrails, tool search) and expand a toolbox to show its skills; **Play the request**; **Play the handoffs**; **Ask the question**; **Run the retrieval**; one model what-if in **Agent details · harness and models**. Agents working together opens on **Before agents** (11.4 days, five handoffs), then **With agents**. On Fabric IQ, **Current landscape** (dashboards on Import and DirectQuery models, ETL, three numbers; hover a dashboard to trace it), point to **Agents and Copilot today** (they reach the models, then stitch the rest), then **Play the transition** through **Data Everywhere Unlocked for Agents** (the Databricks lakehouse carried forward, the claims and case databases mirrored, Snowflake Iceberg tables in OneLake, S3 shortcuts, **One copy, any engine**, the same models on Direct Lake, one number, the strip of other sources); on the historical lakehouse, **Change the platform** to the customer's own if it is not Databricks, then **From models to meaning**: let it build, **Evolve to version 2**, **Ask the question**. On Foundry IQ select **Knowledge graph** then **Walk the graph**; on **Agent details · harness and models** point to the where-it-runs row, **Reaches the ontology through** and the agent details, then open **Compare all agents side by side**. The **Web IQ** tab, next to Foundry IQ, has its own scene next. On Data Everywhere Unlocked for Agents point to the ontology example; on Foundry IQ scroll to **Foundry IQ knowledge sources**, and under the graph to **How knowledge graphs work**; on Agent details edit a cell and **Copy table**; at the bottom of any tab, **Learn more**.",
+    "expect": "The tabs in order, from Microsoft IQ Platform to Continuous improvement.",
+    "why": "IT sees one governed platform.",
+    "pause": "",
+    "recovery": "Esc closes the window.",
+    "transition": "The know-how every agent inherits."
+   },
+   {
+    "time": "13:30",
+    "says": "Web IQ is the world, scoped and cited: one public question from the Benefit Rules Analyst, one Auto Advanced call through the toolbox, only the three federal sites in the scope, a second pass for the exception, passages with retrieval time, Browse for the exact paragraph. No case details leave: Web IQ is not covered by Microsoft's BAA, so no PHI in queries; Zero Query Logging for regulated customers on request.",
+    "clicks": "How it works, **Web IQ** tab (next to Foundry IQ); **Walk the call** through the eight steps; then **What it provides**, **Where it's used** (hover a scope), **Versus open web search** and **Test it in the Playground**. On Data Everywhere Unlocked for Agents point to the ontology example; on Foundry IQ scroll to **Foundry IQ knowledge sources**, and under the graph to **How knowledge graphs work**; on Agent details edit a cell and **Copy table**; at the bottom of any tab, **Learn more**.",
+    "expect": "The question and what stays inside, the call and the scope, two retrieval passes, cited passages, Browse, then the answer with Foundry IQ and Fabric IQ; capability cards with what each one does in this case, and this scenario's own sample queries to try in the Web IQ Playground.",
+    "why": "Fresh public context with the governance a regulated customer needs: approved sources only, citations, no PHI.",
+    "pause": "Ask which public sources their teams trust and who owns that list.",
+    "recovery": "Show all clears the steps.",
+    "transition": "The know-how every agent inherits."
+   },
+   {
+    "time": "14:45",
+    "says": "Contoso IQ: one business plugin carries the advocacy team's know-how (3 guidance levels, 4 skills, 6 tools, 4 sources, 3 approvals) to every agent: Foundry agents first, then Teams and Copilot, Copilot Studio and GitHub Copilot. Each skill is a file the agents load when the task calls for it; show one. Position business plugins as the customer's own IQ; Frontier program, so early access. The files are illustrative.",
+    "clicks": "Select **Open the plugin** (or press **P**); on the first skill select **Open SKILL.md**, then toolbox.json in the tree; **Close**, then **Play: one plugin, many agents**.",
+    "expect": "The plugin, then each place that reuses it, ending in Agent 365 governance.",
+    "why": "The customer's process know-how becomes a reusable, governed asset.",
+    "pause": "Ask which process they would package first.",
+    "recovery": "Esc closes the plugin.",
+    "transition": "And the agents get better every week."
+   },
+   {
+    "time": "16:15",
+    "says": "The improvement loop (How it works, Continuous improvement): establish what good looks like, identify what keeps going wrong, optimize with candidate fixes, validate and ship. Then the agent's Foundry page: Insights finds the token spike, Agent Optimizer runs four candidates, the team promotes the winner, Monitor proves it.",
+    "clicks": "Open **Continuous improvement** and **Walk the loop**; select **Open case-resolution-planner in Foundry**; on **Insights** select **Send to Agent Optimizer**; when the run shows **Succeeded**, select **Promote**; open **Monitor**. On **Rubric evaluators**, change a weight on **Multi-IQ grounding**; in Foundry, **Evaluation**, open it and **Save as new version**.",
+    "expect": "The loop, then the Foundry agent page: a run that goes from queued to succeeded, quality 0.76 to 0.91, version 7 promoted and validated.",
+    "why": "Agents improve from production signals with people in charge.",
+    "pause": "Ask who would annotate runs on their side.",
+    "recovery": "Wait for Succeeded before Promote.",
+    "transition": "Where people already work."
+   },
+   {
+    "time": "18:45",
+    "says": "Before any agent: Microsoft Copilot (Home = Chat and Cowork) answers from the Power BI semantic model they already trust, with their security and labels. The knowledge bubble says so, then gets out of the way.",
+    "clicks": "Select **Microsoft Copilot**; let the first answer finish; open the reasoning line, the label and the references. Let the knowledge bubble close on its own or select **Got it**; **Talk to your data** at the top reopens it.",
+    "expect": "Reasoning for 18s folds; a chart by region; the Confidential label on the conversation and the model.",
+    "why": "Day-one value from governed data; sets up agents.",
+    "pause": "Let the label popover sit.",
+    "recovery": "Close and reopen with M.",
+    "transition": "Now ask the agents to do the work."
+   },
+   {
+    "time": "20:15",
+    "says": "The agents work in Copilot: about four minutes of work, folded into one line when done. Marisol approves the Teams post. For the brief and the post, Auto suggests Cowork; the Word brief keeps the most restrictive label.",
+    "clicks": "Select the next suggestion, then the blockers question, then the brief-and-post request; select **Continue in Cowork**, open the Word brief, then **Post**.",
+    "expect": "Thinking with each agent; a blockers chart; a post that waits for Post.",
+    "why": "Depth where people work, with approval.",
+    "pause": "",
+    "recovery": "",
+    "transition": "The customer's side."
+   },
+   {
+    "time": "21:30",
+    "says": "In Teams, Devon asks the planner; it works about nine minutes and answers with a card he can approve. The third request is the live huddle: the Advocate Liaison follows the transcript (Work IQ real-time meeting context, GA) and posts the actions.",
+    "clicks": "Select **Teams channel** (or press **C**); post the first message; let the planner's progress card run; approve from the card; then post the third request and follow the huddle.",
+    "expect": "A progress card with time worked; a result card; the follow-up.",
+    "why": "Agents in the flow of collaboration.",
+    "pause": "",
+    "recovery": "Restart.",
+    "transition": "The customer's side: the website."
+   },
+   {
+    "time": "23:00",
+    "says": "The website assistant answers from Jordan's own claims and the published policy, never Work IQ, and starts a guided flow.",
+    "clicks": "Select **Customer website**; open the chat; ask both questions; select **Protect my account**; open **Behind the scenes**.",
+    "expect": "An estimated share of about $296, a three-step flow for ADV-26-30574 and the no Work IQ note.",
+    "why": "Same agents and data, the right context for customers.",
+    "pause": "",
+    "recovery": "Restart.",
+    "transition": "Many customers still call: the voice line."
+   },
+   {
+    "time": "24:15",
+    "says": "The voice line: tool calls, a specialist agent and the trace. Say first that the room hears a synthetic preview voice from the browser; the live agent's Ava Dragon HD Latest sounds far more natural. Voice agents are generally available in Foundry Agent Service, with telephony and a few features in preview; choose the phone line or the website and show the turn-by-turn trace.",
+    "clicks": "Select **Voice agent**; **Start the call**; select **Audio off** to turn the sound on (synthetic preview voice); open **Agent setup**.",
+    "expect": "Resolved in about 3 minutes without a transfer.",
+    "why": "Voice is one more channel on the same agents and controls.",
+    "pause": "",
+    "recovery": "Pause, then Replay.",
+    "transition": "Close on the decision."
+   }
+  ],
+  "close": "Ask for two things: a walkthrough of the IQ Accelerator or Agentic Loop on this scenario, and an IQ Workshop to scope the pilot with the semantic models and the procedures behind it."
+ },
+ "E": {
+  "paras": [
+   "Lead with the platform line: **Built on Microsoft Foundry. Grounded in Microsoft IQ. Governed with Agent 365. Protected by Microsoft Security.** Microsoft IQ is the enterprise context management platform, and business plugins make that context reusable across every agent.",
+   "Frame business plugins as the customer's own IQ: in this demo, **Contoso IQ** is the library of business plugins Contoso Health Plans' teams curate, starting with Complex Case Advocacy. Then show the data estate the way the customer runs it: start on Current landscape (the dashboards people use today on Import and DirectQuery semantic models, held together by nightly ETL, three numbers), then play the transition to Data Everywhere Unlocked for Agents: Databricks and Snowflake stay; shortcuts and mirroring, managed by Fabric, bring their tables under the semantic models that already power the advocacy and claims reports, and Fabric IQ builds the ontology from those models, reachable as a Foundry IQ knowledge source, a tool or an MCP server (surround and expand, never rip and replace).",
+   "Be precise about today: Microsoft Copilot already answers from Power BI semantic models (GA), and Foundry agents can query them through the Power BI MCP server, Fabric IQ MCP (GA), as the person asking, with RLS and OLS applied; the Fabric IQ tool in Foundry Agent Service, which also reaches data agents and the ontology, is in preview. Position Fabric IQ as what connects the rest: the ontology is generated from the models they trust, binds the other platforms through OneLake and evolves as the business learns, so agents stop stitching context one by one.",
+   "Position Web IQ as the governed way agents use public information, not a search box: agents ask public questions only, a scope keeps them to approved sources (federal rule sites in this case), every passage carries its link and retrieval time, and health-aware ranking puts credible sources first. For a health plan, lead with privacy: Web IQ is not covered by Microsoft's BAA, so no PHI goes into queries, and Zero Query Logging is available on request for regulated industries.",
+   "Always Foundry agents, consumed where people work: the console, Microsoft Copilot, Teams, and for customers a website assistant and a voice line. One set of agents, toolboxes and controls behind every channel.",
+   "Open with Copilot on their Power BI data (Fabric IQ in Copilot Chat, generally available), then show what agents add. Keep Work IQ to the employee side; customer channels use Fabric IQ and Foundry IQ only.",
+   "Position Foundry IQ knowledge graphs as the answer to the questions RAG misses: lists and counts, sets and intersections, what is missing, and explanations traced to evidence (entities), plus big-picture questions across a collection (topics). In Microsoft's evaluation on SEC filings, entities answered 93.5% of questions correctly against 26.1% for RAG, with 64% fewer tokens; on earnings-call transcripts, entities and topics found 92% of required facts against 64%, with 52% fewer tokens. Say 'in Microsoft's evaluation' and offer to test on their documents.",
+   "Position the data story as coexistence, not migration: the historical lakehouse stays where it is (Databricks here; Snowflake or another platform where the customer runs it), the source systems are mirrored or shortcut into OneLake with no ETL, and one copy serves every engine. Databricks reads and writes OneLake and Fabric reads the Databricks catalog without copying it; OneLake and Snowflake interoperability is generally available, with Snowflake storing its Iceberg tables in OneLake. Lead with one writer per table.",
+   "Position Foundry Toolboxes as how an enterprise scales agents: tools defined once behind one endpoint, one sign-in with Entra ID pass-through, versions promoted without redeploying agents, guardrails at the toolbox and tool search so one toolbox can hold hundreds of tools. Skills attach to a toolbox as versioned, multi-step workflows."
+  ],
+  "proves": [
+   "Agents resolve a complex case with a person in charge, with honest work times.",
+   "The same agents serve employees and customers with the right context for each.",
+   "Copilot answers governed data questions with the customer's own security and labels, with no agent to build.",
+   "Agents use public information only from approved sources, with a citation and retrieval time on every passage and no customer data in the query.",
+   "The ontology is versioned and curated by the business, and every agent uses the new version once it is published.",
+   "One business plugin carries the team's know-how to every agent and to Copilot.",
+   "Agents improve from production signals, and people approve every change."
+  ]
+ },
+ "F": {
+  "extra": [],
+  "whatsnew": [
+   "Microsoft IQ is generally available with no new SKU; it builds on the Microsoft 365, Fabric, Foundry and Azure licenses and consumption the customer already has.",
+   "Web IQ: check the current access on the Web IQ page before you offer it, and never quote a price. The demo's Web IQ tab gives this scenario's own sample queries to run in the Web IQ Playground, one vertical at a time.",
+   "Foundry IQ Serverless: usage-based pricing that scales to zero when idle, with general availability announced for December 2026 (Foundry IQ blog, 17 Nov 2026). Verify before quoting.",
+   "Business plugins are in the Frontier program: no price, early access only.",
+   "Re-check the AI Flex Plan terms before quoting. Never put pricing in the customer demo."
+  ]
+ },
+ "G": {
+  "extra": [
+   "Payor demos in the IQ catalog: Claims Manager (prior authorization) on Microsoft Demos.",
+   "Voice: Microsoft Foundry voice agents and Voice Live quickstarts on Microsoft Learn.",
+   "Microsoft IQ next steps: LAB670 to LAB673, PREL42 and BRK300, with session repositories ([Microsoft IQ next steps](https://microsoft.github.io/ignite26-next-steps/microsoft-iq/)).",
+   "BRK293, Build your IQ using your unique enterprise context with Microsoft IQ: the deep dive to send to the architect.",
+   "Plugin Catalog: aka.ms/plugins.",
+   "Trusted Agents kit (GBB/Field Decks/Trusted Agents): Master, Exec and Seller Guide refreshed 22 Nov 2026."
+  ]
+ },
+ "H": {
+  "proof": [
+   {
+    "title": "AEMO (energy, Australia)",
+    "detail": "NEM-GEM, co-engineered with Microsoft in under 12 weeks and powered by Microsoft IQ, helps grid operators work through thousands of signals and decide faster, with humans in control.",
+    "source": "[Azure blog, 17 Nov 2026](https://azure.microsoft.com/en-us/blog/introducing-the-new-microsoft-iq-putting-your-organizations-intelligence-to-work-in-every-agent/)"
+   },
+   {
+    "title": "Fashable (fashion and retail)",
+    "detail": "Uses Foundry voice agents and the Microsoft Copilot harness to make design and sourcing conversational; reports cutting product development from months to weeks.",
+    "source": "[Azure blog, 17 Nov 2026](https://azure.microsoft.com/en-us/blog/continuous-improvement-comes-to-microsoft-foundry/) · [Azure blog, 24 Sep 2026](https://azure.microsoft.com/en-us/blog/ship-agents-faster-with-expanded-model-choice-voice-agents-and-continuous-optimization/)"
+   },
+   {
+    "title": "Heidi (AI care partner for clinicians)",
+    "detail": "Used Programmed Training in Foundry to post-train an open-weight model for clinical notes that matches a widely used frontier model on its clinical quality metrics, at an estimated 87% lower cost per note.",
+    "source": "[Azure blog, 17 Nov 2026](https://azure.microsoft.com/en-us/blog/continuous-improvement-comes-to-microsoft-foundry/)"
+   }
+  ],
+  "note": "Neither is a payor reference: use them for the platform story, not as industry proof. Look for a payor or health plan story before the meeting."
+ },
+ "I": {
+  "pre": [
+   "Rehearse the 18-second Copilot data answer and the label popover.",
+   "Decide the pace (1×, 2× or 4×) for the time-lapse.",
+   "Check that the room's speakers work for the voice line, and open the demo in Microsoft Edge for the most natural preview voice.",
+   "The knowledge bubble in the Copilot experience is a presenter aid; in Microsoft Copilot the answer itself shows the sources and the label.",
+   "Current landscape shows a common pattern, not the customer's architecture: ask which models run on Import or DirectQuery and how many pipelines feed them, do not assert.",
+   "Say Microsoft Copilot for the app; it was called the Microsoft 365 Copilot app until November 2026.",
+   "Do not call business plugins generally available: they are in the Frontier program.",
+   "Say the skill files and the ontology's version 2 are illustrative examples, not the customer's content.",
+   "Do not call Web IQ HIPAA-covered: it is not covered by Microsoft's BAA, so no PHI in queries. Health-aware ranking is for member information and education, not individual medical advice.",
+   "Before the meeting, run this demo's Web IQ sample queries in the Web IQ Playground (Strategy and positioning), and check the current access on the Web IQ page before you offer it.",
+   "Do not promise dates for preview features in front of the customer.",
+   "Do not say agents cannot use Power BI today: Copilot answers from semantic models (GA) and Foundry agents query them through the Power BI MCP server, Fabric IQ MCP (GA, delegated sign-in only, no service principal). The gap is the rest of the context each agent stitches.",
+   "The demo carries no release labels. Use the release table below: knowledge graphs, Microsoft Retriever 1, the Fabric IQ ontology and the remote knowledge sources other than Web are in preview; the indexed knowledge sources and Web are generally available.",
+   "The knowledge graph numbers come from Microsoft's evaluation, as shared by the Foundry IQ team: quote them as Microsoft's evaluation, never as the customer's expected result.",
+   "The rubric dimensions, weights and scores are illustrative. Generated rubrics give one decisive dimension a weight of 8 to 10 and the rest 1 to 6; quality rubrics take weights, pass or fail rubrics do not.",
+   "The historical lakehouse defaults to Databricks because it is the default for this fictional example. If the customer runs it on Snowflake or another platform, use **Change the platform** on the Fabric IQ view before the meeting.",
+   "**See the impact** has live value levers: move one to show how the estimate changes, then reset it."
+  ],
+  "during": [
+   "Start in the console, never on architecture.",
+   "Say the work times out loud: minutes of agent work, days saved.",
+   "On the website and voice, point to the no Work IQ note.",
+   "Before the call, say the browser voice is a synthetic preview and the live HD voice sounds far more natural."
+  ],
+  "post": [
+   "Send the follow-up the same day.",
+   "Offer the IQ Workshop with the semantic models and procedures named.",
+   "Share the Demo Guide only after removing internal sections."
+  ],
+  "faq": [
+   {
+    "q": "Does Copilot need an agent to answer from Power BI?",
+    "a": "No. Fabric IQ in Microsoft 365 Copilot Chat answers from the reports and semantic models the user can open, with their row-level and object-level security and labels."
+   },
+   {
+    "q": "Is that the real voice of the agent?",
+    "a": "No. The demo plays a synthetic preview voice built into the browser. A Foundry voice agent speaks with an Azure Speech HD voice such as Ava Dragon HD Latest through Voice Live: it reads the emotion in the words, adds natural pauses and emphasis, and handles turn-taking, interruptions, noise and echo, so the live call sounds far more natural."
+   },
+   {
+    "q": "Why no Work IQ on the website?",
+    "a": "Customers are outside the tenant. Work IQ is the employee context in Microsoft 365, user-scoped; customer channels use Fabric IQ and Foundry IQ."
+   },
+   {
+    "q": "Do they have to move off Databricks or Snowflake?",
+    "a": "No. Surround and expand: OneLake shortcuts read the Databricks Delta tables in S3 in place, Snowflake mirrors into OneLake with no ETL, and the semantic models and the Fabric IQ ontology sit on top. Databricks-native tools can still join through MCP in a Foundry Toolbox."
+   },
+   {
+    "q": "How is Web IQ different from Grounding with Bing?",
+    "a": "Web IQ now powers the web search tool in the Foundry Responses API, replacing Grounding with Bing; broader integration across Foundry experiences rolls out in 2027. It also adds Auto and Auto Advanced, Scopes, health-aware ranking, Places and Weather, and an MCP server for any MCP client."
+   },
+   {
+    "q": "Is Microsoft IQ a new SKU?",
+    "a": "No. It is generally available and builds on what the customer already licenses and consumes. Business plugins are in the Frontier program; position them as early access."
+   },
+   {
+    "q": "What is the difference between Chat and Cowork?",
+    "a": "Both sit on the Microsoft Copilot Home. Chat answers; Cowork does multi-step work across apps, and Auto suggests it when a request needs it, as in the brief-and-post moment of the demo."
+   },
+   {
+    "q": "Does the agent change itself?",
+    "a": "No. Foundry observes production runs, experts annotate, Agent Optimizer proposes and scores changes, and people approve what ships. Every version is kept."
+   },
+   {
+    "q": "Can Foundry agents use their Power BI models without the ontology?",
+    "a": "Yes. Connect the Fabric IQ MCP server (the Power BI MCP for answering questions, GA) in a Foundry Toolbox: the agent finds reports and semantic models and runs DAX as the signed-in user, with RLS and OLS. The earlier Power BI Consumption MCP endpoint is preview; Microsoft recommends Fabric IQ MCP."
+   },
+   {
+    "q": "Which Foundry IQ knowledge sources are generally available?",
+    "a": "Indexed: search index, Blob and ADLS Gen2, Azure SQL, File, OneLake and indexed SharePoint (2026-10-01 REST API). Remote: Web. Remote SharePoint, Fabric data agent, Fabric ontology, MCP server and Work IQ are in preview, as are knowledge graphs and Microsoft Retriever 1 (2026-11-01-preview)."
+   },
+   {
+    "q": "Does Snowflake or Databricks have to copy data into Fabric?",
+    "a": "No. OneLake and Snowflake interoperability is generally available: Snowflake can store its managed Iceberg tables in OneLake, and Fabric tables can be read from Snowflake as Iceberg, one copy for both. Databricks can read and write OneLake through the OneLake endpoint, and a mirrored Azure Databricks catalog lets Fabric read Unity Catalog tables in place. Recommend one writer per table."
+   },
+   {
+    "q": "What does a Foundry Toolbox add over connecting tools to each agent?",
+    "a": "One MCP-compatible endpoint for many agents and frameworks, centralized credentials (Entra ID and OAuth identity passthrough), guardrails on tool inputs and outputs, versioning with promote-to-default and no redeploy, and tool search for large tool sets. Skills in a toolbox are in preview."
+   }
+  ]
+ },
+ "J": {
+  "intro": "Usage lookups were **not run** for this sample. Run the skill with Power BI access to fill this section.",
+  "months": [
+   "Jun",
+   "Jul",
+   "Aug",
+   "Sep",
+   "Oct",
+   "Nov"
+  ],
+  "series": [],
+  "readout": [],
+  "notes": [
+   "Usage only: no quota, targets or attainment."
+  ]
+ },
+ "K": {
+  "decision": "A walkthrough of the IQ Accelerator or Agentic Loop on this scenario, then an IQ Workshop on the advocacy process.",
+  "walkthrough": [
+   "Show the same five agents on the customer's case types",
+   "Show Copilot on one of their semantic models",
+   "Microsoft's recommended first step: start with one business process with measurable value, curate its context into a plugin and connect it to agents in Microsoft Copilot."
+  ],
+  "workshop": [
+   "Name the semantic models and owners",
+   "Name the procedures for Foundry IQ",
+   "Agree the success measure (median days to resolve)",
+   "Name who curates the business plugin and who annotates production runs."
+  ],
+  "invite": [
+   "Head of Customer Experience",
+   "Advocacy operations lead",
+   "Data owner for the advocacy semantic model",
+   "Security lead"
+  ],
+  "followup": "Send the follow-up the same day with the proposed dates. Nothing is booked yet."
+ },
+ "L": {
+  "note": "No competitor was confirmed for this sample, but public research shows Databricks and Snowflake in the data estate. Position coexistence: the context and its governance live in Microsoft IQ, and agents built elsewhere can reach it through MCP. For Databricks estates, surround and expand: OneLake shortcuts to the Delta tables, Azure Databricks catalog mirroring where it applies, and Databricks tools through MCP in a Foundry Toolbox. Position where context lives and who governs it; do not claim head-to-head results.",
+  "rows": []
+ },
+ "M": {
+  "summary": "Five Foundry agents, two toolboxes, four IQ layers and the channels: console, Microsoft Copilot (data question, then agents), Teams, website assistant and voice line.",
+  "governance": [
+   "Microsoft Entra Agent ID per agent",
+   "Purview labels carried into Copilot answers and exports",
+   "Guardrails on every step",
+   "Human approval before any change",
+   "Agent 365 registry and oversight",
+   "Agent controls in Foundry check behavior against your guardrail policies at run time",
+   "Work IQ admin ceiling: read, create and update; delete blocked",
+   "OneLake catalog is now the data governance product (Purview Data Governance is retiring)"
+  ],
+  "release": [
+   {
+    "cap": "Microsoft IQ (Work, Fabric, Foundry IQ + 350+ connectors)",
+    "status": "Generally available, no new SKU (Azure blog, 17 Nov)",
+    "checked": "22 Nov 2026"
+   },
+   {
+    "cap": "Business plugins",
+    "status": "Frontier program (early access)",
+    "checked": "22 Nov 2026"
+   },
+   {
+    "cap": "Power BI semantic models in Microsoft Copilot (talk to your data, no agent)",
+    "status": "Generally available",
+    "checked": "22 Nov 2026"
+   },
+   {
+    "cap": "Fabric data agents in Microsoft Copilot",
+    "status": "General availability coming soon",
+    "checked": "22 Nov 2026"
+   },
+   {
+    "cap": "Work IQ Retrieve, real-time meeting context, long-running tasks and A2A, MCP policies",
+    "status": "GA per the Azure blog; the Learn page for the Work IQ MCP retrieve tool still says preview",
+    "checked": "22 Nov 2026"
+   },
+   {
+    "cap": "Work IQ Memory, Office creation, Listen, approval policies",
+    "status": "Public preview",
+    "checked": "22 Nov 2026"
+   },
+   {
+    "cap": "Work IQ Business Applications (CRM and ERP)",
+    "status": "GA per the Azure blog; other Microsoft 365 posts differ, so hedge",
+    "checked": "22 Nov 2026"
+   },
+   {
+    "cap": "Foundry IQ SharePoint (indexed) source with permissions",
+    "status": "Generally available",
+    "checked": "22 Nov 2026"
+   },
+   {
+    "cap": "Foundry IQ Serverless",
+    "status": "Preview today; general availability announced for December 2026 (Foundry IQ blog, 17 Nov 2026), adding a production SLA, higher limits and more regions",
+    "checked": "27 Nov 2026"
+   },
+   {
+    "cap": "Web IQ (Auto and the Web, News, Images, Videos, Places and Browse APIs, with Scopes)",
+    "status": "Check the current access on the Web IQ page before you offer it.",
+    "checked": "Before every offer"
+   },
+   {
+    "cap": "Agent Optimizer, Insights and multi-turn evaluation",
+    "status": "Generally available (Agent Optimizer since October 2026; Insights and multi-turn evaluation at Ignite, Foundry blog 24 Nov 2026)",
+    "checked": "27 Nov 2026"
+   },
+   {
+    "cap": "Annotations on traces, evaluation datasets, golden dataset, send insights to the optimizer, skill and cost optimization",
+    "status": "Public preview",
+    "checked": "22 Nov 2026"
+   },
+   {
+    "cap": "Managed Training (formerly managed fine-tuning) and Programmed Training",
+    "status": "Managed Training available; Programmed Training in public preview",
+    "checked": "22 Nov 2026"
+   },
+   {
+    "cap": "Mirroring into OneLake: Snowflake, SQL Server, Oracle, Google BigQuery, Azure Databricks catalog (metadata)",
+    "status": "Generally available (Microsoft Learn)",
+    "checked": "22 Nov 2026"
+   },
+   {
+    "cap": "OneLake shortcuts: Amazon S3, Google Cloud Storage, ADLS, Iceberg tables",
+    "status": "Generally available (Microsoft Learn)",
+    "checked": "22 Nov 2026"
+   },
+   {
+    "cap": "Fabric IQ ontology generated from Power BI semantic models",
+    "status": "Preview (Microsoft Learn)",
+    "checked": "22 Nov 2026"
+   },
+   {
+    "cap": "Fabric IQ Ontology MCP server; the ontology as a Foundry IQ knowledge source; the Fabric IQ tool in Foundry",
+    "status": "Preview (Microsoft Learn)",
+    "checked": "22 Nov 2026"
+   },
+   {
+    "cap": "Fabric data agent tool in Foundry Agent Service",
+    "status": "Not supported from 6 Nov 2026; migrate to the Fabric IQ tool, which reaches Fabric data agents (Microsoft Learn, checked 24 Nov 2026)",
+    "checked": "22 Nov 2026"
+   },
+   {
+    "cap": "Mirroring: Azure Cosmos DB, Azure SQL, Azure Database for PostgreSQL, SAP Datasphere, open mirroring",
+    "status": "Generally available (Microsoft Learn); MySQL and SharePoint List mirroring in preview",
+    "checked": "22 Nov 2026"
+   },
+   {
+    "cap": "Salesforce Data 360 shortcut to OneLake",
+    "status": "Preview (Microsoft Learn)",
+    "checked": "22 Nov 2026"
+   },
+   {
+    "cap": "Voice agents in Foundry Agent Service",
+    "status": "Generally available for the web and phone (Ignite, 18 Nov); GA covers the voice agent platform, not every model or avatar it can use",
+    "checked": "27 Nov 2026"
+   },
+   {
+    "cap": "Microsoft Copilot harness in Foundry",
+    "status": "Public preview",
+    "checked": "22 Nov 2026"
+   },
+   {
+    "cap": "Microsoft Copilot app: Home with Chat and Cowork, Auto",
+    "status": "Available; Autopilot and Workspaces are in the Frontier program",
+    "checked": "22 Nov 2026"
+   },
+   {
+    "cap": "Fabric IQ MCP server (the Power BI MCP for answering questions from semantic models and reports)",
+    "status": "Generally available (Microsoft Learn); delegated sign-in only",
+    "checked": "24 Nov 2026"
+   },
+   {
+    "cap": "Power BI Consumption MCP endpoint (the earlier remote Power BI MCP)",
+    "status": "Preview; Microsoft recommends the Fabric IQ MCP server",
+    "checked": "24 Nov 2026"
+   },
+   {
+    "cap": "Power BI Authoring MCP server",
+    "status": "Local server generally available; hosted endpoint in preview",
+    "checked": "24 Nov 2026"
+   },
+   {
+    "cap": "Foundry IQ indexed knowledge sources: search index, Blob and ADLS Gen2, Azure SQL, File, OneLake, indexed SharePoint",
+    "status": "Generally available (2026-10-01 REST API, Microsoft Learn)",
+    "checked": "24 Nov 2026"
+   },
+   {
+    "cap": "Foundry IQ remote knowledge source: Web",
+    "status": "Generally available",
+    "checked": "24 Nov 2026"
+   },
+   {
+    "cap": "Foundry IQ remote knowledge sources: Remote SharePoint, Fabric data agent, Fabric ontology, MCP server, Work IQ",
+    "status": "Public preview (Microsoft Learn)",
+    "checked": "24 Nov 2026"
+   },
+   {
+    "cap": "Foundry IQ knowledge graphs: entity graph and topic graph",
+    "status": "Public preview (2026-11-01-preview); entity graph is API-only and built from Blob content in this release; the Foundry IQ skills plugin is the recommended start",
+    "checked": "24 Nov 2026"
+   },
+   {
+    "cap": "Microsoft Retriever 1",
+    "status": "Public preview",
+    "checked": "24 Nov 2026"
+   },
+   {
+    "cap": "Quality rubric evaluators with weighted dimensions",
+    "status": "Preview: quality, safety and task-level rubric evaluators (Foundry blog, 24 Nov 2026)",
+    "checked": "27 Nov 2026"
+   },
+   {
+    "cap": "Foundry Toolbox: one MCP endpoint, centralized authentication, guardrails, versioning and tool search",
+    "status": "Documented on Microsoft Learn without a preview label; confirm before quoting",
+    "checked": "24 Nov 2026"
+   },
+   {
+    "cap": "Skills in a Foundry Toolbox",
+    "status": "Preview",
+    "checked": "24 Nov 2026"
+   },
+   {
+    "cap": "OneLake and Snowflake interoperability (Snowflake-managed Iceberg tables in OneLake; Fabric tables read as Iceberg)",
+    "status": "Generally available (Microsoft Fabric blog, Feb 2026)",
+    "checked": "24 Nov 2026"
+   },
+   {
+    "cap": "Azure Databricks reading and writing OneLake (OneLake ABFS endpoint)",
+    "status": "Documented on Microsoft Learn",
+    "checked": "24 Nov 2026"
+   },
+   {
+    "cap": "Mirrored Azure Databricks catalog in Fabric",
+    "status": "Generally available",
+    "checked": "24 Nov 2026"
+   },
+   {
+    "cap": "Work IQ and Fabric IQ in Foundry Toolboxes",
+    "status": "Preview (Foundry blog, 24 Nov 2026)",
+    "checked": "27 Nov 2026"
+   },
+   {
+    "cap": "Foundry Dev Pack and Foundry CLI (azd ai)",
+    "status": "Generally available (Foundry blog, 24 Nov 2026)",
+    "checked": "27 Nov 2026"
+   }
+  ]
+ },
+ "N": {
+  "readiness": "ready",
+  "why": "Discovery settled the process, the decision owner and the systems: five agents, one approval by the Director of Complex Case Advocacy, and the claims, case and contact systems behind them."
+ }
+}

@@ -1,0 +1,844 @@
+{
+ "meta": {
+  "date": "13 November 2026",
+  "demoFile": "contoso-health-plans-advocacy-case-desk-demo.html",
+  "industry": "Health benefits and health services",
+  "minutes": 30.75,
+  "audience": {
+   "primary": "Chief Financial Officer",
+   "secondary": [
+    "Head of Customer Experience",
+    "Chief Information Officer"
+   ],
+   "goal": "Decide whether to fund a pilot"
+  },
+  "research": "fictional",
+  "researchNote": "Contoso Health Plans is a fictional health plan. Everything in the demo and this guide is synthetic: the plans, the employer clients, the provider group, the hospital, the people, the customers and the documents. The federal rule and the public fact sheet cited in the demo are real public sources."
+ },
+ "cover": {
+  "promise": "See one disputed bill go from a case open for 16 days to a cited answer and a corrected claim before the promised call-back, with the value range and its assumptions in view."
+ },
+ "background": {
+  "summary": [
+   "Contoso Health Plans is a fictional health plan that administers employer-sponsored medical benefits. The process in this demo: complex post-care claim cases worked by high-touch advocates, shown in a fictional case desk.",
+   "Chief Financial Officer (primary), with the Head of Customer Experience and the Chief Information Officer. Session goal: decide whether to fund a pilot.",
+   "A customer was billed $4,640 for anesthesia after surgery at an in-network hospital, and a call-back is promised for 16:00 today. Five agents work the case: Case Resolution Planner, Benefit Rules Analyst, Advocate Liaison, Claim Adjustment Agent and Case Watch.",
+   "Work IQ leads, because that is where the aha lands: the fix was agreed in a meeting two weeks earlier, and no system recorded it.",
+   "The decision the session asks for: is this worth a funded pilot? The recommendation is a pilot on complex post-care claim cases in one advocate team."
+  ],
+  "situation": "Contoso Health Plans, a fictional health plan, runs a high-touch advocate team for customers with complex, often expensive claims that arrive after care. Each case pulls in the claim, the plan document, the federal surprise-billing rules and what was already agreed with the provider, so a single bill can take days of handoffs before the customer gets an answer.",
+  "problem": {
+   "quote": "In a typical complex case operation the answer to a disputed bill sits in four places: the claim, the procedure, the public rule and a conversation between teams. An advocate brings them together by hand while the customer waits and calls again.",
+   "short": "A customer was billed $4,640 after surgery at an in-network hospital, has called four times, and was promised a call-back at 16:00 today.",
+   "feels": [
+    "Advocates who re-read the case and chase answers across three teams",
+    "Claims specialists who explain one claim at a time and key each adjustment by hand",
+    "Advocacy leads who decide late, with part of the picture",
+    "Customers who repeat their story on every call"
+   ],
+   "costs": "In this guide's assumptions, one complex case takes about 94 hands-on minutes across 5 handoffs and 5 systems, and about 8% of cases escalate to a formal appeal or complaint. Section 2 puts a value on it."
+  },
+  "whyNow": [
+   {
+    "source": "assumption",
+    "text": "More customers ask for help with complex claims after care every year, and each case still takes days of handoffs between advocates, claims specialists and provider relations."
+   },
+   {
+    "source": "assumption",
+    "text": "Leaders are measured on customer experience, and a disputed bill settled on the promised day is the kind of moment those measures reflect."
+   },
+   {
+    "source": "public",
+    "cite": {
+     "title": "45 CFR 149.420 · Balance billing in cases of non-emergency services performed by nonparticipating providers at certain participating health care facilities (eCFR)",
+     "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-149/subpart-E/section-149.420",
+     "retrieved": "14 Nov 2026, 03:11 UTC"
+    },
+    "text": "The public federal rule says the notice and consent exception does not apply to ancillary services, which include anesthesiology. The rule is public and current, so the answer to a case like this one can be checked and cited."
+   },
+   {
+    "source": "assumption",
+    "text": "About 12,900 complex cases a month, at about 94 hands-on minutes each, for a fictional plan. Both are assumptions to replace."
+   },
+   {
+    "source": "public",
+    "cite": {
+     "title": "Introducing the new Microsoft IQ: Putting your organization's intelligence to work in every agent (Microsoft Azure Blog, 17 Nov 2026)",
+     "url": "https://azure.microsoft.com/en-us/blog/introducing-the-new-microsoft-iq-putting-your-organizations-intelligence-to-work-in-every-agent/",
+     "retrieved": "23 Nov 2026, 01:45 UTC"
+    },
+    "text": "On 17 November 2026, Microsoft brought Work IQ, Fabric IQ, Foundry IQ and Web IQ together with more than 350 connectors as Microsoft IQ, so the context a team curates once can serve every agent and every place people work."
+   }
+  ],
+  "options": [
+   {
+    "name": "Complex post-care claim cases",
+    "chosen": true,
+    "why": "A disputed bill needs the claim, the procedure, the public rule and what teams already agreed. Advocates bring these together by hand today, and a lead decides each case.",
+    "evidence": "Illustrative for a fictional health plan: a common pattern in health benefits operations."
+   },
+   {
+    "name": "Difficult prior authorization decisions: status and next steps for the customer",
+    "why": "Agents gather the request, the criteria and what is missing, so that an advocate can tell the customer what happens next.",
+    "evidence": "The same report describes a high-touch team for difficult prior authorization decisions, the removal of 345 tests, procedures and services from prior authorization and a digital status tracker. Not chosen: the report describes work already under way here, and the money at stake for the customer is clearer in a post-care claim. The board in the demo still carries prior authorization cases."
+   },
+   {
+    "name": "Proactive support for customers with complex conditions",
+    "why": "Agents notice early that a customer needs more help and prepare the outreach for a care advocate.",
+    "evidence": "The same report describes care advocates for customers with the most challenging conditions and outreach to patients who may need extra support. Not chosen: the owner is clinical more than financial, and the value is harder to baseline for a finance audience."
+   },
+   {
+    "name": "Explaining the price a customer paid at the pharmacy counter",
+    "why": "Agents explain which price applied to a prescription and why.",
+    "evidence": "Illustrative for a fictional health plan: a common pattern in health benefits operations."
+   }
+  ],
+  "idea": "A team of agents ranks the open cases, reads how the claim was processed, checks the claim procedure, the plan document and the current federal rule, and finds what teams already agreed. An advocacy lead approves, revises or rejects the plan. Then the agents adjust the claim, issue the corrected explanation of benefits and the written confirmation, and keep watching until the case closes. The agents never change a claim or send a message before a person approves.",
+  "leadIQ": {
+   "iq": "work",
+   "why": "The claim showed a consent form and an out-of-network payment. Only a Teams meeting showed that Claims and Provider Relations had already agreed to reprocess these claims."
+  },
+  "context": {
+   "work": "A Teams meeting on Thu 29 Oct shows that reprocessing was agreed and never entered, an email from the provider's billing office shows the account hold until Fri 20 Nov, and the advocate's calendar holds the 16:00 call-back.",
+   "fabric": "The Customer advocacy ontology ties each case to its claim, provider, plan and commitments, and finds 14 more open cases with the same pattern: $52,300 billed to customers across all 15.",
+   "foundry": "Claim procedure CP-214 and the plan document are quoted by section from one knowledge base: a consent form does not move services on the federal ancillary list, and in-network anesthesia carries 20% coinsurance.",
+   "web": "The public federal rule, 45 CFR 149.420(b), says the notice and consent criteria do not apply to ancillary services such as anesthesiology. It is shown with its source and the time it was retrieved."
+  },
+  "is": "A simulated experience with synthetic data, shaped like a complex case advocacy operation. It opens from a local file and makes no live connections.",
+  "isNot": "A record of real cases, or a description of Contoso Health Plans' actual procedures or systems. The names in it are fictional: the Calderwick, Tessaly and Orrindale plans, the employer clients, Adatum Anesthesia Partners, Lamna Regional Medical Center, procedure CP-214, playbook AP-07 and every person. It is not a product, a deployment or a commitment: no agent, identity or integration was created, no real data was used, and nothing here is legal or coverage advice.",
+  "pilotProves": [
+   "Hands-on minutes per complex case fall from 94 to 35 or less",
+   "The median time from first contact to resolution falls to 3 days or less",
+   "Cases escalated to a formal appeal or complaint fall by 30%",
+   "Every case closes with the amount owed confirmed in writing"
+  ]
+ },
+ "script": {
+  "opening": "Every complex case carries a promise to a customer. In the next fifteen minutes you will see one disputed bill go from a case open for 16 days to a cited answer and a corrected claim before the promised call-back. Everything on screen is simulated, and the plans, the provider and the people are fictional. You look at this from finance, customer experience and technology, so watch for three things: what the work costs today, what the customer experiences, and how it would be governed. At the end I will ask one thing: is this worth a funded pilot?",
+  "scenes": [
+   {
+    "title": "The case desk on a Friday morning",
+    "minutes": 1,
+    "short": true,
+    "say": [
+     "This is the Advocacy Case Desk for a fictional complex case team. 1,284 complex cases are open, and 212 of them have been open for more than 14 days with no agreed plan.",
+     "Everything here is simulated. The data is illustrative, and the plans, the employer clients and the people are invented."
+    ],
+    "do": [
+     "Open the demo full screen. Point to the four numbers at the top, then to the priority alert.",
+     "Point to the board: one column for each stage, and the status on each card."
+    ],
+    "see": "Four KPIs, three alerts and the case board with twelve cards in five stages.",
+    "why": "The room recognizes the pressure: aged cases, balances in question and promises due today.",
+    "pause": "Give the room a moment to find the number it cares about.",
+    "recover": "If the screen is not in its starting state, press **R**.",
+    "transition": "One of these cards carries a promise for today."
+   },
+   {
+    "title": "One promise due at 16:00",
+    "minutes": 0.5,
+    "short": true,
+    "say": [
+     "ADV-26-30574 is a $4,640 anesthesia bill after surgery at an in-network hospital. The customer has called four times and was promised a call-back at 16:00 today.",
+     "Nobody asked for this run. A reply landed in the billing office thread at 08:42; Case Watch listens to that thread, linked it to the case and raised the call-back risk.",
+     "Watch each agent reason as it works, one step at a time. When it finishes, the reasoning folds into one line that says what it did, so the stream stays readable and nothing is hidden.",
+     "Each reasoning step shows what powers it, Fabric IQ, Work IQ, Foundry IQ or Web IQ, and the answer it returned sits right under that step. When the agent finishes, the steps fold into one line that says what it did and which IQs powered it, and the handoff @mentions the agent or person who takes it next, as on How it works."
+    ],
+    "do": [
+     "Select **ADV-26-30574** on the board.",
+     "Select **Run advocacy agents**.",
+     "Point to the banner at the top of the agent stream: the case was started by an event, not by a request.",
+     "When the Case Resolution Planner finishes, select its **What it did** line to open its reasoning, then select **Hide reasoning**.",
+     "While an agent works, point to **Powered by** on a reasoning step and the **Returned** answer under it; after the fold, point to the handoff, where the next agent is @mentioned."
+    ],
+    "see": "The agent workspace: the case on the left, the five steps across the top and the chat on the right.",
+    "why": "One customer and one promise make the problem concrete.",
+    "recover": "If another card is selected, select **ADV-26-30574** again.",
+    "transition": "Watch what the first agent finds."
+   },
+   {
+    "title": "How the claim was processed",
+    "minutes": 1,
+    "say": [
+     "The Case Resolution Planner ranks the open cases and reads the claim. It was processed at the out-of-network level because a signed consent form came with it.",
+     "It also finds the pattern: 14 more open cases with the same provider group and the same consent form, $52,300 billed to customers across all 15."
+    ],
+    "do": [
+     "Let the Investigates step run. Point to each finding and its Powered by line.",
+     "To finish the step at once, select **Skip replay**."
+    ],
+    "see": "The Case Resolution Planner card with four findings, three from Fabric IQ and one from Work IQ, and its plan.",
+    "why": "Governed numbers from the models the teams already trust, and a pattern no single advocate would see.",
+    "pause": "Pause on the 15 cases.",
+    "recover": "If the replay has already finished, scroll up to the first card.",
+    "transition": "So does the consent form settle it?"
+   },
+   {
+    "title": "The procedure, the plan and the federal rule",
+    "minutes": 1,
+    "say": [
+     "The Benefit Rules Analyst reads the claim procedure and the plan document, each cited by section. The procedure says to check the federal list in its current text.",
+     "And here is the public rule, with its source and the time it was retrieved. For anesthesiology the notice and consent exception does not apply. At the in-network level the customer owes $296, not $4,640."
+    ],
+    "do": [
+     "Point to the Benefit Rules Analyst card: the four findings, then the three options."
+    ],
+    "see": "Two Foundry IQ findings, one Web IQ finding with its public source and retrieval time, one Fabric IQ finding and three options.",
+    "why": "The answer follows the current procedure and the current public rule, and anyone can check the citation.",
+    "pause": "Pause on the Web IQ finding.",
+    "transition": "The rule is clear. So why is the case still open after 16 days?"
+   },
+   {
+    "title": "What no system recorded",
+    "minutes": 1,
+    "short": true,
+    "say": [
+     "Here is the moment. The Advocate Liaison finds a Teams meeting from Thu 29 Oct: Claims and Provider Relations agreed to reprocess these claims at the in-network level. The action was never entered in the claims platform.",
+     "And a safety check just did its job. An outside email in the provider thread hid an instruction, and it was blocked before any agent acted on it.",
+     "The Advocate Liaison is not sure how Jordan wants the written confirmation, so it asks Marisol instead of guessing, and keeps drafting the provider notice while it waits."
+    ],
+    "do": [
+     "Point to the first finding on the Advocate Liaison card, then to the safety check under it.",
+     "Select **Sources** at the top of the workspace, then close the window with **Esc**.",
+     "When the Advocate Liaison asks its question, select **Secure inbox and post**."
+    ],
+    "see": "Three Work IQ findings, the drafted messages and the safety check card, then the sources window with one row for each kind of context.",
+    "why": "The decision already existed. Work IQ found it, so the customer does not wait for it to be made a second time.",
+    "pause": "Let it land in silence for a beat.",
+    "recover": "If the sources window is closed, press **K**. On the 5 minute path, press **S** after you launch the agents, so the first three steps finish at once.",
+    "transition": "The agents stop here and ask."
+   },
+   {
+    "title": "A person decides",
+    "minutes": 1,
+    "short": true,
+    "say": [
+     "Nothing changes on the claim and no message goes out until Marisol approves. She can approve the plan, limit it to this claim or reject it.",
+     "Who in the room would decide differently?"
+    ],
+    "do": [
+     "Read the recommendation aloud.",
+     "Select **Approve resolution plan**. To show another choice first, select **Revise: this claim only**."
+    ],
+    "see": "The decision card, then the Executes approved work step.",
+    "why": "People decide about a customer's money. The approval is part of the tool, not a promise.",
+    "pause": "Invite the Head of Customer Experience to choose.",
+    "recover": "If someone selects **Reject**, select **Reset scenario** and run it again.",
+    "transition": "With approval, the agents act."
+   },
+   {
+    "title": "The agents act and keep watching",
+    "minutes": 1,
+    "say": [
+     "The Claim Adjustment Agent adjusts the claim, issues the corrected explanation of benefits and sends the written confirmation: $296, not $4,640. The advocate still makes the 16:00 call, now with the answer in hand.",
+     "Case Watch keeps the 14 matching claims moving. On the dashboard, the cases open past 14 days without a plan go from 212 to 197.",
+     "Every action was checked against policy outside the model before it ran, and left a receipt. One was blocked: agents can read, create and update records, but never delete."
+    ],
+    "do": [
+     "Point to the completed work, then to the action tracker.",
+     "Scroll to **Action receipts** and point to the blocked delete and the line about the admin ceiling.",
+     "Ask one question in the chat: select **Why does the customer owe $4,640?**"
+    ],
+    "see": "The executed items, the action tracker and a chat line saying that monitoring is on.",
+    "why": "The work is finished, tracked and visible where the team already looks.",
+    "transition": "So what is that worth?"
+   },
+   {
+    "title": "What it is worth",
+    "minutes": 1.5,
+    "short": true,
+    "say": [
+     "One case goes from about 11.4 days of elapsed time to about 2.2 days, and from 5 handoffs between people to 2.",
+     "Across a year that is an estimated $4.2M to $11.0M. The view opens on the Conservative case, $4.2M, and the Expected case is $7.2M. It is an estimate, and every assumption behind it is on screen: move a lever and the estimate, the range and the payback update."
+    ],
+    "do": [
+     "Select **See the impact**.",
+     "Switch between **Conservative**, **Expected** and **Stretch**.",
+     "Under **Adjust the estimate**, move a lever such as the share of the work that goes through the agents, then select **Reset**. **Copy assumptions** takes the numbers with you."
+    ],
+    "see": "The before and after lanes, four differences, the value for each scenario and the levers behind it.",
+    "why": "The value is computed from visible assumptions, not asserted.",
+    "pause": "Let the Chief Financial Officer read the assumptions before you move on.",
+    "recover": "If the window is closed, press **I**.",
+    "transition": "Now, how would this actually run?"
+   },
+   {
+    "title": "How it fits together",
+    "minutes": 1.5,
+    "say": [
+     "Microsoft IQ is the context every agent shares: Work IQ for how people work, Fabric IQ for the state of the business, Foundry IQ for what the organization knows and Web IQ for the world, plus more than 350 connectors to other systems.",
+     "The agents are built and run in Microsoft Foundry. They reach that context through two Foundry Toolboxes: tools defined once, with one sign-in through Microsoft Entra ID, one version across the enterprise, guardrails on every tool call and tool search, so an agent finds the right tool among dozens. Four trust controls sit around every step, and Microsoft Agent 365 sits alongside.",
+     "For the technology view: every agent has its own identity, every tool that changes a claim waits for a person, and the safety check you saw earlier is one of these four controls."
+    ],
+    "do": [
+     "Select **How it works**.",
+     "Point to the **Contoso IQ · business plugins** row: five plugins, with Complex Case Advocacy in this demo. Expand it to see the logos for every place the same know-how is reused.",
+     "Select **Play the request** and step through it.",
+     "Under **Why a toolbox**, point to single sign-in, one version, guardrails and tool search. Expand a toolbox to see its tools, its skills and its version.",
+     "Stop on the two toolboxes, then on the four trust controls.",
+     "At the bottom of each tab, **Learn more** lists Microsoft Learn articles, training, GitHub and certifications: tick the ones to share and select **Copy selected**."
+    ],
+    "see": "Where people work, the agents, the two toolboxes, the four kinds of context and the trust controls, lit step by step.",
+    "why": "One picture that a business leader can follow and an architect can trust.",
+    "recover": "Press **A** to reopen it.",
+    "transition": "Two of those layers deserve a closer look."
+   },
+   {
+    "title": "Contoso IQ: one business plugin, every agent",
+    "minutes": 1.5,
+    "say": [
+     "Contoso IQ is Contoso Health Plans' own IQ: a library of business plugins, each curated by the team that owns the process. The way this team settles complex cases is one of them: the guidance, the skills, the tools, the trusted sources and the approvals.",
+     "Every agent inherits it: the agents in Microsoft Foundry first, then Teams, Microsoft Copilot when Marisol asks about the backlog, Copilot Studio and GitHub Copilot. Nobody explains the process twice, and IT decides who can use it.",
+     "Each skill is a file the agents load only when the task calls for it: a SKILL.md with its steps, the tools it may use and the approval it needs, plus its checks, examples and templates. The team edits a file, not every agent."
+    ],
+    "do": [
+     "On the Contoso IQ lane, select **Open the plugin**, or press **P**.",
+     "On the first skill, Settle a surprise-billing case, select **Open SKILL.md** and scroll through its steps, then select toolbox.json in the file tree. Or select **Browse the plugin files** to show the whole package.",
+     "Select **Close**, then **Play: one plugin, many agents** and step through the places that use it."
+    ],
+    "see": "The plugin with its guidance levels, skill cards, tools, sources and approvals, an example skill file with its folder of checks, examples and templates, then each place that reuses it, starting with the Foundry agents.",
+    "why": "Their know-how becomes an asset that compounds, instead of instructions copied into every agent.",
+    "pause": "Ask which process they would package first, and who curates it today.",
+    "recover": "Press **Esc** to close the file, and again to close the plugin.",
+    "transition": "The agents also need knowledge they can trust."
+   },
+   {
+    "title": "Before and with agents",
+    "minutes": 1,
+    "say": [
+     "Before agents, one case moves through four people and five handoffs, and takes 11.4 days from the first call to the answer. Most of that time is waiting in someone's queue.",
+     "With agents, the five agents hand work to each other and Marisol decides once: about 2.2 days end to end, with 31 minutes of hands-on time and two handoffs."
+    ],
+    "do": [
+     "Open **Agents working together**. It opens on **Before agents**: point to the waits and the red handoffs between people.",
+     "Select **With agents**, then **Play the handoffs**."
+    ],
+    "see": "Today's eight steps across four people, then the agents' handoffs, with the same four measures before and after.",
+    "why": "The room sees its own process first, then what changes for each role.",
+    "pause": "Ask which wait hurts most today.",
+    "recover": "Select **Before agents** to go back.",
+    "transition": "Where does the data behind all this come from?"
+   },
+   {
+    "title": "Where the data comes from: the current landscape, then Data Everywhere Unlocked for Agents, then what it means",
+    "minutes": 3.75,
+    "say": [
+     "Start with the current landscape. The advocacy and claims dashboards run on Power BI semantic models: the Advocacy Operations model imports a copy every night from the historical analytics lakehouse on Databricks, and the Claims model queries the case database live with DirectQuery. Fourteen ETL pipelines copy the claims system on SQL Server, Snowflake, Amazon S3 and the case database into that lakehouse every night. Three dashboards give three answers to how many cases are open.",
+     "Copilot and Foundry agents can already answer from these models today, with each person's own access: Microsoft Copilot with a Copilot license, and Foundry agents through the Power BI MCP server, Fabric IQ MCP, with row-level and object-level security applied. But the rest of the context, claim history in the Databricks lakehouse, member profiles in Snowflake, claim files in S3 and the case notes, every agent still stitches together itself, with its own connector, its own copy and its own permissions.",
+     "Data Everywhere Unlocked for Agents: the data stays where Contoso Health Plans' teams keep it. The claims and case databases are mirrored, Snowflake keeps its Iceberg tables in OneLake and the S3 files become shortcuts, managed by Fabric with no pipelines to build. The Databricks lakehouse comes along with its history, now kept current instead of a day behind. And it is one copy for every engine: Databricks, Snowflake and Fabric each read and write the same tables in OneLake. The same semantic models are extended on top of OneLake with Direct Lake, so every dashboard shows the same number.",
+     "Then Fabric IQ extends those models to agents and Copilot. The ontology example shows how: an advocacy case is about a claim, the claim is billed by a provider, and one question walks those links to 15 open cases and $52,300 billed to customers, trimmed to what the person asking may see.",
+     "From models to meaning: Fabric IQ generates the ontology from those same models. Tables become entity types, model relationships become business relationships, measures become shared metrics, each entity type is bound to one copy in OneLake, and the rules everyone shares sit on top, such as: a case counts as resolved only when the claim shows the agreed amount and the customer has it in writing.",
+     "And it keeps evolving. After this case the team publishes version 2: a rule that a consent form never moves anesthesia out of network, a consent-form property on Claim and a new Provider group. Then one question in business terms walks the relationships, case to claim to provider to provider group: 15 open cases, $52,300 billed to customers, trimmed to what the person asking may see."
+    ],
+    "do": [
+     "Open **Fabric IQ · from your data to meaning**. It opens on **Current landscape**: point to **Agents and Copilot today**, then hover over a dashboard to trace where its data comes from.",
+     "On the historical lakehouse, **Change the platform** to match your own, such as Snowflake; it defaults to Databricks.",
+     "Select **Play the transition** and step through. Step 4 shows the agents reaching the models and stitching the rest; at step 5 the view moves to **Data Everywhere Unlocked for Agents**. Stop on the strip of other sources.",
+     "Under **One copy, any engine**, point to Databricks, Snowflake and Fabric: each reads and writes the same copy in OneLake.",
+     "On **Data Everywhere Unlocked for Agents**, point to the historical lakehouse in OneLake, then to the ontology example under **Extended to agents through Fabric IQ** as it draws and walks case, claim and provider. Select **See how the ontology works** to go deeper.",
+     "Select **From models to meaning** and let the ontology build: tables fly into entity types, then relationships, metrics, OneLake and rules. Or select **Watch it evolve** and step through.",
+     "Select **Evolve to version 2**, then **Ask the question** and watch the path light up. Select **One case** to see the records, and select an entity type to open its properties, relationships, data and rules. **Ways in** lists how agents and people reach it."
+    ],
+    "see": "The dashboards people use today on Import and DirectQuery models, held together by ETL, with agents that reach the models but stitch the rest; then the same models on OneLake with one number for everyone; then the ontology building from those models, its version 2 and one question answered end to end.",
+    "why": "No migration and no new pipelines: the models people already trust become the context every agent shares, and it gets better as the business learns.",
+    "pause": "Ask which platforms hold the advocacy data today, how many pipelines feed the reports, who owns the semantic models, and who would curate the next version of the ontology.",
+    "recover": "Select **Current landscape** to start again, or a step under **How it evolves** to jump to it.",
+    "transition": "The same idea applies to documents."
+   },
+   {
+    "title": "Knowledge the agents can trust",
+    "minutes": 2.25,
+    "say": [
+     "One knowledge base, shared by three agents in this story. Every statement is cited, and the answer is trimmed to what the person asking may see.",
+     "An advocate on another employer client's team who asks the same question gets the rule, but not this client's case and claim details.",
+     "Foundry IQ now also connects facts across documents. This question spans a claim procedure, a plan document, a federal rule and the playbook, and every link in the answer keeps its source.",
+     "At the bottom are all the kinds of knowledge source Foundry IQ connects. Indexed sources are ingested ahead of time and link each citation to its document; remote sources are queried live and nothing is copied. Each one answers with the asking person's own permissions.",
+     "Knowledge graphs add two ways to represent the same documents: entities that connect facts, built with your ontology by a managed pipeline, and topics that organize themes. Agents ask in plain language, or developers use GQL for precise control."
+    ],
+    "do": [
+     "Open **Foundry IQ · knowledge agents can trust** and select **Run the retrieval**.",
+     "Select **Knowledge graph**, then **Walk the graph** and step through the four links.",
+     "Scroll to **Foundry IQ knowledge sources** and point to the five used in this case. Under the knowledge graph, scroll to **How knowledge graphs work**."
+    ],
+    "see": "The plan, each source searched as the person asking, the cited answer and the trimmed answer.",
+    "why": "Build the knowledge once, share it, and keep permissions intact.",
+    "transition": "Some answers depend on the world outside the company."
+   },
+   {
+    "title": "Web IQ: what is happening in the world, scoped and cited",
+    "minutes": 1.75,
+    "say": [
+     "Some answers depend on the world outside the company, such as the federal rule as it stands today. Web IQ gives agents current, cited context from the public web: pages, news, images, videos, places and weather, and only from the sources the team approves.",
+     "Here the Benefit Rules Analyst asks one public question. The customer, the claim and the amounts stay inside: Web IQ is for public information. One call to Web IQ Auto searches only ecfr.gov, cms.gov and federalregister.gov. The first pass misses the exception for ancillary services, so Auto Advanced rewrites the query and searches again, and the analyst quotes paragraph (b) word for word, with the link and the time it was read.",
+     "Then the federal rule from Web IQ, the claim procedure from Foundry IQ and the claim from Fabric IQ agree: the customer owes $296, not $4,640. Case Watch rechecks the rule every morning, and the website assistant answers rights questions from credible sources."
+    ],
+    "do": [
+     "Select the **Web IQ** tab, next to Foundry IQ. Point to what stays inside the company and the only thing sent to Web IQ.",
+     "Select **Walk the call** and step through: the toolbox call, the scope, the two retrieval passes, the cited passages, Browse and the grounded answer.",
+     "Select **What it provides** to show each capability with what it does in this case, then **Where it's used** and hover a scope to see which agents use it. Finish on **Versus open web search**."
+    ],
+    "see": "One public question turning into cited evidence from approved federal sources, what Web IQ provides and where each agent uses it, with the scopes and guardrails the team manages.",
+    "why": "Agents work from the rule as it stands today, every quote can be checked, and no customer information leaves the company.",
+    "pause": "Ask which public sources their teams trust today, and who would own the list of approved sites.",
+    "recover": "Select **Show all** to clear the steps, or **How it answers** to start again.",
+    "transition": "And you are not tied to one model."
+   },
+   {
+    "title": "A harness, a model and a place to run for each job",
+    "minutes": 1.5,
+    "say": [
+     "Each agent runs on the model that fits its job, and developers can bring the framework they prefer. The Claim Adjustment Agent runs the claims team's own code.",
+     "Each agent also runs where it fits: hosted by Foundry and managed by Microsoft, on your own Kubernetes cluster or in your own containers, with the same code, toolboxes and identity.",
+     "Each agent also reaches the ontology the way its job needs: the planner as a Foundry IQ knowledge source, the Benefit Rules Analyst as a tool, the Claim Adjustment Agent's own code through the Ontology MCP server and Case Watch through a data agent. Same definitions and the same permissions on every path.",
+     "Everything about each agent sits in this one view: what it did on this case, the toolboxes and tools it used, what it produced and who it hands off to."
+    ],
+    "do": [
+     "Open **Agent details · harness and models** and choose another model to see what stays the same.",
+     "Point to the row of places where an agent can run.",
+     "Select each agent and point to **Reaches the ontology through**, then to its agent details: what it did, its toolboxes and tools, and its hand-off.",
+     "Open **Compare all agents side by side**, select any cell to edit it, then select **Copy table** to paste it into Word, Excel or an email."
+    ],
+    "see": "The harness and model choices, then four candidates on the chart, with cost in relative units, and the line Winner promoted · simulated.",
+    "why": "Better and cheaper is measured before it is promised.",
+    "recover": "Press **O** to reopen the optimizer.",
+    "transition": "And the agents do not stay as they are on day one."
+   },
+   {
+    "title": "Agents that get better: the improvement loop",
+    "minutes": 2.5,
+    "say": [
+     "Foundry keeps a trace of every run. The advocacy leads decide what good looks like, Insights finds what keeps going wrong, Agent Optimizer tests fixes against the golden dataset, and statistical tests and a release gate prove the winner before the team ships it.",
+     "What good looks like is written down as rubric evaluators: dimensions such as using Work IQ for what colleagues agreed or grounding every rule in the knowledge base, each with a weight, scored 1 to 5 by an LLM judge. The team can change a weight or a description and see the score move.",
+     "This is the agent's own page in Foundry. Insights found a token spike on long case notes; sent to Agent Optimizer, the run tests four candidates. A case-type skill wins: quality from 0.76 to 0.91 and half the cost per successful case. Nothing changes until the team promotes it."
+    ],
+    "do": [
+     "Open **Continuous improvement** and select **Walk the loop**.",
+     "On **Rubric evaluators**, select a weight on **Multi-IQ grounding** and watch the score update; select **Copy as JSON** to take the rubric with you.",
+     "Select **Open case-resolution-planner in Foundry**. On **Insights**, select **Send to Agent Optimizer**.",
+     "When the run succeeds, select **Promote**, then open **Monitor**."
+    ],
+    "see": "The four-step loop, then the agent's Foundry page: Insights, a run that goes from queued to succeeded, the promotion and the monitor view.",
+    "why": "Agents improve from their own production signals, and people stay in charge of every change.",
+    "pause": "Ask who would annotate runs on their side.",
+    "recover": "If the run has not finished, wait for Succeeded before you select Promote.",
+    "transition": "Last: where your people use it."
+   },
+   {
+    "title": "Talk to your data, no agent needed",
+    "minutes": 1.5,
+    "short": true,
+    "say": [
+     "This is Microsoft Copilot. Home brings Chat and Cowork together, and the first question needs no agent at all.",
+     "Before any agent, the simplest thing. Marisol asks Copilot a plain question about the backlog, and Copilot answers from the Power BI semantic model her team already trusts.",
+     "See what it respected: only Commercial cases, customer names hidden, and the conversation now carries the Confidential label from the model. This comes with Microsoft Copilot. Nothing to build.",
+     "A knowledge bubble explains how Copilot answered: the existing Power BI model, Marisol's own security, the Work IQ reconciliation and the label. Then it gets out of the way, and the answer stays clean.",
+     "What powered the answer sits on the reasoning line, here the Power BI semantic model and Work IQ, and the answer hangs right under it."
+    ],
+    "do": [
+     "Select **Open in Microsoft Copilot**, or **Microsoft Copilot** at the top, and let the first answer finish.",
+     "When the thinking folds into **Reasoning for 18s**, select it to show the steps, then select it again.",
+     "Select the shield next to **Auto** to show the sensitivity label, then select **Sources · 3** and open **Citations**.",
+     "When the knowledge bubble appears, point to each line; it closes on its own, or select **Got it**. Select **Talk to your data** at the top to open it again."
+    ],
+    "see": "A chart of cases past 14 days by region, a Confidential label on the conversation and on the semantic model, and a note that row-level and object-level security applied.",
+    "why": "For a CFO it answers two questions at once: the value on day one from data already governed, and the controls that stay in place.",
+    "pause": "Let the label popover sit for a moment.",
+    "transition": "Numbers show where the backlog is. Now Marisol asks the agents to do something about it."
+   },
+   {
+    "title": "Agents do the work in Copilot",
+    "minutes": 1.25,
+    "short": false,
+    "say": [
+     "Now the question needs work, not a number. The planner calls the other agents, and the thinking shows each one: the toolbox it used, the context it reached and how long it took. About four minutes of agent work, shown here in seconds.",
+     "When the draft is ready, Marisol still decides. Nothing posts until she selects Post.",
+     "For the brief and the post, Auto suggests Cowork. Cowork writes the Word brief and drafts the Teams post, and the brief keeps the most restrictive label of the content it used."
+    ],
+    "do": [
+     "Select **Yes. Have the agents find what is holding those cases up and settle what they can today**.",
+     "Select **Show the cases still open past 14 days by what is blocking them**.",
+     "Select **Yes. Write a one-page brief for Monday's leads meeting and draft a post for the Advocacy Leads channel**.",
+     "When Auto suggests Cowork, select **Continue in Cowork**, then open the Word brief and point to its label.",
+     "Select **Post** when the draft is ready."
+    ],
+    "see": "Thinking that names each agent and folds into one line when the answer is ready, a blockers chart and a Teams post that waits for approval.",
+    "why": "The same place people already work, with the depth of the agents behind it and a person in charge.",
+    "transition": "That is the leader's side. Inside the organization, the advocacy team works in Teams."
+   },
+   {
+    "title": "The team's side: agents in a Teams channel",
+    "minutes": 1.25,
+    "short": false,
+    "say": [
+     "Devon asks the planner in the East escalations channel. It works for about nine minutes, calling the rules and liaison agents, and answers in the thread with a card he can act on.",
+     "A quick count takes a minute; a scheduling request takes two. Each request runs with the asking person's permissions.",
+     "The third request comes from a live meeting. The East escalations huddle is under way, and the Advocate Liaison follows its transcript and posts the actions as the team agrees them."
+    ],
+    "do": [
+     "Select **Teams channel** at the top, then select **Post**.",
+     "When the card arrives, select **Approve the plan**.",
+     "Select **Post** for the third request and point to the live meeting card and its transcript.",
+     "Select **Post** for the next request, then select **Behind the scenes**."
+    ],
+    "see": "A live progress card with the agents and the time worked, a result card with facts and sources, and an approval that triggers the follow-up.",
+    "why": "Agents meet people where they already collaborate, and the work time is honest.",
+    "transition": "Now the member's front door: the phone."
+   },
+   {
+    "title": "On the website: the customer asks about the bill",
+    "minutes": 1.5,
+    "short": false,
+    "say": [
+     "Jordan, the customer, is on the Contoso Health website. The assistant at the bottom right answers from Jordan's own claim and plan, the published plan documents and the federal rules, with no Work IQ: nothing from inside the company's mail or meetings reaches a customer.",
+     "It explains the bill in plain words, shows the open billing review and offers the next step: protect the account while the review runs and confirm the call-back with the advocate."
+    ],
+    "do": [
+     "Select **Customer website** at the top, or press **W**.",
+     "Select **Ask about a bill**, or the chat button at the bottom right, and ask the first question.",
+     "Ask the second question and follow the steps it offers; then open **Behind the scenes** to show what the assistant used."
+    ],
+    "see": "A website that looks like the customer's own, a personalized answer card with the estimated share and the billing review, and a guided next step.",
+    "why": "The same knowledge and agents serve customers too, with the right context for a customer: their own records, never internal conversations.",
+    "pause": null,
+    "recover": "Select **Restart** at the top of the website.",
+    "transition": "Many customers still call instead."
+   },
+   {
+    "title": "The customer line",
+    "minutes": 1.5,
+    "short": false,
+    "say": [
+     "Jordan calls instead of chatting. The voice agent hears the question, checks the claim and the policy, confirms the amount with a specialist agent and sends the summary in writing.",
+     "One note before the call: you will hear a synthetic preview voice built into the browser. The live agent speaks with Ava Dragon HD Latest, an Azure Speech HD voice that sounds far more natural, with the tone, pauses and emphasis of a person.",
+     "On the right is the trace: every recognition, decision, tool call and spoken reply, with its timing. That is how a team improves a voice agent.",
+     "The same agent answers the phone line and the website. After the call, the trace shows each of Jordan's turns and where its time went."
+    ],
+    "do": [
+     "Select **Voice agent** at the top. Audio starts off: select **Audio off** to turn the sound on so the room hears the synthetic preview voice (captions run either way).",
+     "Choose **Phone line** or **Website voice** before you start the call.",
+     "Select **Start the call**; select **Pause** to stop at any line.",
+     "When Jordan cuts in, point out the barge-in: the agent stops mid-sentence and listens.",
+     "Select **Agent setup** to show the instructions, the tools and the specialist agent."
+    ],
+    "see": "A spoken conversation in a synthetic preview voice with live captions, a barge-in the agent handles gracefully, tool calls with their inputs and results, a specialist agent, a trace and a call summary.",
+    "why": "Voice is another channel on the same agents, tools and controls, and it resolves the call without a transfer.",
+    "transition": "Let's bring it back to the decision."
+   }
+  ],
+  "close": {
+   "ask": "Decide whether to fund a pilot. The recommendation is a pilot on complex post-care claim cases in one advocate team, measured against your own baseline.",
+   "question": "What would you need to see in the numbers to fund a pilot, and who would own it?",
+   "followup": "Send the note in Section 7 the same day, and share Section 4 with the technology, data and security leads."
+  }
+ },
+ "after": {
+  "decision": "Decide whether to fund a pilot.",
+  "owner": "Chief Financial Officer",
+  "takeaways": [
+   "A disputed bill is settled with minutes of hands-on work, every statement cited, and the team's know-how reaches every agent as one business plugin in Contoso IQ.",
+   "The decision that fixes a case can already exist in a conversation. Work IQ found an agreement that no system had recorded.",
+   "A person approves every claim change and every message, and the value range is computed from assumptions the audience can replace."
+  ],
+  "faq": [
+   {
+    "q": "Does an agent ever change a claim on its own?",
+    "a": "No. In this design the claim adjustment, the customer letter and the provider notice are approval-gated tools. Nothing changes until a person approves."
+   },
+   {
+    "q": "Are the plans, the provider and the people in the demo real?",
+    "a": "No. The plans, the employer clients, the provider group, the hospital, the documents and the people are fictional. The real sources are the public federal rule and the public fact sheet."
+   },
+   {
+    "q": "Is the federal rule in the demo current?",
+    "a": "It was retrieved from the public eCFR page on 14 Nov 2026, 03:11 UTC, when the page showed Title 45 as up to date as of 10 Nov 2026. Confirm it with your compliance team before relying on it."
+   },
+   {
+    "q": "Where does the volume in the value model come from?",
+    "a": "It is an illustrative assumption for a fictional plan. Replace it with your own case count, and the estimate follows."
+   },
+   {
+    "q": "Is everything in this demo available today?",
+    "a": "Most of what the demo shows can be built today, and some capabilities are still rolling out. Availability can differ by region and agreement, so your Microsoft contact can confirm what applies to your organization."
+   },
+   {
+    "q": "Do we have to move our data out of Databricks or Snowflake?",
+    "a": "No. The data stays where it is. Fabric can read the Databricks catalog without copying it, and Databricks can read and write OneLake directly. Snowflake can store its Iceberg tables in OneLake and read Fabric tables as Iceberg, so both platforms work on one copy. The historical lakehouse keeps its history, and every engine reads the same tables."
+   },
+   {
+    "q": "Do we have to build pipelines to bring our other databases in?",
+    "a": "No. Mirroring and shortcuts are managed by Fabric. Mirroring keeps a synced copy of databases such as Snowflake, SQL Server, Oracle or Google BigQuery in OneLake, and shortcuts read data where it is, such as Delta or Iceberg tables in Amazon S3. Your Power BI models read that one copy with Direct Lake."
+   },
+   {
+    "q": "Can agents built outside Foundry use the ontology?",
+    "a": "Yes. The ontology has an MCP server, so any MCP client can ask in business terms, including Copilot Studio and GitHub Copilot. Foundry agents can also use it as a Foundry IQ knowledge source or call it as a tool. Every path uses the person's own permissions."
+   },
+   {
+    "q": "Can Copilot and our agents use our Power BI data today?",
+    "a": "Yes. Microsoft Copilot answers from your Power BI semantic models with each person's own permissions, and Foundry agents can query them through the Power BI MCP server, Fabric IQ MCP, with row-level and object-level security applied. What Fabric IQ adds is the rest of the context: the ontology connects the models with the data in Databricks, Snowflake and the case database, so each agent stops stitching it together on its own."
+   },
+   {
+    "q": "How does the ontology change over time?",
+    "a": "It is versioned. The team that owns the process and the data team curate changes, such as a new rule, property or entity type, and agents and Copilot that query the ontology use the new version as soon as it is published. Earlier versions are kept."
+   },
+   {
+    "q": "Are the skill files in the plugin real?",
+    "a": "They are illustrative examples of how a business plugin is organized: a SKILL.md for each skill with its steps, tools and approval, plus checks, examples and templates. Your teams write their own from the way they work today."
+   },
+   {
+    "q": "Does any customer information go to Web IQ?",
+    "a": "No. Agents send only public questions, such as the federal rule on anesthesia at an in-network facility. Names, member IDs, claim numbers and amounts stay inside. Web IQ is for public information and is not covered by Microsoft's BAA, so protected health information never goes into a query. Organizations in regulated industries can also ask for Zero Query Logging, which keeps query text out of service logs."
+   },
+   {
+    "q": "Can we control which websites agents use?",
+    "a": "Yes. A Web IQ scope is a named list of sites to include or exclude, shared by every app in your Web IQ account. Exclusion always wins, and a call can be set to fail rather than search without its scope. In this demo, the federal-health-rules scope allows only ecfr.gov, cms.gov and federalregister.gov."
+   },
+   {
+    "q": "Does an agent change itself in production?",
+    "a": "No. Foundry proposes and scores changes, and people approve what ships. Every version is kept, so a change can be rolled back."
+   },
+   {
+    "q": "Which sources can Foundry IQ ground agents in?",
+    "a": "Indexed sources are ingested into a search index ahead of time: an existing search index, Azure Blob and ADLS Gen2, Azure SQL, files you upload, OneLake and SharePoint. Remote sources are queried live: SharePoint through Microsoft 365, a Fabric data agent, the Fabric IQ ontology, an MCP server, Work IQ and the web. One knowledge base can combine them, and each answers with the person's own permissions."
+   },
+   {
+    "q": "Can we change how an agent is scored?",
+    "a": "Yes. Rubric evaluators are yours to edit: add or remove dimensions, change a description or a weight from 1 to 10, and save it as a new version. Each dimension is rated 1 to 5 and the overall score is the weighted average from 0 to 1."
+   },
+   {
+    "q": "Why put the tools in a Foundry Toolbox instead of in each agent?",
+    "a": "A toolbox defines the tools once and gives every agent one endpoint. It signs in with Microsoft Entra ID and passes the person's identity through, so no agent holds credentials. Change a tool, test it as a new version and promote it, and every agent picks it up without a redeploy. Guardrails apply to every tool call, and tool search lets an agent find the right tool among hundreds without crowding its context."
+   },
+   {
+    "q": "Can we change the numbers in the value estimate?",
+    "a": "Yes. In the demo, See the impact has levers for each input and assumption, and the estimate, the range and the payback update as you move them. The same assumptions are in Section 2 of this guide."
+   }
+  ]
+ },
+ "brief": {
+  "what": "Complex case advocacy: a customer disputes a bill or needs help with a difficult decision. An advocate owns the case, a claims specialist explains how the claim was processed, the procedure and the plan document are checked, the provider's billing office is contacted, a lead decides, the claim is adjusted and the customer is told.",
+  "who": {
+   "primary": "Advocacy lead, who decides each resolution plan",
+   "secondary": "Advocates, claims specialists, provider relations specialists and provider billing offices",
+   "systems": "Case management system, claims platform, document library, letter system, provider portal, Microsoft 365"
+  },
+  "inputs": [
+   "Open cases with their stage, age, contacts and promised call-backs",
+   "Claim lines with benefit level, recognized amount and customer responsibility",
+   "Claim procedures, plan documents and the advocacy playbook",
+   "Team meetings, mailboxes and calendars",
+   "The public rule and the regulator's fact sheet"
+  ],
+  "outputs": [
+   "A ranked list of cases, with matching cases grouped",
+   "A cited comparison of the claim with the procedure, the plan document and the rule, with options",
+   "A record of what was already agreed and promised",
+   "After approval: the claim adjustment, the corrected explanation of benefits, the written confirmation and the provider notice",
+   "A daily summary and an action tracker"
+  ],
+  "decisions": {
+   "planner": "Decides which case to work first and which agents to call.",
+   "rules": "Produces a cited comparison and the options. It recommends; it does not decide.",
+   "liaison": "Produces the record of what was agreed and promised, and drafts the messages. Nothing is sent before approval.",
+   "adjust": "It acts only after approval, and only through approval-gated tools.",
+   "watch": "Decides when a change needs a person's attention."
+  },
+  "pains": [
+   "The customer repeats the story on every call",
+   "The answer waits in a second queue with Claims Operations",
+   "Rules are read from memory or from old copies",
+   "Agreements between teams never reach the claims platform",
+   "The lead decides late, with part of the picture"
+  ],
+  "goals": [
+   "Fabric IQ: tie every case to its claim, provider, plan and commitments from the semantic models people already trust",
+   "Foundry IQ: quote the current procedure and plan document by section, from one shared knowledge base",
+   "Work IQ: bring the meeting, the provider thread and the promised call-back to the case",
+   "Web IQ: check the current public rule, with its source and retrieval time",
+   "Human decision: a lead approves a prepared, cited plan while the promise to the customer can still be kept"
+  ],
+  "outcomes": [
+   "Hands-on time per complex case from 94 to 35 minutes or less",
+   "A median of 3 days or less from first contact to resolution",
+   "Every case closed with the amount owed confirmed in writing"
+  ],
+  "risks": [
+   "Compliance: a person approves every claim change and every message to a customer or a provider",
+   "Data quality and ownership of the semantic models, the procedures and the plan documents",
+   "Privacy: customer health and payment information stays within existing permissions and labels",
+   "Responsible AI checks: evaluate against past cases and require a source on every finding",
+   "Adoption and change management for advocates, claims specialists and leads"
+  ]
+ },
+ "glossary": [
+  {
+   "term": "Post-care claim",
+   "def": "A claim for care that has already been delivered. A post-care claim case is a customer's question or dispute about such a claim or its bill."
+  },
+  {
+   "term": "Explanation of benefits",
+   "def": "The statement a health plan sends after a claim is processed. It shows what the plan paid and what the customer owes."
+  },
+  {
+   "term": "In-network and out-of-network",
+   "def": "Whether a provider or a facility has a contract with the customer's plan. The benefit level and the amount the customer owes usually differ."
+  },
+  {
+   "term": "Balance bill",
+   "def": "A bill from an out-of-network provider for the difference between its charge and what the plan paid."
+  },
+  {
+   "term": "Notice and consent",
+   "def": "A written notice and a signed consent that, in limited cases, allow an out-of-network provider to bill a patient more. The public federal rule says this exception does not apply to ancillary services such as anesthesiology."
+  },
+  {
+   "term": "Ancillary services",
+   "def": "Services listed in the public federal rule, including anesthesiology, pathology, radiology and neonatology."
+  },
+  {
+   "term": "Self-funded plan",
+   "def": "A health plan in which the employer pays for the care and a health company administers the plan."
+  },
+  {
+   "term": "Prior authorization",
+   "def": "Approval that a health plan requires before certain services are covered."
+  },
+  {
+   "term": "Contoso IQ",
+   "def": "Contoso Health Plans' own IQ in this demo: the library of business plugins that capture how its teams work, each curated by the team that owns the process."
+  },
+  {
+   "term": "Business plugin",
+   "def": "A governed package of a team's know-how: guidance, skills, tools, trusted sources and approvals. Every agent that uses it inherits the same way of working."
+  },
+  {
+   "term": "OneLake mirroring",
+   "def": "A continuously synced copy of a database or warehouse, such as Snowflake or SQL Server, in OneLake, with no ETL pipelines to build."
+  },
+  {
+   "term": "OneLake shortcut",
+   "def": "A pointer in OneLake to data that stays where it is, such as Delta or Iceberg tables in Amazon S3 written by Databricks."
+  },
+  {
+   "term": "Ontology MCP server",
+   "def": "The Fabric IQ ontology exposed through the Model Context Protocol, so any MCP client, such as a Foundry agent's own code, Copilot Studio or GitHub Copilot, can ask in business terms."
+  },
+  {
+   "term": "Foundry IQ knowledge source",
+   "def": "A source an agent grounds its answers in. The Fabric IQ ontology can be one: it is queried live with the person's permissions, and nothing is copied into an index."
+  },
+  {
+   "term": "Import and DirectQuery",
+   "def": "The two classic ways a Power BI semantic model gets its data: Import keeps a copy that is refreshed on a schedule, and DirectQuery queries the source system live each time a report is opened."
+  },
+  {
+   "term": "Direct Lake",
+   "def": "How a Power BI semantic model reads tables in OneLake directly, without importing a copy or querying the source system."
+  },
+  {
+   "term": "Golden dataset",
+   "def": "The locked set of test cases, built from real runs and expert annotations, that every new version of an agent has to beat."
+  },
+  {
+   "term": "Knowledge graph (Foundry IQ)",
+   "def": "Facts extracted from documents and linked with your ontology. Each link keeps its source, so agents can answer questions that span documents and cite every step."
+  },
+  {
+   "term": "Continuous improvement loop",
+   "def": "Establish, identify, optimize and validate: how agents in Foundry get better from their own production runs and expert feedback, with people approving each change."
+  },
+  {
+   "term": "Cowork",
+   "def": "The part of Microsoft Copilot that does multi-step work across apps, such as writing a Word brief and drafting a Teams post. Auto suggests it when a request needs it."
+  },
+  {
+   "term": "Web IQ",
+   "def": "The part of Microsoft IQ that gives agents current, cited context from the public web: pages, news, images, videos, places and weather, returned as passages ready for the model, each with its link and the time it was retrieved."
+  },
+  {
+   "term": "Web IQ Auto and Auto Advanced",
+   "def": "One call that understands the question, picks the sources and returns cited evidence. Auto Advanced also checks whether the evidence is enough, rewrites the query and searches again before it returns."
+  },
+  {
+   "term": "Web IQ scope",
+   "def": "A named list of sites, domains or paths to include or exclude, such as federal-health-rules. Exclusion always wins, and the scope is shared by every app in the account."
+  },
+  {
+   "term": "Zero Query Logging",
+   "def": "An option for organizations in regulated industries that keeps the text of Web IQ queries out of service logs. Billing and operational telemetry remain."
+  },
+  {
+   "term": "Entity type",
+   "def": "A business concept in the ontology, such as Advocacy case, Claim or Provider, with its key, properties, metrics and rules. Fabric IQ generates entity types from the tables in your semantic models."
+  },
+  {
+   "term": "Relationship (ontology)",
+   "def": "A named link between entity types that carries business meaning, such as a case is about a claim or a claim is billed by a provider. Questions follow relationships to reach an answer."
+  },
+  {
+   "term": "Ontology version",
+   "def": "A published state of the ontology. Teams add rules, properties or entity types as the business learns, and agents use the new version once it is published."
+  },
+  {
+   "term": "Skill file (SKILL.md)",
+   "def": "The file in a business plugin that tells agents how to do one task: when to use it, its inputs, steps, tools and approval, with supporting checks, examples and templates."
+  },
+  {
+   "term": "Action receipt",
+   "def": "A record left by every action an agent takes: what it did, which policy was checked and the verdict. Blocked actions leave a receipt too."
+  },
+  {
+   "term": "Fabric IQ MCP server",
+   "def": "The MCP server that lets any agent or MCP client find Power BI reports and semantic models and query them with DAX, as the signed-in person, with row-level and object-level security applied. Also called the Power BI MCP server for answering questions."
+  },
+  {
+   "term": "Knowledge source (indexed or remote)",
+   "def": "Where a Foundry IQ knowledge base gets its content. Indexed sources are ingested into a search index ahead of time; remote sources are queried live through each platform's own API, and nothing is copied."
+  },
+  {
+   "term": "Entity graph",
+   "def": "People, organizations, rules and other entities from your documents as nodes, with their relationships as edges, extracted with your ontology. Best for lists, counts, connections and answers traced to their evidence."
+  },
+  {
+   "term": "Topic graph",
+   "def": "The themes across a document collection, from broad topics down to narrow ones, found from the embeddings you already have. Best for big-picture and open-ended questions."
+  },
+  {
+   "term": "GQL",
+   "def": "Graph Query Language: the standard query language for graphs. Agents can ask in plain language; developers can write GQL for precise control."
+  },
+  {
+   "term": "Rubric evaluator",
+   "def": "A test written as dimensions of a good answer, each with a description and a weight from 1 to 10. An LLM judge rates each dimension from 1 to 5, and the weighted average becomes a score from 0 to 1."
+  },
+  {
+   "term": "Foundry Toolbox",
+   "def": "A curated set of tools and skills defined once in Microsoft Foundry and shared by many agents through one endpoint, with central sign-in, versions, guardrails and tool search."
+  },
+  {
+   "term": "Tool search",
+   "def": "A toolbox feature that hides the full tool list and gives the agent two tools, search and call, so it finds the right tool among hundreds without filling its context."
+  },
+  {
+   "term": "Historical analytics lakehouse",
+   "def": "Where the history of the business is kept for reporting, often on Databricks or Snowflake, filled every night by ETL pipelines from the source systems. With OneLake it keeps its history without the nightly copies."
+  },
+  {
+   "term": "One copy, any engine",
+   "def": "OneLake keeps one copy of the data in open Delta and Iceberg tables, and engines such as Databricks, Snowflake and Fabric read and write that same copy."
+  }
+ ],
+ "sources": [
+  {
+   "title": "45 CFR 149.420 · Balance billing in cases of non-emergency services performed by nonparticipating providers at certain participating health care facilities (eCFR)",
+   "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-149/subpart-E/section-149.420",
+   "retrieved": "14 Nov 2026, 03:11 UTC",
+   "usedFor": "The Web IQ beat in the demo: the notice and consent exception does not apply to ancillary services, including anesthesiology"
+  },
+  {
+   "title": "No Surprises: Understand your rights against surprise medical bills (CMS fact sheet, 3 Jan 2022)",
+   "url": "https://www.cms.gov/newsroom/fact-sheets/no-surprises-understand-your-rights-against-surprise-medical-bills",
+   "retrieved": "14 Nov 2026, 03:11 UTC",
+   "usedFor": "The plain-language statement of the protection, and the help desk mentioned in the chat"
+  }
+ ]
+}

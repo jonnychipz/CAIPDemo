@@ -1,0 +1,320 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "catalog.schema.json",
+ "title": "Microsoft IQ use case catalog",
+ "description": "use-case-catalog.json, written by the microsoft-iq-use-case-explorer skill from public research and rendered by explorer.py build as the interactive house of the organization: departments are rooms, business plugins the furniture, the four IQs the foundation and the company's own IQ (its shared business plugins) the base. Check it with: python explorer.py check use-case-catalog.json. explorer.py check adds the rules a schema cannot hold (known source ids, unique ids, shared plugin reuse, numbers, release states, the fixed IQ block).",
+ "type": "object",
+ "required": ["kind", "schemaVersion", "audience", "company", "brand", "research", "iqs", "floors", "departments"],
+ "additionalProperties": false,
+ "properties": {
+  "kind": {"const": "microsoft-iq-use-case-catalog", "description": "Always microsoft-iq-use-case-catalog."},
+  "schemaVersion": {"const": 1, "description": "Always 1."},
+  "audience": {"enum": ["internal", "customer"], "description": "internal: Microsoft field preparation, with seller notes. customer: an ideation workshop with the company; explorer.py build strips the seller-only fields and runs the internal-terms gate. build --audience overrides it."},
+  "company": {
+   "type": "object",
+   "description": "The company the catalog is for, from public sources only.",
+   "required": ["name", "short", "industry", "hq", "summary", "priorities", "fictional"],
+   "additionalProperties": false,
+   "properties": {
+    "name": {"type": "string", "minLength": 1, "maxLength": 80, "description": "The legal or common public name, e.g. Fabrikam Industries."},
+    "short": {"type": "string", "minLength": 1, "maxLength": 40, "description": "The short name used in plugin names and prompts, e.g. Fabrikam (\"Fabrikam Supplier Risk plugin\")."},
+    "industry": {"type": "string", "minLength": 1, "maxLength": 80, "description": "The industry in plain words, e.g. Health care and medical devices."},
+    "hq": {"type": "string", "minLength": 1, "maxLength": 80, "description": "Headquarters city and country, from a public source."},
+    "website": {"type": "string", "pattern": "^https?://", "maxLength": 200, "description": "Optional public home page (used for the brand step)."},
+    "summary": {"type": "string", "minLength": 1, "maxLength": 600, "description": "Two or three sentences: what the company does and how it is organized. Facts only; numbers belong in a cited priority."},
+    "priorities": {
+     "type": "array", "minItems": 1, "maxItems": 8,
+     "description": "The company's public strategic priorities, each citing at least one source id.",
+     "items": {"$ref": "#/$defs/cited"}
+    },
+    "fictional": {"type": "boolean", "description": "true only for invented examples (the header shows Fictional example and every source must be a fictional example.com page); false for real companies."}
+   }
+  },
+  "brand": {
+   "type": "object",
+   "description": "The palette and logo the explorer is recolored with. build --brand-kit, --brand and --logo override it.",
+   "required": ["primary", "primaryDark", "accent"],
+   "additionalProperties": false,
+   "properties": {
+    "primary": {"$ref": "#/$defs/hex", "description": "The main brand color: header, roof and room glass. White text must be readable on it."},
+    "primaryDark": {"$ref": "#/$defs/hex", "description": "A darker shade of the primary, for hover states and the roof's shaded side."},
+    "accent": {"$ref": "#/$defs/hex", "description": "A second brand color for highlights."},
+    "logo": {"type": "string", "pattern": "^data:image/(png|jpeg|gif|webp|svg\\+xml);base64,", "maxLength": 600000, "description": "Optional public logo as a base64 data URI. Without it the header shows a monogram."}
+   }
+  },
+  "research": {
+   "type": "object",
+   "description": "When the research ran and every public source it used.",
+   "required": ["date", "sources"],
+   "additionalProperties": false,
+   "properties": {
+    "date": {"$ref": "#/$defs/date", "description": "The day the research ran (YYYY-MM-DD)."},
+    "sources": {
+     "type": "array", "minItems": 1, "maxItems": 60,
+     "description": "Every public source cited anywhere in the catalog. Cite them by id.",
+     "items": {
+      "type": "object",
+      "required": ["id", "title", "url", "retrieved", "kind"],
+      "additionalProperties": false,
+      "properties": {
+       "id": {"$ref": "#/$defs/id", "description": "Short id the catalog cites, e.g. s1 or ar-2025."},
+       "title": {"type": "string", "minLength": 1, "maxLength": 200, "description": "The page or document title as published."},
+       "url": {"type": "string", "pattern": "^https?://", "maxLength": 400, "description": "The public URL."},
+       "retrieved": {"$ref": "#/$defs/date", "description": "The day it was read (YYYY-MM-DD)."},
+       "kind": {"enum": ["annual-report", "investor", "strategy", "newsroom", "careers", "filing", "regulator", "web"], "description": "What the source is: annual report, investor materials, a strategy page, the newsroom, careers pages (org structure), a regulator filing, a regulator page or other public web content."},
+       "fictional": {"type": "boolean", "description": "true for the invented sources of a fictional example (example.com pages)."}
+      }
+     }
+    }
+   }
+  },
+  "iqs": {
+   "type": "array", "minItems": 4, "maxItems": 4,
+   "description": "The four IQs of the foundation, in this order: work, fabric, foundry, web. Fixed: explorer.py new writes them and check refuses any change.",
+   "items": {
+    "type": "object",
+    "required": ["key", "name", "descriptor", "question"],
+    "additionalProperties": false,
+    "properties": {
+     "key": {"$ref": "#/$defs/iqKey"},
+     "name": {"type": "string", "description": "Work IQ, Fabric IQ, Foundry IQ or Web IQ."},
+     "descriptor": {"type": "string", "description": "The one-line descriptor: How your people work; The state of your business; Your institutional knowledge; How you connect to the real world."},
+     "question": {"type": "string", "description": "The question it answers: Who is working on this?; What is the business impact?; What do we already know?; What is happening outside?"}
+    }
+   }
+  },
+  "floors": {
+   "type": "array", "minItems": 1, "maxItems": 4,
+   "description": "Ordered groups of rooms, bottom floor first (for example Customer-facing, Operations, Corporate). A floor with more than four rooms grows a back wing.",
+   "items": {
+    "type": "object",
+    "required": ["id", "name"],
+    "additionalProperties": false,
+    "properties": {
+     "id": {"$ref": "#/$defs/id", "description": "The id departments use in their floor field."},
+     "name": {"type": "string", "minLength": 1, "maxLength": 40, "description": "The floor's or wing's label."},
+     "summary": {"type": "string", "maxLength": 160, "description": "Optional one line on what the floor groups together."}
+    }
+   }
+  },
+  "departments": {
+   "type": "array", "minItems": 4, "maxItems": 12,
+   "description": "The rooms of the house: 4 to 12 departments, each with 2 to 5 use cases.",
+   "items": {"$ref": "#/$defs/department"}
+  },
+  "companyIq": {
+   "type": "object",
+   "required": ["summary", "plugins"],
+   "additionalProperties": false,
+   "description": "The company's own IQ, the base of the house: the shared business plugins that capture its most reused processes once, so the agents in every room inherit them. The page names it \"<company short> IQ\" and labels it \"your organization's IQ, built on Microsoft IQ\": it is not a product and has no release state. Optional; check warns when it is missing.",
+   "properties": {
+    "summary": {"type": "string", "minLength": 1, "maxLength": 360, "description": "One or two customer-safe sentences: what the company's IQ captures once and why the rooms reuse it. No numbers without a source, no release states."},
+    "plugins": {"type": "array", "minItems": 2, "maxItems": 8, "items": {"$ref": "#/$defs/sharedPlugin"}, "description": "2 to 8 shared business plugins. Each one should be reused by use cases in two or more rooms (check warns otherwise)."}
+   }
+  },
+  "links": {
+   "type": "array", "maxItems": 80,
+   "description": "Internal only: the links the seller confirmed between the account brief and the house. explorer.py build --account-brief suggests them (each IQ pipeline milestone and each work item, with the matched terms); the seller adds the ones that are right here and builds again. The customer build removes this field.",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "description": "One confirmed link: a milestone or a work item, to a use case or a room.",
+    "allOf": [{"anyOf": [{"required": ["milestone"]}, {"required": ["workItem"]}]}, {"anyOf": [{"required": ["useCase"]}, {"required": ["room"]}]}],
+    "properties": {
+     "milestone": {"type": "string", "minLength": 3, "maxLength": 60, "description": "A milestone id from the account brief (positioning.pipeline.milestones[].id)."},
+     "workItem": {"type": "string", "minLength": 1, "maxLength": 40, "description": "A work item id from the account brief (workiq.timeline[].id or workiq.documents[].id)."},
+     "useCase": {"$ref": "#/$defs/id", "description": "The id of the use case it supports."},
+     "room": {"$ref": "#/$defs/id", "description": "A department id, when it belongs to a room rather than one use case."}
+    }
+   }
+  }
+ },
+ "$defs": {
+  "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,40}$", "description": "Lowercase letters, digits and hyphens."},
+  "date": {"type": "string", "pattern": "^20[0-9]{2}-[01][0-9]-[0-3][0-9]$", "description": "A date, YYYY-MM-DD."},
+  "hex": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$", "description": "A color, #RRGGBB."},
+  "iqKey": {"enum": ["work", "fabric", "foundry", "web"], "description": "work: Work IQ; fabric: Fabric IQ; foundry: Foundry IQ; web: Web IQ."},
+  "sourceIds": {"type": "array", "items": {"$ref": "#/$defs/id"}, "uniqueItems": true, "description": "Ids from research.sources."},
+  "cited": {
+   "type": "object",
+   "required": ["text", "sources"],
+   "additionalProperties": false,
+   "description": "A public fact with the sources that support it.",
+   "properties": {
+    "text": {"type": "string", "minLength": 1, "maxLength": 240, "description": "The fact in plain words."},
+    "sources": {"$ref": "#/$defs/sourceIds", "minItems": 1, "description": "At least one id from research.sources."}
+   }
+  },
+  "positioning": {
+   "type": "object",
+   "required": ["customer"],
+   "additionalProperties": false,
+   "description": "How to position the value. customer is safe to say to the company; seller is a Microsoft-only note that the customer build removes.",
+   "properties": {
+    "customer": {"type": "string", "minLength": 1, "maxLength": 480, "description": "Customer-safe wording on the positioning spine: the IQ questions and the value levers. No numbers without a source, no prices, no competitor names, no release states."},
+    "seller": {"type": "string", "maxLength": 480, "description": "Seller-only note: how to open, who to involve, what to avoid. Removed from the customer build."},
+    "sources": {"$ref": "#/$defs/sourceIds", "description": "Optional: the sources for any number in the wording."}
+   }
+  },
+  "department": {
+   "type": "object",
+   "required": ["id", "name", "floor", "icon", "summary", "focusAreas", "useCases", "discovery", "positioning"],
+   "additionalProperties": false,
+   "description": "A department: one room of the house.",
+   "properties": {
+    "id": {"$ref": "#/$defs/id", "description": "Unique room id, e.g. finance."},
+    "name": {"type": "string", "minLength": 1, "maxLength": 40, "description": "The department's name as the company uses it."},
+    "floor": {"$ref": "#/$defs/id", "description": "The id of the floor (or wing) the room is on."},
+    "icon": {"type": "string", "minLength": 1, "maxLength": 8, "description": "An emoji or a short glyph shown on the room."},
+    "summary": {"type": "string", "minLength": 1, "maxLength": 360, "description": "What the department does for the company, in one or two sentences."},
+    "focusAreas": {"type": "array", "minItems": 2, "maxItems": 6, "items": {"$ref": "#/$defs/cited"}, "description": "What the department is focused on now, each citing a source."},
+    "useCases": {"type": "array", "minItems": 2, "maxItems": 5, "items": {"$ref": "#/$defs/useCase"}, "description": "2 to 5 use cases, each framed as a company-named business plugin."},
+    "discovery": {"type": "array", "minItems": 3, "maxItems": 6, "items": {"type": "string", "minLength": 1, "maxLength": 240}, "description": "Business-focused discovery questions for the department's leaders."},
+    "positioning": {"$ref": "#/$defs/positioning", "description": "The value positioning for the department."}
+   }
+  },
+  "useCase": {
+   "type": "object",
+   "required": ["id", "name", "plugin", "iqs", "value", "resonance", "discovery", "positioning", "persona", "leadExperience", "prompt"],
+   "additionalProperties": false,
+   "description": "A business-focused use case, framed as a business plugin and grounded in the IQs.",
+   "properties": {
+    "id": {"$ref": "#/$defs/id", "description": "Unique across the catalog, e.g. finance-close."},
+    "name": {"type": "string", "minLength": 1, "maxLength": 90, "description": "The use case in business words, e.g. Supplier risk early warning."},
+    "summary": {"type": "string", "maxLength": 240, "description": "Optional one sentence: what the agents do with the plugin and for whom."},
+    "plugin": {
+     "type": "object",
+     "required": ["name", "process", "approvals", "data", "knowledge", "people", "outside"],
+     "additionalProperties": false,
+     "description": "The business plugin: the process, its approvals, the data it needs and its trusted sources, captured once so every agent inherits them. It has no release state.",
+     "properties": {
+      "name": {"type": "string", "minLength": 1, "maxLength": 70, "pattern": "plugin$", "description": "\"<Company short> <process> plugin\", e.g. Contoso Supplier Risk plugin."},
+      "process": {"type": "array", "minItems": 3, "maxItems": 8, "items": {"type": "string", "minLength": 1, "maxLength": 120}, "description": "The process steps, in order."},
+      "approvals": {"type": "array", "minItems": 1, "maxItems": 5, "items": {"type": "string", "minLength": 1, "maxLength": 140}, "description": "The approvals and the human decision, by role."},
+      "data": {"type": "array", "minItems": 1, "maxItems": 6, "items": {"type": "string", "minLength": 1, "maxLength": 120}, "description": "The business data it needs (Fabric IQ: semantic models, systems of record), as kinds, never values."},
+      "knowledge": {"type": "array", "minItems": 1, "maxItems": 6, "items": {"type": "string", "minLength": 1, "maxLength": 120}, "description": "The trusted documents (Foundry IQ: policies, procedures, contracts), as kinds."},
+      "people": {"type": "string", "minLength": 1, "maxLength": 200, "description": "Who is involved and where the work happens (Work IQ), by role."},
+      "outside": {"type": "string", "minLength": 1, "maxLength": 200, "description": "The outside signal it watches (Web IQ), e.g. regulator updates or weather."},
+      "owner": {"type": "string", "minLength": 1, "maxLength": 60, "description": "Optional: the team that owns the process and curates the plugin, e.g. Advocacy Operations. A team, never a person."},
+      "skills": {"type": "array", "minItems": 1, "maxItems": 4, "items": {"$ref": "#/$defs/skill"}, "description": "Optional: the skills inside the plugin, each a SKILL.md file the agents load when the task calls for it. Without them the page shows the process as one skill."},
+      "toolbox": {"$ref": "#/$defs/toolbox", "description": "Optional: the Foundry toolbox the plugin's agents use. Without it the page derives one tool per IQ from data, knowledge, people and outside."},
+      "platforms": {"type": "array", "maxItems": 4, "items": {"$ref": "#/$defs/platform"}, "description": "Optional: the third-party tools and platforms the plugin reaches through its toolbox. Name the category (claims administration platform) unless a cited public source shows the company uses a product."}
+     }
+    },
+    "iqs": {
+     "type": "array", "minItems": 1, "maxItems": 4,
+     "description": "The IQs that ground the agents, each with why it matters here.",
+     "items": {
+      "type": "object", "required": ["iq", "why"], "additionalProperties": false,
+      "properties": {"iq": {"$ref": "#/$defs/iqKey"}, "why": {"type": "string", "minLength": 1, "maxLength": 260, "description": "What this IQ adds to this use case, answering its question."}}
+     }
+    },
+    "value": {
+     "type": "object",
+     "required": ["levers", "kpis", "hypothesis"],
+     "additionalProperties": false,
+     "description": "The value hypothesis: levers and KPI names, no invented numbers.",
+     "properties": {
+      "levers": {"type": "array", "minItems": 1, "maxItems": 4, "uniqueItems": true, "items": {"enum": ["faster", "smarter", "leaner", "safer"]}, "description": "faster (revenue), smarter (margin), leaner (cost), safer (risk)."},
+      "kpis": {"type": "array", "minItems": 1, "maxItems": 5, "items": {"type": "string", "minLength": 1, "maxLength": 60}, "description": "KPI names only, e.g. Supplier on-time delivery. No targets or numbers."},
+      "hypothesis": {"type": "string", "minLength": 1, "maxLength": 340, "description": "How the value would show, in words. Any number needs a cited, dated source in sources."},
+      "sources": {"$ref": "#/$defs/sourceIds", "description": "Optional: the sources for any number in the hypothesis or KPIs."}
+     }
+    },
+    "resonance": {
+     "type": "object",
+     "required": ["why", "sources"],
+     "additionalProperties": false,
+     "description": "Why it would resonate with this company now, tied to the research.",
+     "properties": {
+      "why": {"type": "string", "minLength": 1, "maxLength": 440, "description": "The link between the company's public priorities or news and this use case."},
+      "sources": {"$ref": "#/$defs/sourceIds", "minItems": 1, "description": "At least one id from research.sources."}
+     }
+    },
+    "discovery": {"type": "array", "minItems": 2, "maxItems": 5, "items": {"type": "string", "minLength": 1, "maxLength": 240}, "description": "Business-focused discovery questions for this use case."},
+    "positioning": {"$ref": "#/$defs/positioning", "description": "How to position this use case's value."},
+    "persona": {
+     "type": "object", "required": ["role"], "additionalProperties": false,
+     "description": "The person the demo is built around, as a role (never a name).",
+     "properties": {"role": {"type": "string", "minLength": 1, "maxLength": 60, "description": "A role, e.g. Category manager."}}
+    },
+    "leadExperience": {"enum": ["console", "copilot", "teams", "website", "voice"], "description": "The experience the demo opens with: the operations console, Microsoft Copilot, Teams, a website or a voice agent."},
+    "app": {"type": "string", "minLength": 1, "maxLength": 60, "description": "Optional: the name of the app the demo shows, e.g. Advocacy Case Desk. The prompt template names it."},
+    "prompt": {"type": "string", "minLength": 1, "maxLength": 1000, "description": "The prompt that makes the experience builder build this demo (explorer.py prompts writes it from the template). Leave the account brief out: with --account-brief the internal build adds it to every prompt."},
+    "customerPrompts": {"type": "array", "minItems": 1, "maxItems": 3, "items": {"type": "string", "minLength": 1, "maxLength": 240}, "description": "What the persona would ask the agent, in their own words: the try-it prompts for the demo and the workshop. Customer-safe. Optional; check warns when they are missing."},
+    "shared": {"type": "array", "maxItems": 4, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}, "description": "Ids from companyIq.plugins: the shared business plugins this use case reuses besides its own."},
+    "webIq": {"type": "object", "required": ["verticals"], "additionalProperties": false, "description": "Optional, for a use case that draws on Web IQ: test it in the Web IQ Playground (https://webiq.microsoft.ai/playground). The verticals it needs, as the Playground names them ('auto' may lead; 'web' is implied, so list only what it needs; Commerce is left out), and one public query to try. Customer-safe; check warns when a Web IQ use case has none.",
+     "properties": {"verticals": {"type": "array", "minItems": 1, "maxItems": 7, "uniqueItems": true, "items": {"enum": ["auto", "web", "news", "images", "videos", "places", "browse"]}},
+                    "query": {"type": "string", "minLength": 3, "maxLength": 200, "description": "One query written from the use case as someone would type it: plain words, under about 20, public facts only (no person, ID, case detail, amount or internal project), and no access, price or performance words."}}}
+   }
+  },
+  "sharedPlugin": {
+   "type": "object",
+   "required": ["id", "name", "summary", "captures", "iqs"],
+   "additionalProperties": false,
+   "description": "A shared business plugin of the company's IQ: a process or context captured once and reused across rooms. It has no release state.",
+   "properties": {
+    "id": {"$ref": "#/$defs/id", "description": "Unique among the shared plugins, e.g. member-360."},
+    "name": {"type": "string", "minLength": 1, "maxLength": 70, "pattern": "plugin$", "description": "\"<Company short> <process> plugin\", e.g. Contoso Member 360 plugin."},
+    "summary": {"type": "string", "minLength": 1, "maxLength": 240, "description": "What it captures once and who reuses it, in one sentence."},
+    "captures": {"type": "array", "minItems": 2, "maxItems": 6, "items": {"type": "string", "minLength": 1, "maxLength": 120}, "description": "What it captures, as kinds: steps, approvals, data and trusted sources."},
+    "iqs": {"type": "array", "minItems": 1, "maxItems": 4, "uniqueItems": true, "items": {"$ref": "#/$defs/iqKey"}, "description": "The IQs it draws on."},
+    "owner": {"type": "string", "minLength": 1, "maxLength": 60, "description": "Optional: the team that curates it, e.g. Member Experience. A team, never a person."},
+    "skills": {"type": "array", "minItems": 1, "maxItems": 3, "items": {"$ref": "#/$defs/skill"}, "description": "Optional: the skills every room inherits from it."}
+   }
+  },
+  "skill": {
+   "type": "object",
+   "required": ["id", "name", "does"],
+   "additionalProperties": false,
+   "description": "A skill inside a business plugin: one task the agents do the same way every time, kept as skills/<id>/SKILL.md and loaded when the task calls for it.",
+   "properties": {
+    "id": {"$ref": "#/$defs/id", "description": "The skill folder, e.g. settle-complex-case."},
+    "name": {"type": "string", "minLength": 1, "maxLength": 70, "description": "The task as a verb phrase, e.g. Settle a complex post-care claim case."},
+    "does": {"type": "string", "minLength": 1, "maxLength": 200, "description": "What it does and what it hands back, in one sentence."},
+    "steps": {"type": "array", "maxItems": 8, "uniqueItems": true, "items": {"type": "integer", "minimum": 1, "maximum": 8}, "description": "Optional: the process steps it covers, numbered from 1."},
+    "tools": {"type": "array", "maxItems": 8, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}, "description": "Optional: the ids of the toolbox tools it calls."},
+    "approval": {"type": "string", "minLength": 1, "maxLength": 140, "description": "Optional: the approval it waits for before it acts, as the plugin's approvals word it."}
+   }
+  },
+  "toolbox": {
+   "type": "object",
+   "required": ["name", "tools"],
+   "additionalProperties": false,
+   "description": "A Foundry toolbox: a governed set of tools, defined once, signed in once and versioned for every agent that uses the plugin. Agents call it on behalf of the signed-in person.",
+   "properties": {
+    "name": {"type": "string", "minLength": 1, "maxLength": 60, "description": "e.g. Advocacy Toolbox."},
+    "tools": {"type": "array", "minItems": 1, "maxItems": 10, "items": {"$ref": "#/$defs/tool"}, "description": "The tools: the IQs it reads, the actions it takes and the platforms it reaches."}
+   }
+  },
+  "tool": {
+   "type": "object",
+   "required": ["id", "name", "does", "access"],
+   "additionalProperties": false,
+   "description": "One tool in the toolbox.",
+   "properties": {
+    "id": {"$ref": "#/$defs/id", "description": "e.g. claims-ontology."},
+    "name": {"type": "string", "minLength": 1, "maxLength": 60, "description": "e.g. Claims and member ontology."},
+    "does": {"type": "string", "minLength": 1, "maxLength": 160, "description": "What it reads or changes."},
+    "iq": {"$ref": "#/$defs/iqKey", "description": "Optional: the IQ it reads, when it is one."},
+    "platform": {"$ref": "#/$defs/id", "description": "Optional: the id of the plugin.platforms entry it reaches."},
+    "access": {"enum": ["read", "write"], "description": "read, or write when it changes a record or sends something."},
+    "approval": {"type": "boolean", "description": "true when a person approves each call before it runs. Every write to a member, customer, patient or money record needs it."},
+    "via": {"enum": ["MCP", "OpenAPI", "A2A", "Connector"], "description": "Optional: how the toolbox reaches it."}
+   }
+  },
+  "platform": {
+   "type": "object",
+   "required": ["id", "name", "does"],
+   "additionalProperties": false,
+   "description": "A third-party tool or platform the plugin reaches through its toolbox.",
+   "properties": {
+    "id": {"$ref": "#/$defs/id", "description": "e.g. claims-admin."},
+    "name": {"type": "string", "minLength": 1, "maxLength": 60, "description": "The category in sentence case (Claims administration platform), or a product only with sources."},
+    "does": {"type": "string", "minLength": 1, "maxLength": 160, "description": "What the plugin uses it for."},
+    "via": {"enum": ["MCP", "OpenAPI", "A2A", "Connector"], "description": "Optional: how the toolbox reaches it."},
+    "sources": {"$ref": "#/$defs/sourceIds", "description": "Required when name is a product: the public sources that show the company uses it."}
+   }
+  }
+ }
+}

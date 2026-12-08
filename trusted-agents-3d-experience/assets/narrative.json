@@ -1,0 +1,2780 @@
+{
+ "version": 5,
+ "asOf": "30 Nov 2026",
+ "acts": [
+  {
+   "n": 1,
+   "group": "BUILD",
+   "name": "Build your way",
+   "short": "Build",
+   "color": "#5A2FC4",
+   "lead": "builder",
+   "question": "Can every team build agents its own way, without creating a new risk each time?",
+   "line": "Every team builds agents its own way. Production needs one trusted runtime."
+  },
+  {
+   "n": 2,
+   "group": "BUILD",
+   "name": "Data where it lives",
+   "short": "Data",
+   "color": "#5A2FC4",
+   "lead": "data",
+   "question": "Can agents use all of our data without copying it, and see only what each person may see?",
+   "line": "A data agent returns rows. A trusted agent returns a decision."
+  },
+  {
+   "n": 3,
+   "group": "BUILD",
+   "name": "Proven quality",
+   "short": "Proof",
+   "color": "#5A2FC4",
+   "lead": "quality",
+   "question": "How do we know its answers are right, and that they stay right?",
+   "line": "Same question, different answers. Trust what you measure, against your definition of good."
+  },
+  {
+   "n": 4,
+   "group": "GOVERN",
+   "name": "Enforced controls",
+   "short": "Controls",
+   "color": "#2B6CD9",
+   "lead": "security",
+   "question": "Can the agent be tricked into leaking data or taking a harmful action?",
+   "line": "A system prompt is a suggestion. A guardrail is enforcement."
+  },
+  {
+   "n": 5,
+   "group": "GOVERN",
+   "name": "Trust profile",
+   "short": "Profile",
+   "color": "#2B6CD9",
+   "lead": "sponsor",
+   "question": "Who answers for this agent, and can people use it where they already work?",
+   "line": "A plug-in answers. A trusted agent decides, inside your boundary."
+  },
+  {
+   "n": 6,
+   "group": "OPTIMIZE",
+   "name": "Optimize loop",
+   "short": "Optimize",
+   "color": "#0A8F9B",
+   "lead": "builder",
+   "question": "How does the agent keep getting better without anyone guessing?",
+   "line": "Trust isn't a launch. It's a loop."
+  },
+  {
+   "n": 7,
+   "group": "OPERATE",
+   "name": "Run-time governance",
+   "short": "Operate",
+   "color": "#0B6E75",
+   "lead": "security",
+   "question": "Once agents are everywhere, who sees them all, and who can stop one?",
+   "line": "Agents leave the factory trusted. At run time, protect people and data, whoever built the agent."
+  }
+ ],
+ "profile": [
+  {
+   "key": "identity",
+   "label": "Identity",
+   "act": 1,
+   "color": "#5A2FC4",
+   "analogy": "a staff badge",
+   "answer": "Its own ID and a named sponsor; it acts for the person asking, with that person's access only."
+  },
+  {
+   "key": "access",
+   "label": "Access",
+   "act": 2,
+   "color": "#6A3FE0",
+   "analogy": "a key card for that person's doors",
+   "answer": "Only the systems it needs, and every lookup runs as the person asking."
+  },
+  {
+   "key": "context",
+   "label": "Context",
+   "act": 2,
+   "color": "#7B5CD6",
+   "analogy": "the team's playbook",
+   "answer": "Microsoft IQ packaged as your Business Plugin: work, business meaning, documents and allowed web, defined once, permissions kept."
+  },
+  {
+   "key": "tools",
+   "label": "Tools",
+   "act": 2,
+   "color": "#8E72E0",
+   "analogy": "one front desk for every system",
+   "answer": "Every system connected once in your Toolbox as an approved tool; changes wait for approval.",
+   "draft": "Every system connected once in your Toolbox as an approved tool, read only: it has no tool that writes."
+  },
+  {
+   "key": "proof",
+   "label": "Proof",
+   "act": 3,
+   "color": "#9D85FF",
+   "analogy": "a report card",
+   "answer": "Scored on the business's own cases against its own bar before it ships."
+  },
+  {
+   "key": "guardrails",
+   "label": "Guardrails",
+   "act": 4,
+   "color": "#2B6CD9",
+   "analogy": "the guard at the door",
+   "answer": "Checks on every request and every response; a person approves every change.",
+   "draft": "Checks on every request and every response; a person signs off everything it drafts."
+  },
+  {
+   "key": "lifecycle",
+   "label": "Lifecycle",
+   "act": 6,
+   "color": "#0A8F9B",
+   "analogy": "a release train",
+   "answer": "Better versions are tested the same way and promoted only with approval."
+  },
+  {
+   "key": "oversight",
+   "label": "Oversight",
+   "act": 7,
+   "color": "#0B6E75",
+   "analogy": "a control room",
+   "answer": "On one list with every agent, with an owner, an end date and an off switch."
+  }
+ ],
+ "castSlots": [
+  {
+   "slot": "person",
+   "orgTag": "Business",
+   "default": {
+    "name": "Maya Reyes",
+    "role": "Operations manager",
+    "short": "The decision"
+   },
+   "owns": "The decision, and the number the business tracks",
+   "color": "#0C7D6E"
+  },
+  {
+   "slot": "builder",
+   "orgTag": "Engineering",
+   "default": {
+    "name": "Aisha Khan",
+    "role": "AI engineer",
+    "short": "Builds it"
+   },
+   "owns": "Building the agent, and every new version",
+   "color": "#5A2FC4"
+  },
+  {
+   "slot": "data",
+   "orgTag": "Data",
+   "default": {
+    "name": "Priya Shah",
+    "role": "Data platform lead",
+    "short": "The data"
+   },
+   "owns": "The data, and the Foundry Toolbox that reaches it",
+   "color": "#2B6CD9"
+  },
+  {
+   "slot": "security",
+   "orgTag": "Security",
+   "default": {
+    "name": "Sam Torres",
+    "role": "Security lead",
+    "short": "The guards"
+   },
+   "owns": "The guards, the agent IDs and the off switch",
+   "color": "#17804A"
+  },
+  {
+   "slot": "quality",
+   "orgTag": "Quality & Risk",
+   "default": {
+    "name": "Dana Whitfield",
+    "role": "Quality lead",
+    "short": "Defines good"
+   },
+   "owns": "The definition of good, and every release decision",
+   "color": "#C04F28"
+  },
+  {
+   "slot": "sponsor",
+   "orgTag": "Executive",
+   "default": {
+    "name": "Elena Vasquez",
+    "role": "Business sponsor",
+    "short": "Answers for it"
+   },
+   "owns": "Answering for the agent: its profile, its cost, its return",
+   "color": "#9A6A00"
+  }
+ ],
+ "lenses": [
+  {
+   "key": "exec",
+   "label": "Executive",
+   "sub": "The moments that decide production",
+   "beats": [
+    "title",
+    "gap",
+    "landscape",
+    "boundary-one",
+    "boundary",
+    "decision",
+    "a1-build",
+    "a1-runtime",
+    "a1-id",
+    "a2-models",
+    "a2-iq",
+    "a2-bplugin",
+    "a2-meaning",
+    "a3-gate",
+    "a4-nearmiss",
+    "a4-approve",
+    "a5-teams",
+    "a6-optimize",
+    "a7-laptop",
+    "a7-stop",
+    "friday",
+    "finale"
+   ]
+  },
+  {
+   "key": "business",
+   "label": "Business",
+   "sub": "Follow {P}, {PRole}",
+   "who": "person",
+   "noteLabel": "For business leaders",
+   "beats": [
+    "title",
+    "gap",
+    "team",
+    "decision",
+    "a1-build",
+    "a1-id",
+    "a2-models",
+    "a2-copilot",
+    "a2-iq",
+    "a2-bplugin",
+    "a2-plugin",
+    "a2-meaning",
+    "a2-reason",
+    "a3-rubric",
+    "a3-gate",
+    "a4-approve",
+    "a5-publish",
+    "a5-teams",
+    "a6-optimize",
+    "a7-cost",
+    "friday",
+    "autopilot",
+    "finale"
+   ]
+  },
+  {
+   "key": "tech",
+   "label": "Technical",
+   "sub": "Follow {B}, {BRole}",
+   "who": "builder",
+   "noteLabel": "For technical leaders",
+   "beats": [
+    "title",
+    "landscape",
+    "boundary-one",
+    "boundary",
+    "team",
+    "a1-build",
+    "a1-equip",
+    "a1-runtime",
+    "a1-path",
+    "a1-id",
+    "a2-data",
+    "a2-ontology",
+    "a2-iq",
+    "a2-bplugin",
+    "a2-toolbox",
+    "a2-plugin",
+    "a2-ask",
+    "a2-reason",
+    "a3-rubric",
+    "a3-gate",
+    "a4-guards",
+    "a4-frontdoor",
+    "a4-nearmiss",
+    "a4-policy",
+    "a5-publish",
+    "a6-insights",
+    "a6-optimize",
+    "a7-fleet",
+    "a7-laptop",
+    "a7-cost",
+    "friday",
+    "autopilot",
+    "finale"
+   ]
+  },
+  {
+   "key": "full",
+   "label": "Full story",
+   "sub": "Every act, every person on the team",
+   "beats": [
+    "title",
+    "gap",
+    "landscape",
+    "boundary-one",
+    "boundary",
+    "team",
+    "decision",
+    "a1-build",
+    "a1-equip",
+    "a1-runtime",
+    "a1-path",
+    "a1-id",
+    "a2-data",
+    "a2-models",
+    "a2-ontology",
+    "a2-copilot",
+    "a2-iq",
+    "a2-bplugin",
+    "a2-toolbox",
+    "a2-plugin",
+    "a2-ask",
+    "a2-meaning",
+    "a2-reason",
+    "a3-rubric",
+    "a3-gate",
+    "a4-guards",
+    "a4-frontdoor",
+    "a4-nearmiss",
+    "a4-approve",
+    "a4-policy",
+    "a5-profile",
+    "a5-publish",
+    "a5-policy",
+    "a5-teams",
+    "a6-insights",
+    "a6-optimize",
+    "a7-fleet",
+    "a7-laptop",
+    "a7-stop",
+    "a7-cost",
+    "friday",
+    "horizon",
+    "autopilot",
+    "finale"
+   ]
+  },
+  {
+   "key": "data",
+   "label": "Technical · data lead",
+   "hidden": true,
+   "sub": "Follow {D}, {DRole}",
+   "who": "data",
+   "noteLabel": "For data leaders",
+   "beats": [
+    "title",
+    "landscape",
+    "boundary-one",
+    "boundary",
+    "team",
+    "decision",
+    "a2-data",
+    "a2-models",
+    "a2-ontology",
+    "a2-copilot",
+    "a2-iq",
+    "a2-bplugin",
+    "a2-toolbox",
+    "a2-plugin",
+    "a2-ask",
+    "a2-meaning",
+    "a2-reason",
+    "a3-gate",
+    "a4-nearmiss",
+    "a7-fleet",
+    "friday",
+    "finale"
+   ]
+  },
+  {
+   "key": "security",
+   "label": "Technical · security lead",
+   "hidden": true,
+   "sub": "Follow {S}, {SRole}",
+   "who": "security",
+   "noteLabel": "For security leaders",
+   "beats": [
+    "title",
+    "gap",
+    "boundary-one",
+    "boundary",
+    "team",
+    "a1-runtime",
+    "a1-path",
+    "a1-id",
+    "a2-data",
+    "a2-iq",
+    "a2-bplugin",
+    "a2-toolbox",
+    "a2-ask",
+    "a4-guards",
+    "a4-frontdoor",
+    "a4-nearmiss",
+    "a4-approve",
+    "a4-policy",
+    "a5-profile",
+    "a5-policy",
+    "a7-fleet",
+    "a7-laptop",
+    "a7-stop",
+    "friday",
+    "horizon",
+    "autopilot",
+    "finale"
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "id": "title",
+   "act": 0,
+   "kind": "hero",
+   "view": "high",
+   "labels": [],
+   "dur": 12,
+   "world": {
+    "token": -1
+   },
+   "eyebrow": "Trusted agents · {customer}",
+   "title": "Agents are only as valuable as they are trusted.",
+   "talk": {
+    "full": "Almost every organization we meet is eager to put AI agents to work, yet very few trust them enough to place them on real business decisions. Over the next few minutes, we will follow one person at {customer}, {PFull}, and one decision {P} makes every day, walking through the seven acts that take an agent from a promising prototype to something the business genuinely trusts. Along the way you will meet the cross-functional team behind it, because building trust is never a solo job. Pick who is in the room, and the story adapts to follow the people answering your questions."
+   },
+   "points": [
+    "Agents are only as valuable as they are trusted",
+    "One person, one decision, seven acts",
+    "Pick who is in the room"
+   ],
+   "ask": "Who in this room would have to sign off before an agent touches real work?"
+  },
+  {
+   "id": "gap",
+   "act": 0,
+   "view": "overview",
+   "labels": [
+    "stations"
+   ],
+   "dur": 16,
+   "eyebrow": "Opening · The trust gap",
+   "title": "Every enterprise wants agents. Few trust them enough to ship them.",
+   "body": "Anyone can build an agent. Trusting every one is the hard part: the output, the cost, the controls and the run time.",
+   "stats": [
+    {
+     "big": "62%",
+     "label": "of organizations are at least experimenting with AI agents"
+    },
+    {
+     "big": "23%",
+     "label": "are scaling an agentic AI system anywhere"
+    },
+    {
+     "big": "40%+",
+     "label": "of agentic AI projects will be canceled by the end of 2027"
+    }
+   ],
+   "source": "McKinsey, The state of AI, Nov 2025 · Gartner, Jun 2025",
+   "screens": [
+    {
+     "type": "questions",
+     "sid": "q5",
+     "anchor": "hub.center"
+    }
+   ],
+   "talk": {
+    "full": "Let's start with the reality most enterprises are seeing right now. Nearly two thirds of organizations are experimenting with AI agents, yet fewer than a quarter have scaled one anywhere, and Gartner expects more than forty percent of those projects to be canceled before the end of 2027. Building a quick demo is easy; trusting an agent on live work is the real challenge. When you can trust the output, the cost, the controls and the run time for every agent, isolated pilots turn into a repeatable agent factory. On the right are the five questions that usually decide whether an agent ships. Score yourselves quietly as we go, and by the end you will see each one answered with real evidence for {customer}.",
+    "business": "This is the gap almost every leadership team we speak with is feeling right now. Plenty of pilots are running, yet fewer than a quarter are scaling anywhere. And it is rarely because the models aren't smart enough. It comes down to trust: can we count on the answer, is the cost justified, are the right safeguards enforced, and can we stand behind it with customers and regulators watching? Those five questions on screen are what decide production, so keep your own score as we walk through.",
+    "security": "From a security seat, you have probably seen this exact pattern already. Teams can spin up agent prototypes in an afternoon, yet almost none clear review for production because nobody can answer these five questions with proof. Take an honest mental tally as we go: which ones can you demonstrate with evidence today, which ones are you hoping hold true, and where are the blind spots?"
+   },
+   "points": [
+    "Most experiment; few scale",
+    "The gap is trust, not models",
+    "Five questions decide production"
+   ],
+   "ask": "Which of the five could you show today?",
+   "notice": "Score each question as we go: we can show it, we believe it, or we can't answer."
+  },
+  {
+   "id": "landscape",
+   "act": 0,
+   "view": "landscape",
+   "labels": [
+    "towers",
+    "landscape",
+    "pillars",
+    "laptop"
+   ],
+   "dur": 18,
+   "world": {
+    "towerAgents": true,
+    "pillars": true,
+    "laptop": true
+   },
+   "eyebrow": "Opening · The enterprise agent estate",
+   "title": "The enterprise agent estate: agents run in three places now.",
+   "body": "Your cloud: built on Microsoft Foundry, run as a Foundry hosted agent (managed, or on your own AKS) or in your own containers. Your partners: {partnerPlaces}. Your people: coding agents on their laptops.",
+   "line": "One trust contract has to reach all three: an identity, a policy, a boundary, evidence and an off switch.",
+   "screens": [
+    {
+     "type": "landscape",
+     "sid": "landscape",
+     "anchor": "hub.laptop"
+    }
+   ],
+   "notes": {
+    "data": "Keep every platform. Its own agent becomes a governed tool, never a competitor.",
+    "tech": "Three kinds of runtime, many credentials, many audit trails. Keep them all; give them one trust contract."
+   },
+   "talk": {
+    "full": "Before we zoom into a single agent, let's look at the reality of {customer}'s estate today, because agents aren't living in just one place anymore. First, in your own cloud, teams are building on Microsoft Foundry, running either as Foundry hosted agents, managed or on your own AKS, or inside your containers on Container Apps or AKS, alongside Microsoft 365 Copilot. Second, inside the partner platforms you already run, {platformList} each bring their own built-in agents into your data, and {moreAgents}. And third, right on your people's laptops, developers are already running local coding agents. You aren't going to rip any of those out. What you need is one shared trust contract that reaches all three places: a real identity, a consistent policy, a clear boundary, auditable evidence and an off switch.",
+    "exec": "What makes agent governance tricky is that agents now live in three very different places: in your own cloud on Microsoft Foundry and Copilot, inside the partner platforms your business already relies on, and right on your employees' laptops. You are going to keep all three. The leadership goal isn't forcing everything onto one engine; it is making sure one trust contract reaches every agent with an identity, a policy, a clear boundary, evidence and an off switch.",
+    "data": "If you lead data platforms, you have spent years putting governance and access rules in place, and nothing here asks you to rip that up. The real shift is that agents now come at your data from three directions: your cloud, your partner platforms, and local developer laptops, each with its own idea of who is asking. The question we are solving today is how all of them collaborate for one person under a single trust contract, without copying your data or bypassing your rules.",
+    "tech": "Architecturally, you are already looking at a multi-runtime estate: Foundry hosted agents and self-hosted containers in your cloud alongside Copilot, embedded agents inside your partner platforms, and local coding agents running on laptops. Left unmanaged, that leaves you with fragmented credentials, inconsistent policies and disconnected audit logs. Rather than forcing a rewrite, the goal is keeping every runtime while binding all three under one trust contract: identity, policy, boundary, evidence and a central off switch."
+   },
+   "points": [
+    "Agents run in three places: your cloud, your partners' platforms, your people's devices",
+    "{landscapePoint}",
+    "One trust contract for all three: an identity, a policy, a boundary, evidence and an off switch"
+   ],
+   "ask": "Where do agents run at {customerShort} today, and who could list them all?",
+   "notice": "Three places agents run, each with its own way in. One trust contract has to reach every row."
+  },
+  {
+   "id": "boundary-one",
+   "act": 0,
+   "view": "boundaryOne",
+   "labels": [
+    "pillars",
+    "oneRing"
+   ],
+   "dur": 16,
+   "world": {
+    "towerAgents": true,
+    "pillars": true,
+    "oneRing": true
+   },
+   "eyebrow": "Opening · Where do you draw your trust boundary?",
+   "title": "Around one data platform, like {dataPlatformShort}? Then your people are outside the line.",
+   "body": "{dataPlatformGoverns} As a trust boundary it is too small: your people, Microsoft 365 Copilot, every other platform and {agentsElsewhere} sit outside it, each with its own rules.",
+   "line": "A data platform is a great place for data. It is the wrong place for the trust boundary.",
+   "screens": [
+    {
+     "type": "boundary",
+     "sid": "boundary",
+     "mode": "one",
+     "anchor": "hub.center"
+    }
+   ],
+   "notes": {
+    "security": "A platform boundary protects one estate. Identity, permissions and audit stay split everywhere else.",
+    "data": "Keep {dataPlatform}. A boundary around it means re-modeling permissions and copying data for everything outside it.",
+    "tech": "One runtime's identity, tools and audit, with every other runtime bolted on with its own credentials.",
+    "business": "Many agents, and no single answer to who approved what."
+   },
+   "talk": {
+    "full": "So where do you actually draw your trust boundary? It is very tempting to draw the ring around a single data platform like {dataPlatformShort}. And to be clear, it does its job really well. {dataPlatformGoverns} The trouble starts the moment you step back and look at what sits outside that ring: {P} and every business user, Microsoft 365 Copilot where they actually work, {otherPlatforms}, and {agentsElsewhere}. Every system outside the line ends up keeping its own login, its own permission logic and its own audit trail, turning every new agent into a one-off exception. A data platform is a great place to manage data, just the wrong place to anchor your enterprise trust boundary.",
+    "exec": "A common instinct is to draw the trust line around one core data platform like {dataPlatformShort}. {dataPlatformGoverns} The catch is that your employees, Microsoft 365 and all of your other applications sit outside that circle, which protects one island while leaving the rest of the enterprise fragmented.",
+    "business": "It can sound simpler to keep everything inside one data platform, until you look at how people actually work. Your teams live in Microsoft 365, {otherTeamsAgents}, and every tool applies its own rules. Before long you have dozens of disconnected agents and no clear answer on who approved what.",
+    "security": "From a security perspective, anchoring trust inside {dataPlatform} covers one estate while leaving identity splintered everywhere else. Users authenticate one way, platform agents authenticate another, and your audit logs end up scattered across silos with no single view of who acted on behalf of whom.",
+    "data": "You know {dataPlatform} well, and it absolutely stays right where it is. {dataPlatformGoverns} Keep all of that investment. What breaks down is trying to stretch one data platform into the enterprise trust boundary, because you end up re-modeling permissions and copying data just to serve everything outside it. Keep the platform, and move the boundary up.",
+    "tech": "From an architecture standpoint, a data-platform boundary locks you into one runtime's identity, tools and audit model while forcing every other app and agent to bolt on separate credentials. That is exactly the brittle integration debt teams are trying to get away from."
+   },
+   "points": [
+    "{dataPlatformShort} governs its own data well, and keeps doing it",
+    "As a trust boundary, one data platform leaves your people outside",
+    "Every other agent becomes an exception"
+   ],
+   "ask": "If you drew the line around your data platform today, what would sit outside it?",
+   "notice": "The dashed line holds one platform. Your people, Microsoft 365 and every other agent sit outside it."
+  },
+  {
+   "id": "boundary",
+   "act": 0,
+   "view": "boundary",
+   "labels": [
+    "boundary"
+   ],
+   "dur": 16,
+   "world": {
+    "boundary": true,
+    "towerAgents": true,
+    "pillars": true,
+    "links": true,
+    "oneRing": false,
+    "flow": "govern"
+   },
+   "eyebrow": "Opening · Where do you draw your trust boundary?",
+   "title": "Around your people and your organization, like you do today",
+   "body": "You already draw this line: your people sign in through Microsoft Entra, and their permissions and labels follow them. Agents join them inside it. Every platform, {dataPlatform} included, plugs in as a governed tool.",
+   "line": "Draw the boundary around your people. Treat every platform as a governed tool.",
+   "screens": [
+    {
+     "type": "boundary",
+     "sid": "boundary",
+     "mode": "people",
+     "anchor": "hub.center"
+    }
+   ],
+   "notes": {
+    "security": "The line you already defend: Entra sign in, Conditional Access, Purview labels. Agents join it with their own IDs.",
+    "data": "Every platform keeps enforcing its own rules and plugs in as a governed tool. Nothing is copied.",
+    "tech": "Entra for identity, Foundry to build and govern, the Toolbox as the one way in, over MCP and A2A.",
+    "business": "Agents work the way your people do: inside the same line, as the person asking."
+   },
+   "talk": {
+    "full": "Instead, notice where {customer} already draws its trust boundary today: around your people and your organization. Every employee signs in with Microsoft Entra, and their permissions and sensitivity labels follow them everywhere in Microsoft 365. When we bring agents inside that exact same boundary, each agent receives its own identity, acts on behalf of the person asking, and is built and governed in Microsoft Foundry. From there, every platform you own, including {dataPlatform} and {agentsElsewhere}, connects cleanly through the {customerShort} Toolbox over open protocols as a governed tool. You keep every platform, your data stays home, and you only have one enterprise boundary to defend.",
+    "exec": "The cleaner answer is to draw the line right where you already draw it for employees: around your people and your organization. Agents get governed identities inside that same boundary, and every platform, {dataPlatform} included, plugs in as a governed tool. You keep your existing investments and defend one clear perimeter.",
+    "business": "Think of it the same way you already run the business: permissions and approvals belong to your people, not individual tools. Agents operate inside that exact same line, acting as the person asking, while every system from {dataPlatform} to {agentsElsewhere} plugs in through the Foundry Toolbox as a governed tool.",
+    "security": "Look at how cleanly this aligns with what your team already defends: Microsoft Entra sign-in, Conditional Access and Purview labels. Agents join that same perimeter with dedicated agent identities under the exact same sign-in policies. Every system, {dataPlatform} included, is reached through the Toolbox as the user, so nothing touches data anonymously.",
+    "data": "When you draw the boundary around your people instead of a single database, {dataPlatform} and {otherPlatforms} keep enforcing every rule you built and simply plug in as governed tools called as the signed-in user. No data gets copied just to feed an agent.",
+    "tech": "At the enterprise layer, Microsoft Entra anchors identity, Microsoft Foundry handles building and governing agents, and the Toolbox provides the single governed path to external systems. {dataPlatform}, {otherPlatforms} and {agentsElsewhere} connect over MCP and A2A, keeping your architecture open and decoupled from any single vendor runtime."
+   },
+   "points": [
+    "Around your people and organization, like today",
+    "Agents get their own ID inside the same line",
+    "Every platform plugs in as a governed tool"
+   ],
+   "ask": "Where would your security team draw the line today?",
+   "notice": "Same map, new line: people and their agents inside, every platform outside as a governed tool."
+  },
+  {
+   "id": "team",
+   "act": 0,
+   "view": "team",
+   "labels": [
+    "hub"
+   ],
+   "dur": 16,
+   "world": {
+    "links": false
+   },
+   "cast": [
+    "person",
+    "builder",
+    "data",
+    "security",
+    "quality",
+    "sponsor"
+   ],
+   "eyebrow": "Opening · Trust is a team sport",
+   "title": "Meet the team behind one trusted agent",
+   "body": "No single AI team can make an agent trustworthy. Each part of the enterprise already owns a layer, and keeps owning it.",
+   "screens": [
+    {
+     "type": "team",
+     "sid": "team",
+     "anchor": "hub.center"
+    }
+   ],
+   "notes": {
+    "business": "Your business owners define good and approve changes. The agent never decides that alone.",
+    "security": "Security owns the guards, the agent IDs and the off switch, set once for every agent.",
+    "data": "The data team owns access, once, in one place. Not per project.",
+    "tech": "Engineering builds the agent. Every other team keeps owning its own layer."
+   },
+   "talk": {
+    "full": "One of the biggest reasons agent projects stall is that companies hand the whole problem to a single AI team and ask them to figure out data, security, quality and business sign-off on their own. Look at the enterprise function tags on screen: every layer already has an owner. {P} in Business owns the real-world decision. {B} in Engineering builds and iterates on the agent. {D} in Data owns the enterprise data estate and shared toolbox. {S} in Security sets the guardrails, identities and off switch. {Q} in Quality & Risk defines what a good answer looks like. And {SP} at the Executive level sponsors and answers for the outcome. Nobody gives up their job; the platform connects their work together."
+   },
+   "points": [
+    "Trust is a team sport across six enterprise functions",
+    "Each part of the organization keeps its layer",
+    "No hand-off to one isolated AI team"
+   ],
+   "ask": "Who owns each of these six layers at {customerShort} today?",
+   "notice": "Each enterprise function keeps the layer it already owns. Nobody hands trust to one AI team."
+  },
+  {
+   "id": "decision",
+   "act": 0,
+   "view": "hub",
+   "labels": [
+    "hub"
+   ],
+   "dur": 16,
+   "lead": "person",
+   "cast": [
+    "person"
+   ],
+   "people": {
+    "person": "desk"
+   },
+   "eyebrow": "Opening · Meet {P}",
+   "title": "{P}'s decision, every day",
+   "body": "{oneBreath} Trust takes more than tools: your models, {customerShort} IQ and governed tools in one boundary.",
+   "stats": [
+    {
+     "big": "{heroBefore}",
+     "label": "{heroLabel} today"
+    },
+    {
+     "big": "{heroAfter}",
+     "label": "the goal"
+    }
+   ],
+   "screens": [
+    {
+     "type": "chat",
+     "sid": "chat",
+     "anchor": "hub.monitor",
+     "stage": "ask"
+    }
+   ],
+   "notes": {
+    "business": "One decision, and one number the business already tracks: {heroLabel}."
+   },
+   "talk": {
+    "full": "So let's ground all of this in one real person's day. Meet {PFull}, {PRole} at {customer}. {oneBreath} Today, {today} The business metric everyone cares about is {heroLabel}, which sits at {heroBefore} today with a goal of {heroAfter}. {P} asks {agentShort} a plain question right inside Microsoft 365 Copilot. As we follow what happens next, notice that getting {P} a decision worth trusting takes far more than wiring a prompt to a couple of tool calls: it brings together {customerShort}'s choice of models and frameworks, your enterprise context packaged as the {customerShort} IQ business plugin, and governed tools inside the {customerShort} Toolbox, all within one trust boundary.",
+    "business": "Let's anchor this in a real workday. Meet {PFull}, {PRole}. {oneBreath} Today, {today} Moving {heroLabel} from {heroBefore} to {heroAfter} is the goal. Notice that {P} isn't asking for another dashboard or portal to check; {P} just wants a trustworthy answer where work already happens, backed by {customerShort}'s own rules, context and approvals."
+   },
+   "points": [
+    "One decision, made every day: {heroLabel}, {heroBefore} to {heroAfter}",
+    "Trusted answers take more than prompts and tools",
+    "Combines models, {customerShort} IQ context and governed tools"
+   ],
+   "ask": "What does this decision cost when it is late or wrong?",
+   "notice": "{P} asks in plain words, in Microsoft 365 Copilot. No new app to learn."
+  },
+  {
+   "id": "a1-build",
+   "act": 1,
+   "view": "act1",
+   "labels": [
+    "act1"
+   ],
+   "dur": 18,
+   "lead": "builder",
+   "cast": [
+    "builder"
+   ],
+   "people": {
+    "builder": "act1:a"
+   },
+   "world": {
+    "agent": "build",
+    "token": 1
+   },
+   "eyebrow": "Act 1 · Build · Build your way",
+   "title": "{B} builds on Microsoft Foundry: any framework, any leading model",
+   "body": "Building a trusted agent takes more than prompts and tools: {B} brings any framework and model, then layers {customerShort} IQ context and governed tools in one trusted runtime.",
+   "line": "Any framework. Any leading model. One trusted runtime.",
+   "screens": [
+    {
+     "type": "foundry",
+     "sid": "foundry",
+     "anchor": "act1.models",
+     "stage": "build"
+    }
+   ],
+   "notes": {
+    "tech": "Bring your own framework or harness, or the managed one; swap models without rebuilding the agent.",
+    "business": "Your teams keep their tools. You get one place to run and govern every agent."
+   },
+   "talk": {
+    "exec": "Let's step into Build, starting with how {B} creates {agentShort} in Microsoft Foundry. Building a trusted agent is about much more than wiring prompts to tool calls: it combines your choice of model and framework, your enterprise context packaged as {customerShort} IQ, and governed tools through the {customerShort} Toolbox. {B} starts with {framework} and {modelChoice}, can swap either whenever something better arrives, and everything runs inside one trusted runtime.",
+    "full": "Now let's step into the first act of Build, and right up front it helps to frame what makes a production agent different. Building a trusted agent is about much more than wiring a prompt to a few tool calls: it brings together your choice of model and framework, your enterprise context packaged as the {customerShort} IQ business plugin, and governed tools through the {customerShort} Toolbox, all running inside one trust boundary. {B}, {BRole}, starts right here in Microsoft Foundry without giving up the tools the team already loves. Whether they prefer Microsoft Agent Framework, LangGraph, the Claude Agent SDK, their own custom harness or the managed Copilot harness, plus any leading model from one catalog, click any option on screen and notice what stays constant: the runtime, the agent ID and every control remain untouched. Here {B} picked {framework} with {modelChoice}.",
+    "tech": "Let's look at the builder experience in Foundry. Building a real enterprise agent means combining flexible orchestration, reusable {customerShort} IQ context and governed tools inside one runtime boundary. Teams can bring Microsoft Agent Framework, LangGraph, the Claude Agent SDK or their own harness, or let the managed Copilot harness handle the loop, working context, sandbox and model routing. Models come from a single catalog of more than 11,000 options across OpenAI, Anthropic, Meta, Mistral, xAI, DeepSeek and Microsoft, and deploying as a hosted agent wraps the team's code with sessions, versioning, tracing and identity out of the box.",
+    "business": "A big relief for leadership is that your engineering teams don't have to standardize on a single framework or bet the company on one model vendor to reach production. {B} chose {framework} with {modelChoice} for this job, pairs it with {customerShort}'s own business context and governed tools, and runs it in one trusted place. When a stronger or more efficient model lands next quarter, you swap it cleanly without starting over."
+   },
+   "points": [
+    "More than prompts and tool calls: models, {customerShort} IQ context and governed tools",
+    "Any framework or harness and any leading model from one catalog",
+    "One trusted runtime with versions, identity and tracing"
+   ],
+   "ask": "Which frameworks and models are your teams using today, and where do they run?",
+   "notice": "Click a framework or a model: the runtime, agent ID, {customerShort} IQ plugin and guardrails stay constant."
+  },
+  {
+   "id": "a1-equip",
+   "act": 1,
+   "view": "act1",
+   "labels": [
+    "act1"
+   ],
+   "dur": 16,
+   "lead": "builder",
+   "cast": [
+    "builder"
+   ],
+   "people": {
+    "builder": "act1:a"
+   },
+   "world": {
+    "agent": "build",
+    "token": 1
+   },
+   "eyebrow": "Act 1 · Build · Context, plugins & tools",
+   "title": "Then {B} equips it with the {customerShort} IQ plugin and tools",
+   "body": "The {customerShort} IQ business plugin packages knowledge bases, playbooks and skills. Governed tools come from the {customerShort} Toolbox, with tool search loading only what each question needs.",
+   "screens": [
+    {
+     "type": "foundry",
+     "sid": "foundry",
+     "anchor": "act1.models",
+     "stage": "equip"
+    }
+   ],
+   "notes": {
+    "tech": "Knowledge bases, skills, business plugins and toolboxes attach to any framework; tool search keeps context lean.",
+    "business": "The agent inherits the playbooks, knowledge and know-how your best people already use."
+   },
+   "talk": {
+    "full": "With the framework and model selected, {B} equips {agentShort} with what actually turns it into a {customerShort} specialist, not just a generic bot calling APIs. First comes enterprise context packaged into the {customerShort} IQ business plugin: Foundry IQ knowledge bases like {kbList}, where every document, ontology and allowed web source keeps its original permissions, paired with team playbooks and skills like {skillList} that capture how your best people work. Next come governed tools from the {customerShort} Toolbox, combining tools built for this workflow with shared enterprise capabilities. With tool search turned on, {agentShort} dynamically pulls in only the exact tools a given question requires.",
+    "tech": "Notice how cleanly context and actions attach regardless of framework. Foundry IQ knowledge bases unify indexed and live sources behind a single agentic retrieval endpoint with citations, while skills and the {customerShort} IQ business plugin package repeatable domain playbooks that load on demand. For actions, {B} connects the use-case toolbox alongside the shared {customerShort} Toolbox, and tool search keeps prompt context lean and accurate by loading only relevant tool definitions at runtime."
+   },
+   "points": [
+    "{customerShort} IQ Business Plugin packages knowledge bases, playbooks and skills",
+    "Governed tools come from the {customerShort} Toolbox",
+    "Tool search loads only what each question needs"
+   ],
+   "ask": "Which playbooks, knowledge sources and skills would this agent need on day one?",
+   "notice": "Click a knowledge base to inspect its sources. Switch the shared toolbox off and on: the agent still runs."
+  },
+  {
+   "id": "a1-runtime",
+   "act": 1,
+   "view": "runtime",
+   "labels": [
+    "act1",
+    "runtimes"
+   ],
+   "dur": 18,
+   "lead": "builder",
+   "cast": [
+    "builder"
+   ],
+   "people": {
+    "builder": "act1:a"
+   },
+   "world": {
+    "agent": "build",
+    "token": 1,
+    "runtimes": true,
+    "flow": "runtime"
+   },
+   "eyebrow": "Act 1 · Build · Where it runs",
+   "title": "Build it once. Run it where the job needs it.",
+   "body": "{agentShort} can be built and tested locally, run in {customerShort}'s own container on Azure Container Apps or AKS, or run as a Foundry hosted agent, managed by Microsoft or on {customerShort}'s own AKS. Where it runs decides what the team builds itself.",
+   "line": "Where it runs decides what you build yourself.",
+   "screens": [
+    {
+     "type": "runtime",
+     "sid": "runtime",
+     "anchor": "act1.glyph"
+    }
+   ],
+   "notes": {
+    "tech": "Self-hosted on Container Apps or AKS, you wire up all seven checks; as a Foundry hosted agent, managed or on your own AKS, identity, guardrails, evaluations and tracing come built in.",
+    "security": "As a Foundry hosted agent it gets its own Entra Agent ID on deploy, a sandbox per session, the same guardrails, and every call traced and evaluated.",
+    "business": "Teams keep their freedom to build. Where it runs decides how much each team has to build itself."
+   },
+   "talk": {
+    "full": "Once {B} has built and equipped the agent, the natural next question is: where should it actually run? Developers always start locally on a laptop or dev box in whatever framework they like. When it is time for production, {customerShort} has a real choice: self-host it in your own containers on Azure Container Apps or AKS, or run it as a Foundry hosted agent, either managed by Microsoft or on your own AKS clusters. Click across those columns on screen, because where it runs determines how much plumbing your engineers have to build themselves. Down the left are the seven production essentials, from session sandboxing and identity to guardrails, tracing and publishing. Self-hosted, your team wires up all seven. As a Foundry hosted agent, identity, guardrails, evaluations, tracing and one-step publishing to Teams and Microsoft 365 come built in. And look at the ribbon along the bottom: wherever an agent runs, Azure AI Gateway gives every model and tool call one governed path.",
+    "exec": "Teams can build locally in any framework, then choose how to run in production: inside your own containers, or as a Foundry hosted agent managed by Microsoft or running on your own AKS clusters. The trade-off is simple: where it runs decides how much security and governance plumbing your teams have to build and maintain themselves. As a Foundry hosted agent, identity, guardrails, evaluations and tracing come ready out of the box, and Azure AI Gateway enforces the same checks on every model and tool call regardless of host.",
+    "tech": "Let's compare the hosting trade-offs directly. You build and test locally with the Foundry Toolkit and azd. If you self-host on Container Apps or your own AKS alongside existing workloads, you own all seven columns of operational plumbing: sandboxing, network egress, Entra Agent ID wiring, agent controls hooks, OpenTelemetry tracing and Microsoft 365 Agents SDK integration. Running as a managed Foundry hosted agent gives every session a VM-isolated sandbox in your VNet, provisions the Entra Agent ID on deploy, and includes guardrails, evaluations, tracing and one-step publishing. Hosting Foundry on your own AKS brings that same managed runtime with lightweight VM pod sandboxing right onto your own clusters.",
+    "business": "Your developers keep complete freedom to build and test locally. Where the agent runs in production simply decides how much repetitive infrastructure work each team has to rebuild. Hosting in Foundry means identity, guardrails and tracing come included from day one rather than slowing down every new project.",
+    "security": "From a security angle, this table makes the risk trade-off crystal clear. Self-host an agent and every project team is responsible for wiring up all seven controls consistently, including sandboxing, identity, guardrails and tracing. Run it as a Foundry hosted agent, managed or on your own AKS, and those controls arrive built in from the very first deployment."
+   },
+   "points": [
+    "Build and test locally; run it in your own containers or as a Foundry hosted agent",
+    "Where it runs decides what you build yourself: seven checks",
+    "As a Foundry hosted agent: identity, guardrails, evaluations and tracing built in"
+   ],
+   "ask": "Where do your teams run agents today, and which of the seven checks do they wire up themselves?",
+   "notice": "Click a column: where it runs decides what you build yourself. Click the ribbon for one governed path."
+  },
+  {
+   "id": "a1-path",
+   "act": 1,
+   "view": "gateway",
+   "labels": [
+    "gateway"
+   ],
+   "dur": 16,
+   "lead": "security",
+   "cast": [
+    "builder",
+    "security"
+   ],
+   "people": {
+    "builder": "act1:a",
+    "security": "act1:b"
+   },
+   "world": {
+    "agent": "build",
+    "token": 1,
+    "runtimes": false,
+    "gateway": true,
+    "flow": "gateway"
+   },
+   "eyebrow": "Act 1 · Build · One governed path",
+   "title": "Any model, any tool, one governed path.",
+   "body": "Wherever {agentShort} runs, point it at Azure AI Gateway and every model and tool call takes one governed path: who is calling, approved tools, safety, spend, route, and a record of each call.",
+   "line": "The rules hold on every call, wherever the agent runs.",
+   "screens": [
+    {
+     "type": "gateway",
+     "sid": "gateway",
+     "anchor": "act1.gateway"
+    }
+   ],
+   "notes": {
+    "security": "No keys in agents, approved tools only, prompts screened, every call on record. It governs what is routed through it, so make it the only path.",
+    "tech": "One endpoint with stable model names, failover across regions and providers, one governed MCP endpoint per server, Foundry projects as spokes, policy as code."
+   },
+   "talk": {
+    "full": "Notice something really practical here: no matter where an agent is hosted, it still has to call models and tools. By routing every agent through Azure AI Gateway, every single call follows one governed path. Watch a live request move across those six checks: verifying identity with zero API keys inside agent code, confirming only approved tools are called, running a safety screen, enforcing a spend budget that stops overages, routing cleanly to the best model with automatic failover, and logging the full record. Behind the gateway sit models and tools from any provider, with every Foundry project acting as a spoke so {B}'s team sets policy once and every call honors it.",
+    "security": "For {S}, Azure AI Gateway eliminates one of the biggest headaches in AI security: scattered model keys and shadow endpoints. No agent ever holds a raw credential; callers authenticate with Entra while the gateway connects upstream with its own managed identity. Only approved tools execute, a blocked tool or server stays blocked across every agent, prompts are screened at the gateway, and every call flows straight into your existing SOC telemetry. Make it the sole path to your backends and enforce it with Azure Policy.",
+    "tech": "Under the hood, Azure AI Gateway gives every client a stable model endpoint backed by Foundry, Azure OpenAI, OpenAI, Anthropic or any OpenAI-compatible provider, complete with priority routing, retries and regional failover. It also federates MCP servers, OpenAPI services, connectors and API Management APIs behind one governed MCP endpoint per server. Foundry projects connect as spokes sharing capacity and provisioned throughput, budgets enforce per Entra identity or key, OpenTelemetry captures every call, and every policy lives as ARM code auditable through Azure Policy."
+   },
+   "points": [
+    "Wherever it runs, one governed path to every model and tool",
+    "Six checks on every call: identity, approved tools, safety, spend, route, record",
+    "Models and tools from any provider behind it; Foundry projects as spokes"
+   ],
+   "ask": "Which model providers do your teams call today, and with whose keys?",
+   "notice": "One request, six checks. Click a check to see what it does. Models and tools from any provider sit behind it."
+  },
+  {
+   "id": "a1-id",
+   "act": 1,
+   "view": "act1id",
+   "labels": [
+    "act1",
+    "act1id"
+   ],
+   "dur": 15,
+   "lead": "security",
+   "cast": [
+    "builder",
+    "security",
+    "sponsor"
+   ],
+   "people": {
+    "builder": "act1:a",
+    "security": "act1:b"
+   },
+   "world": {
+    "agent": "id",
+    "token": 1,
+    "runtimes": false,
+    "gateway": false
+   },
+   "profile": 1,
+   "eyebrow": "Act 1 · Build · Its own ID",
+   "title": "Its own ID on day one, and a person who answers for it",
+   "body": "{agentShort} gets its own identity at the first deploy, an owner and a sponsor. When it works for {P}, it uses {P}'s access. Nothing more.",
+   "breaks": "A shared account nobody can trace, and code running wherever it was built.",
+   "screens": [
+    {
+     "type": "agentid",
+     "sid": "agentid",
+     "anchor": "act1.badge"
+    }
+   ],
+   "notes": {
+    "security": "Every agent is a named identity with a sponsor, under the sign-in checks you already run.",
+    "business": "The agent has a sponsor who answers for it before it ever ships.",
+    "tech": "Identity is created with the deploy, not bolted on later."
+   },
+   "talk": {
+    "full": "And look at what happens automatically the very first time {B} deploys {agentShort}. It receives its own dedicated identity in Microsoft Entra, much like a real employee badge. Right on that badge are two named people: {B}'s team as technical owner, and {SP} as business sponsor who answers for it. Whenever it runs for {P}, it acts strictly with {P}'s permissions and nothing more. Skip this step, and you fall right back into the old trap of over-privileged shared service accounts that nobody can trace.",
+    "security": "This is usually the moment security leaders take a deep breath. From its very first deployment, every agent carries its own Microsoft Entra Agent ID with both an owner and a named sponsor. When it works on {P}'s behalf, {P}'s identity travels along on every downstream call, so every source system enforces {P}'s exact permissions under your existing Conditional Access checks. No shared service accounts and no static keys tucked into config files.",
+    "business": "Before {agentShort} ever touches live work, it has a real identity and a clear executive sponsor, {SP}, who stands behind it. And when it helps {P}, it can only ever see what {P} is already authorized to see, answering the very first accountability question leadership asks.",
+    "exec": "From day one, {agentShort} has its own identity and a named business sponsor, {SP}, who answers for it. Whenever it helps {P}, it operates strictly within {P}'s own permissions, never broader."
+   },
+   "points": [
+    "Its own ID at the first deploy",
+    "An owner and a sponsor",
+    "Acts with the person's access only"
+   ],
+   "ask": "How do you tell today which agent did what, and for whom?",
+   "notice": "Its own ID and a named sponsor. It never borrows a service account."
+  },
+  {
+   "id": "a2-data",
+   "act": 2,
+   "view": "act2data",
+   "labels": [
+    "lake",
+    "models",
+    "doors"
+   ],
+   "dur": 18,
+   "lead": "data",
+   "cast": [
+    "data"
+   ],
+   "people": {
+    "data": "act2:a"
+   },
+   "world": {
+    "lake": true,
+    "models": true,
+    "doors": true,
+    "flow": "everywhere",
+    "token": 2
+   },
+   "eyebrow": "Act 2 · Build · Everywhere you work",
+   "title": "Bring your data everywhere your business works.",
+   "body": "{dataEngLine} OneLake gives every tool one copy. Power BI semantic models, extended by the Fabric IQ ontology, carry the meaning. Everywhere your people work, they get the same answer, as the signed-in user.",
+   "line": "Keep data engineering where it works. Bring trusted answers everywhere your business works.",
+   "screens": [
+    {
+     "type": "onelake",
+     "sid": "onelake",
+     "anchor": "act2.lake"
+    }
+   ],
+   "notes": {
+    "data": "Keep the {lakeWord} and its engine. OneLake gives every tool one copy; one semantic model gives the same answer everywhere people work.",
+    "tech": "One copy in OneLake, Direct Lake semantic models, and every surface people work in querying the same model as the signed-in user.",
+    "security": "One copy to secure in OneLake, and the model's own security applied everywhere people work, as the signed-in user.",
+    "business": "The same number in Copilot, Power BI, Excel, Teams and your agents: no second version of the truth."
+   },
+   "talk": {
+    "full": "Now that {agentShort} has a home and its own identity, let's look at the data underneath it. Most of {customerShort}'s data engineering already works well, so nothing here asks you to migrate it. {D}, {DRole}, runs the {lakeWord}. {dataEngTalk} OneLake sits on top to give every engine one shared logical copy: {oneCopyTalk} Above that sits the business meaning leaders already trust, starting with Power BI semantic models like the {modelName} and extending into a Fabric IQ ontology. That becomes the foundation of Microsoft IQ, so Microsoft 365 Copilot, Power BI, Excel, Teams and your Foundry agents all ask the same model as the signed-in user and return the exact same number: {measure}, {measureValue}. Keep data engineering where it works, and bring trusted answers everywhere your people work.",
+    "data": "You live with this multi-platform reality every day, and nothing here asks you to abandon your {lakeWord}. {dataEngTalk} OneLake brings your estate together around one logical copy: {oneCopyTalk} Your Power BI semantic models already carry the certified measures, row security and time intelligence the business agreed on. Extending those into a Fabric IQ ontology powers Microsoft IQ, so Copilot, Power BI, Excel, Teams and Foundry agents all hit the exact same definition as the signed-in user instead of creating competing numbers.",
+    "security": "Every time data gets copied for an AI project, you create another store to secure and another version of the truth to reconcile. {lakeJoinSec} {zeroCopySec}shortcuts read data in place, and mirroring maintains one governed replica only where it makes sense. You define access once in OneLake, and the semantic model enforces row and object security everywhere people work, as the signed-in user.",
+    "tech": "Looking under the hood, every data platform keeps its own compute engine. {lakeJoinTech} {zeroCopyTech}database mirroring keeps operational sources in sync as Delta tables, while shortcuts point directly to data in place. Power BI semantic models query those Delta tables in OneLake via Direct Lake with no import refresh overhead, the Fabric IQ ontology extends them with typed business rules, and every surface people work in queries that same semantic layer as the signed-in user."
+   },
+   "points": [
+    "Keep data engineering where it works: {dataEngPoint}",
+    "OneLake gives every tool one copy; one semantic model carries the meaning",
+    "The same answer everywhere people work, as the signed-in user"
+   ],
+   "ask": "Where do your people look up this number today, and is it the same in every place?",
+   "notice": "Watch Today's copies shift to OneLake and everywhere you work. Pause or click any tab anytime."
+  },
+  {
+   "id": "a2-models",
+   "act": 2,
+   "view": "act2brain",
+   "labels": [
+    "models",
+    "lake"
+   ],
+   "dur": 15,
+   "lead": "data",
+   "cast": [
+    "data",
+    "person"
+   ],
+   "people": {
+    "data": "act2:a"
+   },
+   "world": {
+    "lake": true,
+    "models": true,
+    "doors": false,
+    "flow": "models",
+    "token": 2
+   },
+   "eyebrow": "Act 2 · Build · Today: your Power BI models",
+   "title": "Your Power BI models already run the business",
+   "body": "The {modelName} sits on that same estate and turns it into the numbers leaders trust, like {measure}: one definition, certified and secured, used by every report. That meaning is the starting point for agents.",
+   "screens": [
+    {
+     "type": "semantic",
+     "sid": "semantic",
+     "anchor": "act2.brain"
+    }
+   ],
+   "notes": {
+    "business": "The numbers your leaders already trust become the agent's numbers too.",
+    "data": "Your semantic models are business meaning you already maintain; agents reuse it, governed."
+   },
+   "talk": {
+    "exec": "One thing teams often overlook is that the hardest part, agreeing on business meaning, is already done. Your Power BI models define {measure} once for every leadership report, so agents should inherit that governed definition instead of inventing their own.",
+    "full": "Here is something most teams overlook when they start building agents: the hardest part, defining what the business actually means, is already done. {customer}'s Power BI semantic models sit right on top of that estate and produce the numbers leaders already run the company on. Take a look at the {modelName} on screen and click any region: every card and trend comes from one certified definition of {measure} with the exact same security rules applied for whoever opens it. Today that intelligence is locked inside dashboards; next we open it up to people in plain language, and then directly to agents.",
+    "data": "Your semantic models already encode the joins, certified calculations and security filters your teams maintain every day, reading straight off OneLake. The {modelName} pulls together {modelSources}. Rather than letting every agent rewrite SQL and drift from finance or operations, we let agents reuse that governed semantic layer directly.",
+    "business": "Notice how reassuring this is for business leaders: the exact metric you already review every week, {measure}, is defined once inside the {modelName}. No matter how you slice it, your executive dashboard and your AI agent pull from the exact same source of truth."
+   },
+   "points": [
+    "The business meaning already exists in your Power BI models",
+    "{measure}: one definition, every report",
+    "Agents should reuse it, not reinvent it"
+   ],
+   "ask": "Which Power BI models do your leaders trust most, and who owns them?",
+   "notice": "Click a region: every card and chart comes from one certified definition of {measure}."
+  },
+  {
+   "id": "a2-ontology",
+   "act": 2,
+   "view": "act2brain",
+   "labels": [
+    "models",
+    "ontology",
+    "ontologyTag"
+   ],
+   "dur": 16,
+   "lead": "data",
+   "cast": [
+    "data"
+   ],
+   "people": {
+    "data": "act2:a"
+   },
+   "world": {
+    "lake": true,
+    "models": true,
+    "ontology": true,
+    "token": 2
+   },
+   "eyebrow": "Act 2 · Build · From models to meaning",
+   "title": "The models grow into an ontology: what your business means",
+   "body": "Fabric IQ names what {customerShort} runs on, {entityList}, binds each one to data in OneLake, from {lakeThe} to every mirrored system, and guards it with rules, security and labels.",
+   "screens": [
+    {
+     "type": "ontology",
+     "sid": "ontology",
+     "anchor": "act2.brain"
+    }
+   ],
+   "notes": {
+    "data": "Entities bound to your OneLake tables and semantic models, with rules and security on top: no second definition to maintain.",
+    "tech": "An ontology gives agents typed things, relationships and rules over the estate, not just tables.",
+    "security": "Row level security and sensitivity labels travel with the data into every answer.",
+    "business": "Your rules, in your words, applied the same way every time."
+   },
+   "talk": {
+    "full": "From those semantic models, Fabric IQ takes the next step and turns them into a live business ontology. Instead of forcing an agent to guess what raw database columns mean, it maps the real things {customerShort} runs on, {entityList}, and how they relate to one another. Look underneath: each entity binds straight to OneLake tables from {lakeGold} and your mirrored systems, while carrying your operating rules alongside row-level security and sensitivity labels. Here is one of those rules: {rule} That shared business map is what lets an agent reason accurately instead of guessing.",
+    "tech": "Technically, the Fabric IQ ontology gives agents typed entities, explicit relationships and governed rules bound directly to OneLake tables and semantic model measures. Rather than hoping a model infers the right multi-table join from cryptic schema names, the agent traverses {entityList} and enforces explicit business rules like this one: {rule}",
+    "data": "Think of this as extending your semantic layer across the entire data estate. Entities like {entityList} bind straight to the curated tables you already own, from {lakeGoldLayer} to mirrored operational sources, reusing the exact measures you maintain, so the rules you run on become explicit and consistently enforced, like this one: {rule}",
+    "business": "Every strong operations team carries unwritten rules in their heads, like {rule} An ontology captures those rules once in plain business language, ties them directly to governed data, and ensures every report, Copilot chat and agent applies them identically."
+   },
+   "points": [
+    "Entities, relationships and rules, in business words",
+    "Bound to OneLake tables and the same measures as the reports",
+    "Rules, security and labels guard the data"
+   ],
+   "ask": "Which business rules do your people apply every day that live only in their heads?",
+   "notice": "Top: what the business means. Below: the OneLake data it organizes and the guardrails on it."
+  },
+  {
+   "id": "a2-copilot",
+   "act": 2,
+   "view": "hub",
+   "labels": [
+    "hub"
+   ],
+   "dur": 15,
+   "lead": "person",
+   "cast": [
+    "person"
+   ],
+   "people": {
+    "person": "desk"
+   },
+   "world": {
+    "lake": true,
+    "models": true,
+    "ontology": true,
+    "flow": "copilotbi",
+    "token": 2
+   },
+   "eyebrow": "Act 2 · Build · In Microsoft 365 Copilot, today",
+   "title": "{P} already gets that meaning in Microsoft 365 Copilot",
+   "body": "{P} asks in plain words and gets the governed number from the {modelName}, with the same definition and security as the report. Valuable today. Next, give the same meaning to a trusted agent.",
+   "screens": [
+    {
+     "type": "copilotbi",
+     "sid": "copilotbi",
+     "anchor": "hub.monitor"
+    }
+   ],
+   "notes": {
+    "business": "Your people get the trusted number in plain words, where they already work.",
+    "data": "Copilot answers from the model, with the model's security, not from a copy."
+   },
+   "talk": {
+    "full": "And your people don't have to wait for custom agents to benefit from this layer. Today, {P} can ask Microsoft 365 Copilot right in chat: {copilotAsk} Copilot pulls the governed answer straight from the {modelName}, matching the leadership report down to the decimal with {P}'s exact permissions. That saves real time on its own. Still, getting a trustworthy number is only half of {P}'s job; turning that number into a vetted decision requires the full context of the business.",
+    "business": "This is immediate value your teams can use right now: {P} asks a plain question in Copilot and immediately gets the certified number matching the official report. The next leap is helping {P} go beyond the number to actually weigh policy, context and next actions.",
+    "data": "Notice what happens behind the scenes here: Copilot queries the semantic model through Fabric IQ under the user's own security context, with no CSV export and no stale extract. Now we hand that exact same governed meaning to a trusted agent."
+   },
+   "points": [
+    "People already reach the governed numbers in Copilot",
+    "Same definition and security as the report",
+    "A number is not yet a decision"
+   ],
+   "ask": "Where do your people still export numbers to a spreadsheet to decide?",
+   "notice": "Copilot answers from the same model the report uses, so the number matches."
+  },
+  {
+   "id": "a2-iq",
+   "act": 2,
+   "view": "act2",
+   "labels": [
+    "act2",
+    "iq"
+   ],
+   "dur": 17,
+   "lead": "builder",
+   "cast": [
+    "builder",
+    "data"
+   ],
+   "people": {
+    "builder": "act2:b",
+    "data": "act2:a"
+   },
+   "world": {
+    "iq": true,
+    "toolbox": true,
+    "links": true,
+    "flow": "iq",
+    "token": 2
+   },
+   "eyebrow": "Act 2 · Build · Microsoft IQ",
+   "title": "Bring your enterprise context and make it yours: {customerShort} IQ",
+   "body": "Microsoft IQ unites Work IQ, Fabric IQ, Foundry IQ and Web IQ into your enterprise context. Every source keeps its own permissions, so your agents draw on the full judgment of {customerShort} without copying data.",
+   "line": "Bring your enterprise context together and make it yours: {customerShort} IQ.",
+   "screens": [
+    {
+     "type": "iq",
+     "sid": "iq",
+     "anchor": "act2.agent"
+    }
+   ],
+   "notes": {
+    "tech": "Microsoft IQ unites Work IQ, Fabric IQ, Foundry IQ, Web IQ and 350+ connectors into {customerShort} IQ without duplicating data.",
+    "security": "Every IQ source keeps its own permissions; the agent always reads strictly as the signed-in person asking.",
+    "business": "Your collaboration, official numbers, policies and public signals come together into {customerShort} IQ.",
+    "data": "Fabric IQ brings your governed models and ontology right into {customerShort} IQ, reused by every agent with nothing copied."
+   },
+   "talk": {
+    "exec": "Now we widen the lens to Microsoft IQ, which is how you bring your full enterprise context together and make it truly yours as {customerShort} IQ. Work IQ brings your collaboration and people context, Fabric IQ brings your governed metrics and ontology, Foundry IQ brings your policies and document graphs, and Web IQ brings trusted public signals from sites you allow. Every single source keeps its existing permissions, giving your people and agents the complete picture of {customerShort}. Next, let's see how teams package {customerShort} IQ into a reusable Business Plugin.",
+    "full": "Now let's give {agentShort} the full judgment of {customerShort}, not just a single database query. That is what Microsoft IQ is built for: bringing your enterprise context together and making it genuinely yours as {customerShort} IQ. Look at the four IQ layers working side by side. Work IQ brings what is happening across your people and collaboration: {workExample} Fabric IQ brings your certified metrics, semantic models and ontology: {fabricExample} Foundry IQ connects your policies and procedures as a permission-aware knowledge graph: {foundryExample} And Web IQ brings fresh public signals from only the sites you allow: {webExample} Every source keeps its own permissions, so nothing is copied into an ungoverned store. Now let's open the next window to see how teams package {customerShort} IQ once into a reusable Business Plugin.",
+    "tech": "Architecturally, Microsoft IQ is the unified enterprise context layer. Work IQ exposes Microsoft 365 collaboration and people signals, Fabric IQ exposes your governed semantic models and ontology, Foundry IQ runs permission-aware agentic retrieval and knowledge graphs over documents, and Web IQ scopes live web grounding to approved domains, alongside 350+ enterprise connectors. Every layer honors the caller's existing permissions without duplicating context per agent. Next we see how teams package this into a versioned Business Plugin.",
+    "security": "What security teams love about {customerShort} IQ is that bringing all four context layers together never creates an ungoverned shadow copy. Work IQ honors Microsoft 365 permissions, Fabric IQ enforces semantic model security, Foundry IQ retrieves documents strictly as the signed-in user, and Web IQ stays inside your allowed domains under the same guardrails.",
+    "business": "Think about how your best veteran employee makes a tough call: they know what happened in this morning's meetings, they trust the official numbers, they know the policy exceptions cold, and they stay alert to what changed outside today. Microsoft IQ brings those exact four sources together into {customerShort} IQ so every decision starts from complete context.",
+    "data": "For data leaders, this is where years of modeling work really pay off. Your Power BI semantic models and Fabric IQ ontology become a core pillar of {customerShort} IQ right beside Foundry IQ document graphs, Work IQ context and Web IQ signals, without anyone re-modeling metrics or spinning up shadow extracts."
+   },
+   "points": [
+    "Microsoft IQ unites Work IQ, Fabric IQ, Foundry IQ and Web IQ into {customerShort} IQ",
+    "Every source keeps its existing permissions, with nothing copied",
+    "Next: package {customerShort} IQ into a reusable Business Plugin"
+   ],
+   "ask": "Which of the four IQ layers is the biggest missing context for your agents today?",
+   "notice": "Microsoft IQ unites Work, Fabric, Foundry and Web IQ into {customerShort} IQ with permissions kept."
+  },
+  {
+   "id": "a2-bplugin",
+   "act": 2,
+   "view": "act2bplugin",
+   "labels": [
+    "bplugin"
+   ],
+   "dur": 18,
+   "lead": "builder",
+   "cast": [
+    "builder",
+    "data",
+    "person"
+   ],
+   "people": {
+    "builder": "act2:b",
+    "data": "act2:a"
+   },
+   "world": {
+    "iq": true,
+    "bplugin": true,
+    "toolbox": true,
+    "links": true,
+    "flow": "bplugin",
+    "token": 2
+   },
+   "eyebrow": "Act 2 · Build · Business plugin",
+   "title": "Package {customerShort} IQ once as a Business Plugin",
+   "body": "The team that owns the process curates {customerShort} IQ into a reusable Business Plugin: enterprise context from the four IQs, their playbook skills, and the governed Foundry Toolboxes inside it. Every assistant inherits the exact same rules.",
+   "line": "One governed Business Plugin. Foundry Toolboxes inside. Inherited everywhere.",
+   "screens": [
+    {
+     "type": "bplugin",
+     "sid": "bplugin",
+     "anchor": "act2.bplugin"
+    }
+   ],
+   "notes": {
+    "exec": "One team packages how {customerShort} works once; every assistant and agent inherits the exact same rules, skills and approval boundary.",
+    "business": "The team that owns the process curates their own playbook, skills and approvals into a {customerShort} IQ Business Plugin.",
+    "tech": "One versioned Business Plugin connects the four IQs, playbook skills and governed Foundry Toolboxes inside, inherited across every surface.",
+    "data": "Your semantic models, ontology and shared Foundry Toolbox sit inside the Business Plugin once, never re-wired by every team.",
+    "security": "Permissions from {customerShort} IQ, approval boundaries and governed Foundry Toolboxes travel together as one governed unit."
+   },
+   "talk": {
+    "exec": "Once you have {customerShort} IQ, the natural question is how you keep every team from rebuilding the same rules in five different places. That is why Microsoft IQ introduces the Business Plugin. Look at the three columns on screen. First, the plugin connects straight to {customerShort} IQ across all four context layers with permissions kept intact. Second, the team that owns the process packages their exact playbook skills and human approval boundary. Third, and this is key, the governed Foundry Toolboxes live right inside the plugin as its controlled tools. Package it once, and Microsoft 365 Copilot, GitHub Copilot, Foundry agents and partner assistants all inherit the exact same enterprise judgment.",
+    "full": "Now look at how {customerShort} turns those four IQ layers into something every team can actually reuse without reinventing the wheel. The team that owns this process packages {customerShort} IQ once into a Business Plugin. Walk left to right across the window. On the left, it stays live-connected to {customerShort} IQ across Work IQ, Fabric IQ, Foundry IQ and Web IQ with every permission preserved. In the middle, the process owners curate their reusable playbook skills and define the exact human approval boundary. And on the right, look at what sits inside the plugin: the governed Foundry Toolboxes holding {agentShort}'s domain tools and {customerShort}'s shared enterprise tools behind one sign-in, one policy and one audit trail. Publish the plugin once, and Microsoft 365 Copilot, GitHub Copilot, Foundry agents and third-party assistants all inherit the exact same context, skills and governed tools.",
+    "business": "This is where business ownership becomes real. Instead of asking every AI project to re-explain how {customerShort} runs this process, {P}'s team curates one Business Plugin connected to {customerShort} IQ. Click any skill in the middle column: those are your operating procedures and approval rules, paired with the governed Foundry Toolboxes inside the plugin. Whether someone works in Microsoft 365 Copilot, GitHub Copilot or a custom Foundry agent, everyone follows the exact same playbook.",
+    "tech": "Under the hood, a Business Plugin is the reusable packaging boundary that binds enterprise context, procedural skills and governed tools together. Column one wires live references to the four {customerShort} IQ layers with caller permissions preserved. Column two packages versioned playbook skills and explicit approval boundaries. Column three embeds the governed Foundry Toolboxes inside the plugin so every MCP and A2A tool runs through one identity, one policy, one audit trail and dynamic tool search. Every surface, from Microsoft 365 Copilot to GitHub Copilot and custom Foundry agents, inherits one versioned package instead of drifting copies.",
+    "data": "For data teams, this closes the loop between data governance and agent delivery. Your Power BI semantic model, Fabric IQ ontology and governed data tools in the Foundry Toolbox sit directly inside the Business Plugin. When a business rule or schema updates, you update the plugin once and every Copilot and Foundry agent inherits the change immediately.",
+    "security": "From a security perspective, placing the Foundry Toolboxes inside the Business Plugin means context, procedures, approval boundaries and tool access are governed as one indivisible unit. Every IQ lookup keeps the signed-in user's permissions, every write respects the approval boundary, and every tool call inside the plugin passes through one policy and one audit trail across every assistant."
+   },
+   "points": [
+    "Process owners curate {customerShort} IQ into a reusable Business Plugin",
+    "Connects the four IQs, playbook skills, approval boundary and governed Foundry Toolboxes inside",
+    "Inherited consistently across Microsoft 365 Copilot, GitHub Copilot, Foundry and other assistants"
+   ],
+   "ask": "Which team's playbook and governed tools would make the highest-impact {customerShort} IQ Business Plugin first?",
+   "notice": "One Business Plugin connects {customerShort} IQ, skills, approval boundary and Foundry Toolboxes inside."
+  },
+  {
+   "id": "a2-toolbox",
+   "act": 2,
+   "view": "act2",
+   "labels": [
+    "act2",
+    "act2props"
+   ],
+   "dur": 17,
+   "lead": "data",
+   "cast": [
+    "data"
+   ],
+   "people": {
+    "data": "act2:a"
+   },
+   "world": {
+    "toolbox": true,
+    "links": true,
+    "token": 2
+   },
+   "eyebrow": "Act 2 · Build · Foundry Toolboxes",
+   "title": "Stop rewiring every agent. Connect once in the {customerShort} Toolbox.",
+   "body": "When teams wire every agent to tools separately, brittle integrations multiply and security drifts. Putting governed Foundry Toolboxes inside the {customerShort} IQ Business Plugin gives every team one governed endpoint.",
+   "line": "Governed Foundry Toolboxes inside your Business Plugin. Every new agent starts ready.",
+   "screens": [
+    {
+     "type": "toolbox",
+     "sid": "toolbox",
+     "anchor": "act2.toolbox"
+    }
+   ],
+   "notes": {
+    "data": "Each platform keeps its own rules. Foundry Toolboxes inside {customerShort} IQ connect domain tools once, with zero copies.",
+    "security": "One control point: no credentials in agent code, user identity on every call, every tool call traced.",
+    "tech": "Replace N×M brittle wiring with governed Foundry Toolboxes inside your Business Plugin behind one endpoint with tool search."
+   },
+   "talk": {
+    "full": "Now let's zoom into those Foundry Toolboxes sitting inside the Business Plugin and see why putting them there solves one of the biggest headaches enterprises hit at scale. Start right here on Today to see the math: if just four teams build two agents each across nine tools and data sources, you end up with seventy-two hand-wired connections, each duplicating credentials, drifting on permissions and skipping shared guardrails. Now watch as it shifts to the {customerShort} Toolbox. Instead of rewiring everything per agent, {D}, {DRole}, governs those domain and shared tools across {platformList} once inside the Foundry Toolboxes of the {customerShort} IQ Business Plugin. Every call shares one sign-in as the person asking, one policy and one audit trail, with tool search loading only what each question needs. Every new agent starts connected and governed from day one.",
+    "data": "Now let's zoom into those Foundry Toolboxes inside the Business Plugin and look at why this saves data teams from endless integration work. On Today, four teams building two agents each across nine sources turns into seventy-two custom connections to audit and maintain. Inside the {customerShort} Toolbox, you connect {customerShort} IQ, your semantic models, documents and domain tools once, running every call as the signed-in user so your existing permissions hold automatically and the next team starts from what you already built.",
+    "security": "Zooming into the Foundry Toolboxes inside the Business Plugin shows why the security posture changes completely. On Today, seventy-two bespoke integrations scatter credentials across repositories with inconsistent access checks. Inside the {customerShort} Toolbox, secrets stay out of agent code altogether. Every call carries the agent's ID and the signed-in user's identity, passes the exact same guardrails, and lands in one audit trail.",
+    "tech": "Let's zoom straight into the Foundry Toolboxes inside the Business Plugin to see the engineering payoff. Today shows the classic N-by-M rewiring trap: four teams times two agents times nine tools equals seventy-two fragile connectors. Putting versioned MCP tools, A2A platform agents and skills into governed Foundry Toolboxes inside the {customerShort} IQ Business Plugin collapses that to one governed endpoint. You can update or roll back a tool without redeploying agents, tool search keeps context lean, and shared MCP servers publish cleanly through Azure AI Gateway so Agent 365 enforces tool policy consistently."
+   },
+   "points": [
+    "Stop N×M rewiring: 4 teams × 2 agents × 9 tools = 72 hand-built links",
+    "Foundry Toolboxes inside the Business Plugin govern tools behind one endpoint",
+    "One sign in, one policy, one audit trail and tool search"
+   ],
+   "ask": "How many teams have already wired separate integrations to the exact same enterprise systems?",
+   "notice": "Starts on Today's N×M rewiring, then shifts to Foundry Toolboxes inside {customerShort} IQ."
+  },
+  {
+   "id": "a2-plugin",
+   "act": 2,
+   "view": "hub",
+   "labels": [
+    "hub"
+   ],
+   "dur": 15,
+   "lead": "person",
+   "cast": [
+    "person"
+   ],
+   "people": {
+    "person": "desk"
+   },
+   "world": {
+    "token": 2
+   },
+   "eyebrow": "Act 2 · Build · Before: simple tool calling",
+   "title": "Today: Copilot calls a plug-in, and raw rows come back",
+   "body": "First, see the contrast: {P} asks Microsoft 365 Copilot, and a simple plug-in calls {pluginName} to return rows. The data is right, yet the rule, procedure, context and verification are missing, leaving the whole decision on {P}.",
+   "screens": [
+    {
+     "type": "compare",
+     "sid": "compare",
+     "anchor": "hub.monitor",
+     "stage": "before"
+    }
+   ],
+   "notes": {
+    "data": "The plug-in reaches the right table, yet cannot bring the business meaning, policy or context around it.",
+    "tech": "Question in, single tool call, raw rows out: basic function calling, not an enterprise reasoning loop.",
+    "business": "People still have to piece the answer together manually, with no check against company rules."
+   },
+   "talk": {
+    "full": "Before we watch {agentShort} run live, let's pause and look at the Before state, because this is how most organizations wire Copilot extensions today. {P} asks the exact same question, and a simple tool-calling plug-in queries {pluginName} and hands back raw rows. Notice that the rows themselves are accurate, because your data team does good work. Yet look at everything that is missing: the business rule, the written procedure, what changed in this week's messages, any external signal, and any check before replying. {P} still has to stop and do all the real reasoning by hand.",
+    "business": "Take a look at what most teams have built so far. {P} asks Copilot a question, a plug-in fetches rows from {pluginName}, and the table drops into chat. The raw facts are right, yet {P} still has to open policy docs, check email threads and verify rules manually before taking action.",
+    "data": "Your team will recognize this pattern immediately: Copilot calls a plug-in into {pluginName}, sometimes with a thin wrapper in between, and returns rows. The data itself is clean, yet a single tool call cannot carry the semantic rules, procedures and working context needed to turn rows into an actionable decision.",
+    "tech": "Under the covers, this is simple function calling: prompt in, one tool executed, raw rows out. There is no multi-step plan, no {customerShort} IQ grounding, no verification step and no approval boundary, which means every new business question ends up spawning yet another brittle plug-in."
+   },
+   "points": [
+    "Before: a simple plug-in calls {pluginName} and returns raw rows",
+    "The rule, the procedure, today's context and a check are missing",
+    "The person still does all the reasoning manually"
+   ],
+   "ask": "Which of your Copilot plug-ins return raw data people still have to interpret?",
+   "notice": "Before: right rows, no decision. The rule, procedure, context and verification check are missing."
+  },
+  {
+   "id": "a2-ask",
+   "act": 2,
+   "view": "act2wide",
+   "labels": [
+    "act2",
+    "towers"
+   ],
+   "dur": 17,
+   "lead": "person",
+   "cast": [
+    "person",
+    "data"
+   ],
+   "people": {
+    "person": "desk",
+    "data": "act2:a"
+   },
+   "world": {
+    "flow": "ask",
+    "token": 2
+   },
+   "profile": 4,
+   "eyebrow": "Act 2 · Build · After: reasoning with {customerShort} IQ",
+   "title": "{P} asks. {agentShort} reasons with {customerShort} IQ, as {P}.",
+   "body": "Now watch the difference: {agentShort} plans, consults {customerShort} IQ for policy, rules, work context and allowed web, calls governed tools in the {customerShort} Toolbox as {P}, and verifies its answer.",
+   "screens": [
+    {
+     "type": "chat",
+     "sid": "chat",
+     "anchor": "act2.toolbox",
+     "stage": "working"
+    }
+   ],
+   "notes": {
+    "data": "Permissions enforced live at each source, at query time, strictly as {P}.",
+    "security": "{P}'s identity travels on every call. If {P} cannot see a record, neither can {agentShort}.",
+    "business": "Under a minute instead of hours of cross-checking, using only what {P} is allowed to see."
+   },
+   "talk": {
+    "full": "Now contrast that with what happens when {P} asks {agentShort} the exact same question. Watch the reasoning loop unfold step by step over roughly forty-five seconds instead of forty-five minutes of manual cross-checking. First it plans the work. Then it leans on {customerShort} IQ: checking policy through Foundry IQ, applying the business rules through Fabric IQ, pulling this week's context through Work IQ, and verifying external signals through Web IQ. Next it calls the governed domain tools inside the {customerShort} Toolbox, every single call running strictly as {P}, and verifies the combined result before answering. Nothing was copied, and every system enforced {P}'s live permissions.",
+    "business": "Now watch the difference when {P} asks {agentShort} in Microsoft 365 Copilot. In under a minute, instead of forty-five minutes of jumping across screens and cross-checking policies by hand, {agentShort} consults {customerShort} IQ and checks {platformCount} systems strictly as {P}, so {P} only ever sees what {P} is cleared to see.",
+    "data": "Follow the live call path in the 3D view. Rather than pulling from a stale extract, {agentShort} fans out through the {customerShort} Toolbox as {P}, letting every underlying platform apply its own row and column permissions at query time. That is the difference between an agent that honors your governance and one that demands copies.",
+    "security": "Watch what travels on every single step of that loop: both the agent's Entra ID and {P}'s user identity pass through the same checks and land in the run trace. If {P} isn't authorized to view a record at the source, {agentShort} never sees it either.",
+    "tech": "Behind the chat pane, {agentShort} executes a full multi-step loop: planning, grounding across the {customerShort} IQ business plugin, dynamically loading needed tools from the {customerShort} Toolbox with delegated user identity, and verifying the synthesis, with every step captured in an end-to-end trace.",
+    "exec": "Here is {agentShort} in action. Asking one plain question triggers a governed reasoning loop across {customerShort} IQ and {platformCount} enterprise systems in under a minute, every call running strictly as {P} with zero data copied."
+   },
+   "points": [
+    "After: {agentShort} plans, consults {customerShort} IQ and calls governed tools as {P}",
+    "Multi-step reasoning completes in under a minute instead of hours of manual cross-checking",
+    "Every call carries {P}'s permissions; every result is verified"
+   ],
+   "ask": "What would your best person check before making this call?",
+   "notice": "After: watch plan, {customerShort} IQ grounding, governed tools and verification complete in under a minute."
+  },
+  {
+   "id": "a2-meaning",
+   "act": 2,
+   "view": "hub",
+   "labels": [
+    "hub"
+   ],
+   "dur": 15,
+   "lead": "person",
+   "cast": [
+    "person"
+   ],
+   "people": {
+    "person": "desk"
+   },
+   "world": {
+    "token": 2
+   },
+   "eyebrow": "Act 2 · Build · Meaning, not just rows",
+   "title": "A data agent returns rows. A trusted agent returns a decision.",
+   "body": "Grounded in {customerShort} IQ, {agentShort} applies the certified measures leaders already trust and the policies where they live, returning a cited recommendation ready for {P}.",
+   "screens": [
+    {
+     "type": "chat",
+     "sid": "chat",
+     "anchor": "hub.monitor",
+     "stage": "answer"
+    }
+   ],
+   "notes": {
+    "data": "The same certified measures as your reports: the models running the business now ground every agent.",
+    "business": "A clear, cited recommendation whose numbers match the reports leaders already trust."
+   },
+   "talk": {
+    "exec": "Instead of handing {P} a raw spreadsheet to decipher, {agentShort} returns a clear recommendation with reasons and inline citations, grounded in {customerShort} IQ so the numbers match the reports leadership already relies on.",
+    "full": "Look at what comes back to {P} in under a minute. This isn't a dump of database rows; it is an actionable decision with clear reasoning and clickable citations for every claim. Grounded in {customerShort} IQ, {agentShort} used the certified measures behind {customer}'s executive reports alongside the governing policies where they live. Documents supply the rules, the ontology supplies what your numbers mean, and {P} gets an answer ready to act on.",
+    "business": "This is what {P} receives in under a minute: a clear recommendation with the reasoning and citations right beside it. And because it runs on {customerShort} IQ, every number matches the official dashboards leaders already trust.",
+    "data": "Notice what did not happen here: the agent never guessed what a KPI means or invented its own SQL definition. It drew straight from the certified semantic models and ontology you already maintain, while honoring every document permission along the way."
+   },
+   "points": [
+    "A decision grounded in {customerShort} IQ, not raw rows",
+    "Every claim cited back to authoritative sources",
+    "Numbers match the certified reports leaders already trust"
+   ],
+   "ask": "How long does pulling together this decision take your team today?",
+   "notice": "A decision grounded in {customerShort} IQ, with reasons and citations ready for {P} to act on."
+  },
+  {
+   "id": "a2-reason",
+   "act": 2,
+   "view": "act2reason",
+   "labels": [
+    "reason"
+   ],
+   "dur": 16,
+   "lead": "builder",
+   "cast": [
+    "builder",
+    "person"
+   ],
+   "people": {
+    "builder": "act2:b"
+   },
+   "world": {
+    "reason": true,
+    "flow": "reason",
+    "token": 2
+   },
+   "eyebrow": "Act 2 · Build · More than calling tools",
+   "title": "Agentic reasoning is more than calling tools",
+   "body": "Putting Before and After side by side makes it clear: {agentShort} plans, grounds in {customerShort} IQ, calls governed tools in the {customerShort} Toolbox and checks its work. Next: prove it is right, safe and accountable.",
+   "screens": [
+    {
+     "type": "compare",
+     "sid": "compare",
+     "anchor": "act2.agent",
+     "stage": "after"
+    }
+   ],
+   "notes": {
+    "tech": "The loop is plan, ground in {customerShort} IQ, act via governed tools and verify, not simple function calling.",
+    "business": "The difference between a search box and a colleague who knows {customerShort}'s rules.",
+    "data": "The governed meaning and context you maintain is what makes agentic reasoning trustworthy."
+   },
+   "talk": {
+    "full": "Seeing Before and After side by side makes the whole Build story click. A plug-in just calls a tool and drops rows in someone's lap. A trusted agent grounded in {customerShort} IQ runs a disciplined loop: planning its steps, consulting policies, semantic meaning, work context and allowed web sources, calling governed tools inside the {customerShort} Toolbox including {pluginName}, checking its own work and pausing before making changes. Agentic reasoning with enterprise context is far more than calling tools. Which brings us straight to the three questions every leadership team asks next: how do we prove it stays right, how do we enforce safety, and who answers for it?",
+    "tech": "Comparing the two architectures side by side highlights why tool calling alone isn't enough. Rather than a stateless function call, {agentShort} runs a traced plan, ground, act and verify loop backed by {customerShort} IQ and the {customerShort} Toolbox. Because every reasoning step and tool call is traced, we can test it rigorously in Act 3 and enforce runtime controls around it in Act 4.",
+    "data": "Notice that {pluginName} didn't disappear; it became one governed tool inside a richer reasoning loop. What turns raw rows into a reliable recommendation is the semantic meaning, business rules and context your data team already curates inside {customerShort} IQ.",
+    "business": "Put simply, a plug-in hands {P} a table of rows and leaves all the judgment work behind. {agentShort} brings {customerShort}'s playbook and rules into the loop, explains its reasoning with citations, and still asks before changing anything. Now let's see how you prove those answers are consistently right."
+   },
+   "points": [
+    "Agentic reasoning with {customerShort} IQ is far more than calling tools",
+    "Plan, ground, act through governed tools and verify",
+    "Next: prove quality (Act 3), enforce controls (Act 4) and sign the trust profile (Act 5)"
+   ],
+   "ask": "Where would moving from raw lookups to governed decisions create the biggest win?",
+   "notice": "Before vs. After: reasoning with enterprise context beats tool calling. Click into Acts 3, 4 and 5.",
+   "draft": {
+    "talk": {
+     "full": "Seeing Before and After side by side makes the whole Build story click. A plug-in just calls a tool and drops rows in someone's lap. A trusted agent grounded in {customerShort} IQ runs a disciplined loop: planning its steps, consulting policies, semantic meaning, work context and allowed web sources, calling governed tools inside the {customerShort} Toolbox including {pluginName}, checking its own work and drafting the {draftNoun} for a person to sign off. Agentic reasoning with enterprise context is far more than calling tools. Which brings us straight to the three questions every leadership team asks next: how do we prove it stays right, how do we enforce safety, and who answers for it?",
+     "business": "Put simply, a plug-in hands {P} a table of rows and leaves all the judgment work behind. {agentShort} brings {customerShort}'s playbook and rules into the loop, explains its reasoning with citations, and leaves the sign off with {P}. Now let's see how you prove those answers are consistently right."
+    }
+   }
+  },
+  {
+   "id": "a3-rubric",
+   "act": 3,
+   "view": "act3",
+   "labels": [
+    "act3"
+   ],
+   "dur": 16,
+   "lead": "quality",
+   "cast": [
+    "quality"
+   ],
+   "people": {
+    "quality": "act3:a"
+   },
+   "world": {
+    "score": "before",
+    "release": false,
+    "token": 3
+   },
+   "eyebrow": "Act 3 · Build · Proven quality",
+   "title": "{Q} defines what good means, in {customerShort}'s words",
+   "body": "A rubric the experts own: weighted criteria and rules that must never break, tested on {cases} past cases where the right answer is known, plus {attacks} tries at tricking it.",
+   "screens": [
+    {
+     "type": "rubric",
+     "sid": "rubric",
+     "anchor": "act3.board",
+     "show": "before"
+    }
+   ],
+   "notes": {
+    "business": "Your experts own the definition of good. Not the vendor, not the engineers.",
+    "tech": "A rubric evaluator plus task, tool-call, groundedness and safety checks on every change."
+   },
+   "talk": {
+    "full": "Now that we have seen {agentShort} pull together the right context and reason through the decision, the very next question most teams ask is: how do we actually know it will be consistently right, not just in a curated demo, but every day? That is where {Q}, {QRole}, steps in. Starting from the real business goal, {heroLabel}, {Q} writes a rubric in {customerShort}'s own language: weighted criteria tied to the outcome, clear must-pass rules that can never break, and how each one gets checked. Then they test it against {cases} real historical cases where experts already know the right answer, plus {attacks} adversarial attempts to trip it up, scored by an evaluator calibrated directly to {Q}'s team.",
+    "business": "This is a pivotal moment for business leaders: your domain experts define what good looks like, not the software vendor and not engineering alone. {Q} owns the rubric in plain business terms, spelling out what matters most and which rules must never be broken.",
+    "tech": "Engineering translates {Q}'s business rubric directly into automated evaluators: weighted criteria scored by an AI judge calibrated against expert-labeled data, running right alongside task adherence, tool-call accuracy, groundedness and safety checks on every change."
+   },
+   "points": [
+    "Start from the business outcome",
+    "Criteria in the experts' words, each tied to the outcome and checked a known way",
+    "Known cases and tricks; a judge calibrated to the experts"
+   ],
+   "ask": "How do you judge a good answer for this decision today?",
+   "notice": "From the outcome to the criteria. Click Known cases and First run to see how good is tested."
+  },
+  {
+   "id": "a3-gate",
+   "act": 3,
+   "view": "act3",
+   "labels": [
+    "act3"
+   ],
+   "dur": 15,
+   "lead": "quality",
+   "cast": [
+    "quality",
+    "builder"
+   ],
+   "people": {
+    "quality": "act3:a",
+    "builder": "act3:b"
+   },
+   "world": {
+    "score": "after",
+    "release": true,
+    "token": 3
+   },
+   "profile": 5,
+   "eyebrow": "Act 3 · Build · No passing score, no release",
+   "title": "Below the bar, it does not ship",
+   "body": "First run: {before} against a bar of {bar}. It cannot ship. The fix is scored the same way: {after}. Now it ships, with the last good version ready to roll back.",
+   "screens": [
+    {
+     "type": "evals",
+     "sid": "evals",
+     "anchor": "act3.gate"
+    }
+   ],
+   "notes": {
+    "business": "A rule you set, enforced by the platform: no passing score, no release.",
+    "tech": "Evaluation as a release gate, immutable versions, rollback without a redeploy.",
+    "data": "Tested on your own cases. When the data changes, the same tests catch drift."
+   },
+   "talk": {
+    "full": "Here is where that rubric turns into real discipline. When {B} ran the very first version against those cases, it scored {before} against {Q}'s release bar of {bar}. No matter how impressive a single demo looked, the gate held firm and blocked release. After {B} tuned the instructions and skills, the new version ran through the exact same suite and cleared the bar at {after}. Only then does it ship, with every prior version preserved for instant rollback. You don't have to guess whether to trust it; you trust what you measure against your own definition of good.",
+    "business": "Think of this as a quality gate the business sets and the platform enforces automatically. Anything below your bar simply cannot go live, and every fix has to prove itself on real historical cases before anyone sees it.",
+    "data": "Because quality is scored on {customerShort}'s actual historical decisions rather than generic benchmarks, the very same test suite catches drift immediately whenever upstream data or policies evolve.",
+    "tech": "In your release pipeline, these evaluations act as a required CI/CD gate that blocks deployment on regressions. Agent versions stay immutable, so rolling back to the last known good release is immediate without a code redeploy.",
+    "exec": "Version one scored {before} against a required bar of {bar}, so the release gate stopped it cold. Once {B}'s update scored {after} on the exact same test suite, it earned its way to production with one-click rollback intact."
+   },
+   "points": [
+    "Below the bar, it does not ship",
+    "The fix earns its release",
+    "The last good version stays ready"
+   ],
+   "ask": "What score would you need to see before you trust it?",
+   "notice": "The first version misses the bar and cannot ship. The fix passes on the same cases."
+  },
+  {
+   "id": "a4-guards",
+   "act": 4,
+   "view": "act4",
+   "labels": [
+    "act4"
+   ],
+   "dur": 20,
+   "lead": "security",
+   "cast": [
+    "security"
+   ],
+   "people": {
+    "security": "act4:a"
+   },
+   "world": {
+    "gates": 4,
+    "flow": "guards",
+    "token": 4
+   },
+   "eyebrow": "Act 4 · Govern · Enforced controls",
+   "title": "Built-in boundaries on every agent. Enterprise controls you set once, by policy.",
+   "body": "Four guards on every call: who is asking, the request, what comes back, and a person for every change. {agentShort} reaches only the places and tools {S} approved. {S} sets it once, and every agent inherits it.",
+   "line": "A tool list isn't a network boundary. Decide where every agent can call.",
+   "screens": [
+    {
+     "type": "guards",
+     "sid": "guards",
+     "anchor": "act4.gates"
+    }
+   ],
+   "notes": {
+    "security": "Enforced outside the model and outside the agent's code: four guards on every call, approved destinations only, approved tools at save and at run. Set once, inherited by every agent.",
+    "tech": "Intervention points on the call path, set once on the Toolbox. Ordered egress rules with a default deny and keys added at the proxy. An approved tool list checked at save and at run."
+   },
+   "talk": {
+    "full": "With quality proven, let's walk over to Govern and answer every security leader's core question: what stops an agent from leaking data or doing something unintended? Here {S}, {SRole}, puts enterprise guardrails in place once by policy so every agent inherits them automatically. First, four guards sit on every single call: verifying who is asking, screening the outgoing request, checking what comes back before the agent reads it, and pausing any record change for a person. Click Where it can call: because a tool list alone isn't a network boundary, {agentShort} can only reach destinations {S} explicitly approved, denying everything else by default. And click Approved tools: {S} approves the allowed tool list once, and the platform enforces it both when an agent is saved and again every time it runs.",
+    "security": "Everything you see here is configured once by {S} as policy and enforced outside the model, so no prompt injection can talk its way around it. Every call passes four guards: identity authorization, outgoing request screening, incoming response screening before the model sees it, and human approval for writes. Under Where it can call, ordered egress rules live outside agent code with default deny, watched in audit mode before enforcing, while the proxy injects credentials from Key Vault and trusts your private certificate authority. Under Approved tools, Azure Policy blocks unapproved tools at save time and project tool controls enforce that exact list at runtime.",
+    "tech": "Architecturally, these are policy-enforced intervention points across the full call lifecycle: user input, tool request, tool response, output and write approvals, configured once on the Toolbox. Egress rules sit on the hosted agent guardrail policy with default deny, audit-first observation, Key Vault credential injection at the proxy and your private CA registered once on Foundry. Tool governance enforces at two gates: Azure Policy checks saves against your approved list, and project tool controls enforce the aligned list at runtime with zero changes in agent code."
+   },
+   "points": [
+    "Four guards on every call, set once by policy",
+    "Only the destinations you approve: deny by default, keys added at the proxy",
+    "Approved tools, enforced at save and at run"
+   ],
+   "ask": "Where do your guardrails live today, and who decides where an agent can call?",
+   "notice": "Four guards, approved destinations and approved tools, set once by {S}. No developer has to remember them."
+  },
+  {
+   "id": "a4-frontdoor",
+   "act": 4,
+   "view": "frontdoor",
+   "labels": [
+    "frontdoor",
+    "pillars"
+   ],
+   "dur": 17,
+   "lead": "security",
+   "cast": [
+    "security"
+   ],
+   "people": {
+    "security": "act2:e"
+   },
+   "world": {
+    "bay": true,
+    "toolbox": true,
+    "links": true,
+    "reason": false,
+    "iq": false,
+    "gates": 4,
+    "blocked": false,
+    "flow": "frontdoor",
+    "token": 4
+   },
+   "eyebrow": "Act 4 · Govern · Guard every call",
+   "title": "{fdTitle}",
+   "body": "{fdBodyLead} Each call is checked before it leaves and again before {agentShort} reads the response, and stopped when unsafe.",
+   "line": "{fdLine}",
+   "screens": [
+    {
+     "type": "frontdoor",
+     "sid": "frontdoor",
+     "anchor": "act2.toolbox"
+    }
+   ],
+   "notes": {
+    "security": "{fdNoteSec}",
+    "tech": "Checks on the tool call and on the tool response, set once on the toolbox, with every block in the trace. Agents not on Foundry: approved tools and the same checks at Azure AI Gateway.",
+    "data": "Each platform keeps its own agent and its own rules. The Foundry Toolbox adds the checks, not another copy."
+   },
+   "talk": {
+    "full": "{fdTalkLead} Watch how both directions are checked in the Foundry Toolbox. Before a request leaves, the guard verifies who is asking and makes sure nothing unnecessary goes out. Before {agentShort} reads a response, the guard inspects what came back. Right here, a response arrives carrying a hidden prompt injection, and the guard blocks it right there, so {agentShort} continues safely while recording the attempt in the trace. And what about agents that don't run on Foundry? They get the same checks through Azure AI Gateway: approved tools only, inspected on the way out and on the way back. {fdLine}",
+    "security": "{fdSecLead} carries both the agent's Entra ID and the signed-in user's identity, acquires a scoped token for that single call, and crosses the exact same outbound and inbound guardrails. Requests carrying extraneous personal details stop before leaving; responses hiding prompt injections stop before reaching the model, regardless of how the remote system is configured. Agents hosted outside Foundry pass through Azure AI Gateway for the same checks: allowlisted tools with Defender and Purview inspecting arguments before execution and responses before the agent sees them.",
+    "tech": "Under the hood, remote agents join over open A2A and MCP protocols behind the shared toolbox endpoint. Outbound and inbound guardrail hooks scan tool arguments before execution and inspect returned payloads before they enter context, writing any block straight into the trace. {fdTechClose} Non-Foundry agents get the same checks at Azure AI Gateway via tool allow and block lists plus threat protection over tool calls and responses using the signed-in user's token.",
+    "data": "{fdDataLead} Every platform keeps running where it lives and joins the toolbox as a governed tool, picking up outbound and inbound checks automatically without copying a single row of data."
+   },
+   "points": [
+    "{fdPoint}",
+    "Checked on the way out and on the way back",
+    "Blocked in the toolbox, and recorded in the trace"
+   ],
+   "ask": "Which agents outside your walls can your agents call today, and who checks what comes back?",
+   "notice": "Pick a tool to watch a call. The same checks sit on every tool and agent, {fdHintTail}."
+  },
+  {
+   "id": "a4-nearmiss",
+   "act": 4,
+   "view": "act4",
+   "labels": [
+    "act4"
+   ],
+   "dur": 16,
+   "lead": "security",
+   "cast": [
+    "security"
+   ],
+   "people": {
+    "security": "act4:a"
+   },
+   "world": {
+    "gates": 4,
+    "blocked": true,
+    "bay": false,
+    "flow": "nearmiss",
+    "token": 4
+   },
+   "eyebrow": "Act 4 · Govern · The near miss",
+   "title": "The near miss nobody would have noticed",
+   "body": "A lookup in {nmPlatform} came back with {nmWhat}. {agentShort} never showed it, so nobody would have noticed. The response guard stopped it, and the trace shows exactly where.",
+   "screens": [
+    {
+     "type": "trace",
+     "sid": "trace",
+     "anchor": "act4.gate3"
+    }
+   ],
+   "notes": {
+    "security": "Blocked before the model read it. Logged in the trace. Fixed at the source.",
+    "data": "The trace names the source, so the fix lands upstream, in your platform."
+   },
+   "talk": {
+    "full": "Here is the real-world moment that usually convinces skeptical security teams. During testing, a routine lookup in {nmPlatform} returned {nmWhat} in the raw payload. Because {agentShort} didn't print it in chat, reviewing final answers alone would never have caught it. The response guard intercepted it before the model even saw it, logged the exact span in the trace, and gave the data team everything they needed to tighten the mask upstream in {nmPlatform}.",
+    "security": "Look closely at this trace, because this is the silent leak that slips past ordinary testing. A downstream tool returned {nmWhat}. It never appeared in the final chat response, so manual output review would have missed it completely. Instead, the tool-response guard caught and blocked it before it entered model memory, leaving clean forensic evidence in the trace.",
+    "data": "What makes this so valuable for data teams is that the trace turns a hidden exposure into a quick upstream fix. When {nmPlatform} unexpectedly returned {nmWhat}, the response guard blocked it immediately and pinpointed the exact call so your team could close the gap at the source.",
+    "exec": "During testing, a routine query returned {nmWhat} that shouldn't have been exposed. The user never saw it, so normal review would have missed it, yet the response guard blocked it before the agent read it and captured the exact trace."
+   },
+   "points": [
+    "Nobody would have noticed",
+    "Stopped before the agent read it",
+    "The trace shows exactly where"
+   ],
+   "ask": "How would you find out today if an agent saw data it shouldn't?",
+   "notice": "The red step: stopped before the agent read it. Now it is evidence, not a secret."
+  },
+  {
+   "id": "a4-approve",
+   "act": 4,
+   "view": "hub",
+   "labels": [
+    "hub"
+   ],
+   "dur": 15,
+   "lead": "person",
+   "cast": [
+    "person",
+    "security"
+   ],
+   "people": {
+    "person": "desk"
+   },
+   "world": {
+    "flow": "approve",
+    "gates": 4,
+    "blocked": false,
+    "token": 4
+   },
+   "profile": 6,
+   "eyebrow": "Act 4 · Govern · A person approves",
+   "title": "A system prompt is a suggestion. A guardrail is enforcement.",
+   "body": "The one change in this decision, {actionShort}, waits for {approverFirst} to approve that exact change. Then it runs once.",
+   "screens": [
+    {
+     "type": "approval",
+     "sid": "approval",
+     "anchor": "hub.monitor",
+     "state": "approved"
+    }
+   ],
+   "notes": {
+    "business": "Nothing changes in a system of record without a named person's approval.",
+    "security": "Approval of the exact change, by a named person. It runs once."
+   },
+   "talk": {
+    "full": "Now look at what happens when the recommendation actually calls for changing a live record, {actionShort}. Rather than executing silently, {agentShort} pauses and sends {approverFirst} a clear approval card right inside Teams showing the exact parameters. Once {approverFirst} clicks approve, that specific action runs once. Writing polite reminders into a system prompt is just a suggestion; a guardrail is genuine enforcement.",
+    "business": "Notice that {P} and {approverFirst} stay firmly in the driver's seat. {agentShort} does all the legwork to prepare {actionShort}, then pauses for one-click sign-off right in Teams so nothing ever writes to a system of record without human accountability.",
+    "security": "Write actions are gated outside the model itself: a named approver reviews the exact payload, signs off in Teams, and the action executes once. That is the line between hoping a system prompt behaves and actually enforcing policy."
+   },
+   "points": [
+    "Every change waits for a named person",
+    "Approved once, runs once",
+    "A system prompt is a suggestion; a guardrail is enforcement"
+   ],
+   "ask": "Which actions should never happen without a person's approval?",
+   "notice": "The change waits in Teams for {approverFirst}. The agent cannot approve its own work.",
+   "draft": {
+    "eyebrow": "Act 4 · Govern · A person signs off",
+    "body": "{agentShort} drafts {actionShort}, with every source cited. Only {approverFirst} can sign it off or send it back; the agent has no tool that writes to the record.",
+    "notes": {
+     "business": "The agent drafts. A named person signs off, and the record never changes on its own.",
+     "security": "Read only by design: no tool that writes in its toolbox, and the sign off belongs to a named person."
+    },
+    "talk": {
+     "full": "This use case is read only by design, and the platform holds it to that. {agentShort} does the legwork: it gathers the evidence, checks it against the policy and drafts {actionShort}, with every source cited. Then it stops. The draft lands in Teams for {approverFirst}, and only {approverFirst} can sign it off or send it back. There is no tool that writes in its toolbox, so the agent could not touch the record even if a prompt told it to. Writing polite reminders into a system prompt is just a suggestion; a guardrail is genuine enforcement.",
+     "business": "Notice that {P} and {approverFirst} stay firmly in charge. {agentShort} prepares {actionShort} with the evidence and the sources right beside it, and {approverFirst} makes the call in Teams. The agent saves the hours of checking; the decision and the sign off stay with your people.",
+     "security": "Read only is enforced, not requested. {agentShort} has no tool that writes in its toolbox, so it can find, check and draft, and nothing more. The sign off is a named person's, in Teams, on the exact draft, and every step lands in the trace. That is the line between hoping a system prompt behaves and actually enforcing policy."
+    },
+    "points": [
+     "The agent drafts; a named person signs off",
+     "No tool that writes in its toolbox: read only by design",
+     "A system prompt is a suggestion; a guardrail is enforcement"
+    ],
+    "ask": "Which decisions should always stay with a person, with the agent only drafting?",
+    "notice": "The draft waits in Teams for {approverFirst} to sign off. The agent has no tool that writes to the record."
+   }
+  },
+  {
+   "id": "a4-policy",
+   "act": 4,
+   "view": "act4",
+   "labels": [
+    "act4",
+    "policy"
+   ],
+   "dur": 17,
+   "lead": "security",
+   "cast": [
+    "security",
+    "person"
+   ],
+   "people": {
+    "security": "act4:a"
+   },
+   "world": {
+    "gates": 4,
+    "blocked": false,
+    "flow": "policy",
+    "token": 4
+   },
+   "eyebrow": "Act 4 · Govern · Agent controls",
+   "title": "A safe answer isn't a safe action.",
+   "body": "Before a consequential tool call, {agentShort} pauses. A policy decides: allow it, deny it, or transform it, here routed to {approverFirst} for review with {policyMask} masked. A receipt names the policy and its version.",
+   "line": "Healthy isn't compliant. Enforce it, prove it holds, confirm it across the fleet.",
+   "screens": [
+    {
+     "type": "policy",
+     "sid": "policy",
+     "anchor": "act4.gates"
+    }
+   ],
+   "notes": {
+    "security": "Policy at the point of action: allow, deny or transform, enforced outside the model, with a receipt for every decision, on tools already approved at save and at run.",
+    "tech": "Evaluated on the tool call, before it runs: allow, deny, or transform the arguments or the route. Each decision writes a receipt to the trace. Which tools exist at all is settled at save and at run. Agents running elsewhere: agent hooks at Azure AI Gateway.",
+    "business": "Your limits hold even when the agent's answer was right: big changes wait for a person."
+   },
+   "talk": {
+    "full": "Approval cards cover the writes you planned for, while agent controls protect you against the edge cases you didn't predict. Suppose {agentShort} reaches for {policyTool}, a tool already approved at save and at run, {policyCall}. Even if the reasoning was sound, the action crosses {customerShort}'s threshold. So right before the tool runs, the call pauses and {S}'s policy decides whether to allow, deny or transform it. Here it transforms the call, masking {policyMask} and routing it to {approverFirst}, while writing a tamper-evident receipt naming the exact policy and version. And through agent hooks in Azure AI Gateway, that very same rule applies to agents running outside Foundry too. Because a safe answer isn't always a safe action.",
+    "security": "This gives {S} deterministic policy enforcement right at the point of action, layered on top of save-time and runtime tool allowlists. Before any consequential call runs, your policy evaluates the arguments and returns allow, deny or transform, such as masking fields or rerouting to an approver, completely outside model control. Every decision emits a receipt citing the exact rule and version for auditors, and Azure AI Gateway agent hooks extend that same decision service to agents running anywhere else.",
+    "tech": "Technically, agent controls intercept the tool invocation between model selection and tool execution. Your policy evaluates call arguments and context to return allow, deny or transform, rewriting payloads, masking sensitive fields or routing for review, and stamps the policy name and version directly onto the trace. Updating a policy never requires redeploying agents, and non-Foundry agents invoke the exact same decision service via agent hooks in Azure AI Gateway."
+   },
+   "points": [
+    "The agent pauses before a consequential tool call",
+    "A policy decides: allow, deny or transform, on tools approved at save and at run",
+    "The receipt names the policy and its version"
+   ],
+   "ask": "Which actions should an agent never take on its own, even when its answer is right?",
+   "notice": "The receipt names the rule and its version, so you can prove why the agent was stopped.",
+   "draft": {
+    "body": "Suppose {agentShort} reaches for {policyTool}, a write it was never given. The call pauses before it runs, the policy denies it, and a receipt names the rule and its version.",
+    "notes": {
+     "business": "Your limits hold even when a prompt pushes: a read-only agent stays read only."
+    },
+    "talk": {
+     "full": "The toolbox and the sign off keep {agentShort} read only on a normal day. Agent controls cover the day something unexpected happens. Suppose a cleverly worded request pushes {agentShort} to reach for {policyTool}, {policyCall}. Right before anything runs, the call pauses and {S}'s policy decides. This agent is read only, so the policy denies the call, tells {agentShort} why, and writes a tamper-evident receipt naming the exact rule and version. The draft still goes to {approverFirst} for sign off. And through agent hooks in Azure AI Gateway, the same rule applies to agents running outside Foundry too. Because a safe answer isn't always a safe action."
+    },
+    "points": [
+     "The agent pauses before a consequential tool call",
+     "A write from a read-only agent is denied, by policy, outside the model",
+     "The receipt names the policy and its version"
+    ]
+   }
+  },
+  {
+   "id": "a5-profile",
+   "act": 5,
+   "view": "act5",
+   "labels": [
+    "act5"
+   ],
+   "dur": 15,
+   "lead": "sponsor",
+   "cast": [
+    "sponsor"
+   ],
+   "people": {
+    "sponsor": "act5:a"
+   },
+   "world": {
+    "ring": 6,
+    "ringPlanned": 8,
+    "token": 5
+   },
+   "eyebrow": "Act 5 · Govern · Trust profile",
+   "title": "One profile. Eight answers. Each enforced where it lives.",
+   "body": "Before {agentShort} reaches real work, {SP} signs for it: who it is, what it can reach, what it knows, what it can do, what stops it, how it is proven, how it improves and who oversees it.",
+   "screens": [
+    {
+     "type": "profile",
+     "sid": "profile",
+     "anchor": "act5.ring"
+    }
+   ],
+   "notes": {
+    "security": "Eight answers, each enforced in the platform that owns it, each with an owner.",
+    "business": "If one answer is missing, the agent does not go live."
+   },
+   "talk": {
+    "full": "Now let's bring all of that evidence together for executive sign-off. Before {agentShort} goes anywhere near live business operations, {SP}, {SPRole}, reviews and signs one clear trust profile covering eight plain questions: identity, access, {customerShort} IQ context, tools, proven quality, guardrails, continuous improvement and runtime oversight. You have already seen the first six enforced live; the final two are what keep it trustworthy after launch, which we will look at right after publishing.",
+    "security": "Rather than a static compliance binder that goes stale the week after launch, this trust profile pulls together eight live, enforced controls across Entra, Foundry, Fabric, Purview and Agent 365, each mapped to a clear enterprise owner.",
+    "business": "This is what makes executive sign-off straightforward for {SP}: eight concrete questions answered in plain English with live controls backing each one. If any piece is missing, the agent simply waits until it is complete."
+   },
+   "points": [
+    "Eight answers, each enforced where it lives",
+    "Signed by a sponsor",
+    "Missing one, it doesn't go live"
+   ],
+   "ask": "Who at {customerShort} would sign this profile?",
+   "notice": "Eight answers in one profile, each enforced where it already lives."
+  },
+  {
+   "id": "a5-publish",
+   "act": 5,
+   "view": "act5",
+   "labels": [
+    "act5"
+   ],
+   "dur": 15,
+   "lead": "builder",
+   "cast": [
+    "builder",
+    "sponsor"
+   ],
+   "people": {
+    "builder": "act5:a"
+   },
+   "world": {
+    "publish": true,
+    "flow": "publish",
+    "ring": 6,
+    "token": 5
+   },
+   "eyebrow": "Act 5 · Govern · Publish where people work",
+   "title": "Publish to Teams and Microsoft 365 Copilot, in one step",
+   "body": "With the gate passed and the profile signed, {B} publishes {agentShort} from Foundry to Teams and Microsoft 365 Copilot, for {publishGroup} first. IT approves it in Agent 365 before anyone sees it.",
+   "screens": [
+    {
+     "type": "publishflow",
+     "sid": "publishflow",
+     "anchor": "act5.portal"
+    }
+   ],
+   "notes": {
+    "business": "No new app to learn: the agent arrives where people already work.",
+    "tech": "Publish from the agent's page: the exact version that passed the gate.",
+    "security": "IT approves it before anyone sees it."
+   },
+   "talk": {
+    "full": "With the quality gate passed and {SP}'s sign-off in place, getting {agentShort} into people's hands shouldn't take another month of custom plumbing. Right from Foundry, {B} clicks Publish to Teams and Microsoft 365 Copilot, scoping the exact approved version to {publishGroup} first. It lands in Agent 365 for IT activation before anyone sees it, so employees get it right where they already work with zero new apps to learn.",
+    "business": "Real adoption happens when people don't have to change how they work. {agentShort} rolls out straight into Teams and Microsoft 365 Copilot for {publishGroup} first, using the same sign-in and workspace {P}'s team uses every morning.",
+    "tech": "Publishing is built right into the Foundry agent page: the exact immutable version that cleared the evaluation gate ships directly to Teams and Microsoft 365 Copilot, scoped by Entra group and queued cleanly for IT approval in Agent 365."
+   },
+   "points": [
+    "Publish from Foundry in one step",
+    "To a pilot group first, the version that passed the gate",
+    "IT approves it in Agent 365"
+   ],
+   "ask": "Who would you pilot this agent with?",
+   "notice": "Publish, then Teams and Microsoft 365 Copilot: a pilot group first, every check already passed."
+  },
+  {
+   "id": "a5-policy",
+   "act": 5,
+   "view": "act5",
+   "labels": [
+    "act5"
+   ],
+   "dur": 15,
+   "lead": "security",
+   "cast": [
+    "security",
+    "builder"
+   ],
+   "people": {
+    "security": "act5:b",
+    "builder": "act5:a"
+   },
+   "world": {
+    "publish": true,
+    "ring": 6,
+    "token": 5
+   },
+   "eyebrow": "Act 5 · Govern · Security policy at publish",
+   "title": "The security policy comes with it",
+   "body": "When IT activates {agentShort}, Agent 365 applies {S}'s policy template: Entra Conditional Access and access packages, Purview audit and data security, Defender hunting. Set once, for every agent.",
+   "screens": [
+    {
+     "type": "secpolicy",
+     "sid": "secpolicy",
+     "anchor": "act5.portal"
+    }
+   ],
+   "notes": {
+    "security": "One template for every agent: Entra, Purview and Defender protections applied at activation.",
+    "business": "Every agent goes live under the same rules, without a project by project review.",
+    "tech": "Policies apply to agents signing in with their Entra Agent ID; no code changes."
+   },
+   "talk": {
+    "full": "And notice that {agentShort} never goes live unprotected. The moment IT activates it in Agent 365, {S}'s enterprise security template attaches automatically: Microsoft Entra enforces Conditional Access and scoped access packages, Microsoft Purview turns on full AI audit and sensitive data protection, and Microsoft Defender activates threat hunting. Because it is templated once, no team can accidentally ship an agent with a control left off.",
+    "security": "This is how security scales without becoming a bottleneck. One activation template applies your baseline across every Entra Agent ID: Conditional Access, access packages, Identity Protection and lifecycle controls in Entra; audit, sensitive data protection and compliance checks in Purview; and automated hunting in Defender.",
+    "business": "Every agent launches under the exact same security bar your employees work under, defined once by security so teams don't sit through weeks of repetitive project-by-project reviews."
+   },
+   "points": [
+    "One policy template for every agent",
+    "Entra, Purview and Defender protections at activation",
+    "Set once by security, nobody can skip it"
+   ],
+   "ask": "What would your security team want applied to every agent by default?",
+   "notice": "One template, set once by security: Entra, Purview and Defender protections at activation, for every agent."
+  },
+  {
+   "id": "a5-teams",
+   "act": 5,
+   "view": "hub",
+   "labels": [
+    "hub",
+    "token"
+   ],
+   "dur": 15,
+   "lead": "person",
+   "cast": [
+    "person",
+    "sponsor"
+   ],
+   "people": {
+    "person": "desk"
+   },
+   "world": {
+    "publish": true,
+    "ring": 6,
+    "token": 0
+   },
+   "eyebrow": "Act 5 · Govern · Where people work",
+   "title": "A plug-in answers. A trusted agent decides, inside your boundary.",
+   "body": "{agentShort} is at work in Teams, where {P}'s team already talks: the morning list in their channel, answers with sources, and nothing changes without approval.",
+   "screens": [
+    {
+     "type": "teams",
+     "sid": "teams",
+     "anchor": "hub.tiles"
+    }
+   ],
+   "notes": {
+    "business": "Used where the team already talks, by everyone on it, with the same governed answers.",
+    "security": "Every message runs as the person asking, under the policy you just saw."
+   },
+   "talk": {
+    "full": "Here is what that looks like on a real morning in Teams, right inside the channel where {P}'s team already collaborates. {agentShort} posts the daily summary automatically, {P} asks a follow-up right in the thread, and gets a cited answer scoped strictly to {P}'s permissions, with every record update still waiting for approval. That is the leap from a simple plug-in to a trusted agent working inside your boundary.",
+    "business": "This is what real adoption feels like: {agentShort} shows up inside the exact Teams channel {P}'s team checks every morning, surfaces priorities with full citations, and handles follow-up questions without pulling anyone into a separate app.",
+    "security": "Every interaction in that channel executes under the asking user's identity, obeys the activation policy you just reviewed, and writes straight into the unified enterprise audit log."
+   },
+   "points": [
+    "At work where the team already talks",
+    "Answers with sources, as the person asking",
+    "Nothing changes without approval"
+   ],
+   "ask": "Which channel would this agent post in first?",
+   "notice": "The agent posts in the team's channel; a follow up gets an answer with sources, as the person asking.",
+   "draft": {
+    "body": "{agentShort} is at work in Teams, where {P}'s team already talks: the morning list in their channel, answers with sources, and every {draftNoun} drafted for a person to sign off.",
+    "talk": {
+     "full": "Here is what that looks like on a real morning in Teams, right inside the channel where {P}'s team already collaborates. {agentShort} posts the daily summary automatically, {P} asks a follow-up right in the thread, and gets a cited answer scoped strictly to {P}'s permissions. Every {draftNoun} arrives as a draft for {P} to sign off, and the record never changes on its own. That is the leap from a simple plug-in to a trusted agent working inside your boundary.",
+     "security": "Every interaction in that channel runs under the asking user's identity, obeys the activation policy you just reviewed, and lands in the unified enterprise audit log. The agent reads and drafts; it has nothing that writes."
+    },
+    "points": [
+     "At work where the team already talks",
+     "Answers with sources, as the person asking",
+     "Every {draftNoun} drafted for a person to sign off"
+    ]
+   }
+  },
+  {
+   "id": "a6-insights",
+   "act": 6,
+   "view": "act6",
+   "labels": [
+    "act6",
+    "loop4"
+   ],
+   "dur": 18,
+   "lead": "builder",
+   "cast": [
+    "builder"
+   ],
+   "people": {
+    "builder": "act6:a"
+   },
+   "world": {
+    "flow": "loop",
+    "token": 6,
+    "loop4": true,
+    "loopFocus": 1
+   },
+   "eyebrow": "Act 6 · Optimize · Optimize loop",
+   "title": "Trust isn't a launch. It's a loop.",
+   "body": "Every step is traced and scored. Experts and the people who use it annotate traces with a rating, tags and a comment, added, never overwritten. Weekly insights surface recurring problems, and annotated cases become the dataset a new version must beat.",
+   "line": "Trace every step. Record every judgment. Prove quality.",
+   "screens": [
+    {
+     "type": "insights",
+     "sid": "insights",
+     "anchor": "act6.machine"
+    }
+   ],
+   "notes": {
+    "tech": "Tracing on every step, continuous and multi-turn evaluation, weekly insights, and trace annotations from experts and end users that become evaluation datasets."
+   },
+   "talk": {
+    "full": "Going live is really just day one, because business rules, policies and user expectations never sit still. That is why Optimize runs continuously after launch. Every step of every run is traced and scored against {Q}'s rubric, evaluating full multi-turn conversations rather than isolated answers. Each week, insights automatically cluster recurring friction points. Click over to Annotations to see how feedback works: both {Q}'s experts and everyday users rate traces, apply tags and leave notes that are always appended and never overwritten, feeding straight into the benchmark dataset every future update has to beat.",
+    "tech": "In production, tracing captures every reasoning step and tool call, feeding continuous evaluation, multi-turn conversation grading and weekly failure clustering across Agent Framework, LangGraph, LangChain and CrewAI agents. Experts annotate traces inside Foundry while end-user ratings flow back from the app, each appended immutably with its source so those real-world edge cases turn directly into golden and adversarial datasets."
+   },
+   "points": [
+    "Every step traced and scored, whole conversations too",
+    "Experts and end users annotate: a rating, tags and a comment, never overwritten",
+    "Annotated cases become the dataset a new version must beat"
+   ],
+   "ask": "Who reviews your agents' answers today, and where do their judgments live?",
+   "notice": "Every judgment stays on the trace. Click Annotations: they become the bar a new version must beat."
+  },
+  {
+   "id": "a6-optimize",
+   "act": 6,
+   "view": "loop",
+   "labels": [
+    "act6",
+    "loop4"
+   ],
+   "dur": 18,
+   "lead": "builder",
+   "cast": [
+    "builder",
+    "quality"
+   ],
+   "people": {
+    "builder": "act6:a",
+    "quality": "act6:b"
+   },
+   "world": {
+    "promoted": true,
+    "flow": "promote",
+    "token": 6,
+    "loopFocus": 2
+   },
+   "profile": 7,
+   "eyebrow": "Act 6 · Optimize · Better, only with approval",
+   "title": "A better version earns its place, and shows its cost",
+   "body": "Every release goes round four steps: establish the bar, identify what goes wrong, optimize instructions, skills and model, validate against the live version. The best scores {candidatePts} against {baselinePts} at {candidateCost} a decision, and ships when {Q} approves.",
+   "screens": [
+    {
+     "type": "optimizer",
+     "sid": "optimizer",
+     "anchor": "act6.machine",
+     "state": "approved"
+    }
+   ],
+   "notes": {
+    "business": "Better every week, at a known cost per decision, and only with your experts' approval.",
+    "tech": "The continuous improvement loop: establish, identify, optimize, validate, repeat. Candidates ranked on the same dataset with their cost, promoted through the same gate."
+   },
+   "talk": {
+    "full": "Rather than treating optimization as a sporadic side project, Foundry builds a four-step loop into every release cycle: establish the rubric and golden dataset, identify failure clusters from live traffic, optimize instructions, skills and model mix, and validate statistically against production before promoting. Look at this cycle's evidence: the leading candidate climbs from {baselinePts} to {candidatePts} while lowering cost from {baselineCost} to {candidateCost} per decision. Click Agent to compare candidates, then Cost to see the quality and cost chart: right-sizing keeps the exact same quality for {costModeCost} per decision, saving {costSaving}, while the cheapest model drops below the bar and is automatically blocked. Nothing self-promotes; {Q} reviews the proof and approves with rollback ready.",
+    "business": "Think of this as continuous improvement with complete transparency on both quality and economics. Each week {agentShort} gets sharper, and {Q} sees exact before-and-after scores alongside cost per decision before signing off on a new release.",
+    "tech": "Look at how the full continuous improvement loop comes together in Foundry: establish with calibrated rubric evaluators and expert-annotated datasets, identify via weekly trace clustering across frameworks, optimize by generating candidates across instructions, skills, model routing and tuning scored against your evaluators with unit cost, and validate with statistical comparisons, GitHub Actions or Azure DevOps release gates, continuous evals and red-team scans before human-approved promotion.",
+    "exec": "Here is how {agentShort} keeps improving without guesswork or surprise spend. A stronger candidate lifted quality from {baselinePts} to {candidatePts} while cutting unit cost from {baselineCost} to {candidateCost} per decision, and shipped only after {Q} reviewed the evidence and approved."
+   },
+   "points": [
+    "Four steps on repeat: establish, identify, optimize, validate",
+    "The optimizer improves instructions, skills and model choice; your team decides what ships",
+    "The shipped version becomes the new baseline, with a way back"
+   ],
+   "ask": "Who would approve a new version of this agent?",
+   "notice": "Four steps on repeat, and the version that ships becomes the new baseline. Click Agent and Cost for evidence."
+  },
+  {
+   "id": "a7-fleet",
+   "act": 7,
+   "view": "fleet",
+   "labels": [
+    "pillars",
+    "agentIds"
+   ],
+   "dur": 17,
+   "lead": "security",
+   "cast": [
+    "security"
+   ],
+   "people": {
+    "security": "act7:a"
+   },
+   "world": {
+    "fleet": true,
+    "agentIds": true,
+    "token": 7
+   },
+   "eyebrow": "Act 7 · Operate · Run-time governance",
+   "title": "Agents are your newest insiders. See every one.",
+   "body": "Agent 365 shows every agent at {customerShort}, wherever it runs, down to the coding agent on {B}'s laptop. Most run on Microsoft Foundry. Connected platform agents get their own Entra Agent ID. Each has an owner, a sponsor and an end date.",
+   "screens": [
+    {
+     "type": "registry",
+     "sid": "registry",
+     "anchor": "act2.towers",
+     "stage": "list"
+    }
+   ],
+   "notes": {
+    "security": "One list: Foundry agents, connected platform agents with their own Entra Agent IDs, and local agents.",
+    "data": "Which agents touch your data, as whom, and who answers for them.",
+    "tech": "One inventory for operations, security and finance: your cloud, your partners' platforms and your people's laptops."
+   },
+   "talk": {
+    "full": "Now let's zoom back out to the full enterprise picture, because once your first trusted agent succeeds, you won't have one agent; you will have hundreds. Since agents are effectively your newest digital insiders, Agent 365 gives {S} one unified registry across {fleetWhereTalk}. On the map, most agents run on Microsoft Foundry with identity, evaluations and guardrails built in, while connected partner platform agents receive their own Entra Agent IDs and even the coding agent on {B}'s laptop appears right beside them. Click any row in the registry to inspect its live graph of tools, users and agent-to-agent calls, complete with owner, sponsor and expiration date.",
+    "security": "This is the single pane of glass security teams have been asking for: every agent built by Microsoft, makers, engineers or third-party vendors, whether in the cloud or on a developer laptop, mapped with its identity, sponsor and connections. Connected platform agents receive dedicated Entra Agent IDs so your existing sign-in checks, data security and threat signals cover them consistently.",
+    "data": "For data leaders, this answers a question that used to be impossible to track: exactly which agents across the enterprise are touching your data today, under whose identity, and who is accountable for them, including connected partner agents carrying their own Entra Agent IDs.",
+    "tech": "Operations, security and finance finally share one live inventory. Foundry agents, connected partner agents with Entra Agent IDs and discovered local agents register side by side, giving every team one authoritative catalog of what is running and what it connects to."
+   },
+   "points": [
+    "Every agent, wherever it runs, on one map",
+    "Connected platform agents each get their own Entra Agent ID",
+    "The local agent sits on the list next to your Foundry agents"
+   ],
+   "ask": "How many agents are running in your company today, including the ones on laptops?",
+   "notice": "Every platform on one map. In Registry, connected platform agents and the local agent carry their own IDs."
+  },
+  {
+   "id": "a7-laptop",
+   "act": 7,
+   "view": "laptop",
+   "labels": [
+    "laptopSafe"
+   ],
+   "dur": 17,
+   "lead": "security",
+   "cast": [
+    "security",
+    "builder"
+   ],
+   "people": {
+    "builder": "laptop"
+   },
+   "world": {
+    "fleet": true,
+    "laptop": true,
+    "laptopShield": true,
+    "flow": "laptop",
+    "token": 7
+   },
+   "eyebrow": "Act 7 · Operate · Local agents",
+   "title": "Your people's laptops are an agent runtime now.",
+   "body": "The coding agent on {B}'s laptop is found by Microsoft Defender with the MCP server it calls, and gets its own Entra Agent ID. Intune keeps it in a container it cannot widen. Purview keeps sensitive data in; Defender blocks a hidden instruction.",
+   "screens": [
+    {
+     "type": "laptop",
+     "sid": "laptop",
+     "anchor": "hub.laptop"
+    }
+   ],
+   "notes": {
+    "security": "The same contract on the endpoint: inventory, its own identity, containment, data protection and run time protection.",
+    "tech": "Defender inventory with the MCP servers it calls, its own Entra Agent ID, an Intune execution container, Purview on prompts."
+   },
+   "talk": {
+    "full": "Let's take a closer look at one blind spot almost every enterprise is wrestling with right now: your employees' laptops have quietly become an agent runtime. Right here, {B} runs a local coding agent connected to {laptopMcp}. Watch those five protections lock into place. Microsoft Defender discovers the agent and the MCP server it calls. Microsoft Entra gives it its own Agent ID separate from {B}'s personal login. Intune pins it inside an execution container it cannot break out of. Purview stops {laptopSensitive} from leaking out in a prompt. And when a repository file hides a malicious instruction, Defender blocks it at runtime before the agent acts. One trust contract, all the way to the endpoint.",
+    "exec": "Agents aren't only living in data centers anymore; they are running right on your employees' laptops. Extending the exact same trust contract to endpoints means local agents are discovered, given their own identities, boxed inside containers they can't expand, prevented from leaking sensitive files, and stopped before acting on hidden attacks.",
+    "security": "Endpoint coding agents with terminal access and MCP servers are the fastest-growing blind spot for CISOs. Here Defender inventories the agent and its MCP servers, Entra separates its identity from {B}'s developer credentials, Intune enforces an immutable execution container, Purview blocks sensitive data leaving in prompts, and Defender intercepts hidden prompt injections in real time.",
+    "tech": "At the endpoint layer, Defender discovers local agents alongside their MCP endpoints, Entra issues a distinct Agent ID instead of reusing the developer's token, Intune constrains filesystem, network and tool scope inside an execution container, Purview inspects outbound prompt content, and Defender runtime protection blocks file-borne prompt injections before execution."
+   },
+   "points": [
+    "Found and identified: Defender inventory, its own Entra Agent ID",
+    "Contained and protected: a container it cannot widen, sensitive data kept in",
+    "Stopped in the loop: a hidden instruction blocked before the agent acts"
+   ],
+   "ask": "How many coding agents run on your people's laptops today, and what can they reach?",
+   "notice": "Five rows, one laptop: found, identified, contained, protected, and stopped before the agent acts."
+  },
+  {
+   "id": "a7-stop",
+   "act": 7,
+   "view": "act7",
+   "labels": [
+    "act7"
+   ],
+   "dur": 15,
+   "lead": "security",
+   "cast": [
+    "security",
+    "sponsor"
+   ],
+   "people": {
+    "security": "act7:a"
+   },
+   "world": {
+    "fleet": true,
+    "rogueOff": true,
+    "token": 7
+   },
+   "profile": 8,
+   "eyebrow": "Act 7 · Operate · One off switch",
+   "title": "Someone can stop it",
+   "body": "An agent with no owner is flagged, with the risk signals from Purview, Defender and Entra. Its access is blocked in one click and its sponsor is told. People and data stay protected, whoever built the agent.",
+   "line": "Agents leave the factory trusted. At run time, protect people and data, whoever built the agent.",
+   "screens": [
+    {
+     "type": "registry",
+     "sid": "registry",
+     "anchor": "act7.rogue",
+     "stage": "blocked"
+    }
+   ],
+   "notes": {
+    "security": "Flagged automatically, blocked in one click, kept for audit. A tool or a whole MCP server can be blocked for every agent in one place, enforced at Azure AI Gateway."
+   },
+   "talk": {
+    "full": "Visibility matters most when you can actually act on it immediately. Look at {rogueName}: its owner left the team, and combined risk signals from Purview, Defender and Entra flagged it automatically. With one click, {S} revokes its access and notifies its sponsor while keeping the full audit record intact. And if a specific tool or MCP server turns risky, blocking it once in Agent 365 enforces that block across every agent at Azure AI Gateway. Agents leave the factory trusted, and at runtime you keep people and data protected no matter who built them.",
+    "security": "Whenever an agent loses its owner or drifts outside normal behavior, risk signals surface it automatically so your team can cut access in one click, alert the sponsor and preserve the forensic record. Even better, blocking a risky tool or MCP server once in Agent 365 enforces immediately across every agent at Azure AI Gateway.",
+    "exec": "And when leadership asks the toughest governance question, what happens if an agent goes sideways tonight, here is the answer. An orphaned agent is flagged automatically, shut down in one click with its sponsor notified, and any risky tool can be blocked across the entire fleet at once."
+   },
+   "points": [
+    "Ownerless agents are flagged",
+    "Blocked in one click",
+    "Kept for audit"
+   ],
+   "ask": "If an agent went wrong tonight, who could stop it?",
+   "notice": "The risk signals say why. One click removes its access, and the record stays for audit."
+  },
+  {
+   "id": "a7-cost",
+   "act": 7,
+   "view": "cost",
+   "labels": [
+    "act7",
+    "cost"
+   ],
+   "dur": 18,
+   "lead": "sponsor",
+   "cast": [
+    "sponsor"
+   ],
+   "people": {
+    "sponsor": "act7:b",
+    "security": "act7:a"
+   },
+   "world": {
+    "fleet": true,
+    "rogueOff": true,
+    "token": 7,
+    "cost": true,
+    "flow": "cost"
+   },
+   "eyebrow": "Act 7 · Operate · Every token accounted for",
+   "title": "Every token accounted for",
+   "body": "One view of spend across agents, models and tools, with a month end forecast, and budgets that track, alert or block. {agentShort} is down to {candidateCost} a decision, because the goal is a better cost per outcome, not cheaper AI.",
+   "line": "Budget any agent, project or session. Track, alert, block.",
+   "screens": [
+    {
+     "type": "finops",
+     "sid": "finops",
+     "anchor": "act7.cost"
+    }
+   ],
+   "notes": {
+    "business": "One view of spend with a forecast, budgets that track, alert or block, and the value next to it.",
+    "tech": "Spend across agents, models and tools, cost by agent, and budgets per agent, project or hosted agent session that track, alert through Event Grid or block until the reset. Azure AI Gateway: spend across providers, budgets that stop requests."
+   },
+   "talk": {
+    "full": "Finally, let's look at how finance and leadership keep every token accounted for. Cost in Microsoft Foundry brings agent, model and tool spend into one view with a month-end forecast, showing {agentShort} already down from {baselineCost} to {candidateCost} per decision after optimization. Any agent, project or hosted session can carry its own budget: start in track mode to observe, trigger an alert to the owner's Teams channel at eighty percent, or hard-block new requests at the cap until reset. Click Business Analytics to see how Agent 365 puts spend right beside business value like hours assisted, success rate and satisfaction, and click Azure AI Gateway for multi-provider spend and hard limits by team, app and agent. These figures are illustrative, and gateway totals are estimates rather than invoices, keeping focus where it belongs: a stronger cost per business outcome at equal or higher quality.",
+    "business": "This turns AI spend into a clear, governed operating line rather than a surprise cloud bill. {SP} gets one forecast across agents, budgets that track, alert or block cleanly, and Agent 365 Business Analytics pairing spend directly with hours assisted, success rate and user satisfaction, plus multi-provider budget visibility through Azure AI Gateway.",
+    "exec": "Leadership gets full clarity on both spend and return: one forecasted view across every agent, budgets that alert at eighty percent or block at the limit, and business value like hours assisted and satisfaction right next to the bill, with {agentShort} down to {candidateCost} per decision.",
+    "tech": "Cost in Microsoft Foundry rolls up spend across models, tools and agents with month-end forecasting and per-agent attribution. Cost controls attach dollar or token budgets at the project, agent, hosted session or deployment level, supporting observe-only tracking, Event Grid alerts routed to Teams at thresholds like eighty percent, and hard blocking until reset. Across model providers, Azure AI Gateway attributes tokens and estimated cost by validated identity claims and enforces hard budgets with remaining quota returned on every response."
+   },
+   "points": [
+    "One view of spend across agents, models and tools, with a month end forecast",
+    "Budget any agent, project or session: track, alert at 80 percent, block at the limit",
+    "Leaders see value next to spend: hours assisted, success rate, satisfaction"
+   ],
+   "ask": "Which agent, project or session would you budget first, and who should get the alert?",
+   "notice": "Budgets track, alert or block. Click Business Analytics for value, Azure AI Gateway for spend across providers."
+  },
+  {
+   "id": "friday",
+   "act": 8,
+   "view": "friday",
+   "labels": [
+    "stations",
+    "token"
+   ],
+   "dur": 16,
+   "lead": "person",
+   "cast": [
+    "person",
+    "builder",
+    "data",
+    "security",
+    "quality",
+    "sponsor"
+   ],
+   "castLabels": [
+    "person"
+   ],
+   "people": {
+    "person": "desk"
+   },
+   "world": {
+    "token": 0
+   },
+   "eyebrow": "Friday · The outcome",
+   "title": "{heroLabel}: {heroBefore} to {heroAfter}",
+   "body": "{fridayLine} Five questions decide production. You saw each one answered, on data that never moved.",
+   "screens": [
+    {
+     "type": "outcome",
+     "sid": "outcome",
+     "anchor": "hub.center"
+    }
+   ],
+   "talk": {
+    "full": "Now fast forward to Friday afternoon and look at what actually changed for {customer}. {fridayLine} Think back to those five questions we put on screen at the start: does it only see what {P} may see, is personal data protected on every call, can it be tricked, are its answers proven right, and once it is live, who is in charge? You just saw every single one answered with real controls, on data that never moved."
+   },
+   "points": [
+    "{heroLabel}: {heroBefore} to {heroAfter}",
+    "Five questions answered",
+    "On data that never moved"
+   ],
+   "ask": "Which of the five do you doubt most?",
+   "notice": "{heroLabel}: {heroBefore} to {heroAfter}, with all five questions answered."
+  },
+  {
+   "id": "horizon",
+   "act": 8,
+   "view": "horizon",
+   "labels": [
+    "stations"
+   ],
+   "dur": 16,
+   "cast": [
+    "person",
+    "builder",
+    "data",
+    "security",
+    "quality",
+    "sponsor"
+   ],
+   "castLabels": [],
+   "world": {
+    "token": 0
+   },
+   "eyebrow": "Close · Autopilots",
+   "title": "Agents are joining the team. Govern them like people, from day one.",
+   "body": "Autopilots work as named members of the organization: their own identity and account, a manager who answers for them, and only the access people give them. Use Microsoft's Autopilot for each person, or build your own in Microsoft Foundry and hire it across the organization.",
+   "talk": {
+    "full": "Before we wrap up, it is worth looking just one step ahead at where this foundation takes you next. Agents are moving from assistants you prompt into autopilots that actively join the team. While capabilities describe what an autopilot can do, identity is what truly establishes it: its own account, a real manager who answers for its work, and only the access its team grants. Microsoft's Autopilot works alongside each employee on recurring threads and follow-ups, checking in before consequential actions, while Microsoft Foundry lets {customerShort} build custom blueprints that teams hire across the company. Either way, every guardrail, identity check and off switch you saw today is inherited automatically, which is how your hundredth agent stays just as governed as your first.",
+    "security": "From a security standpoint, onboarding an autopilot works just like onboarding a new team member. It is hired from an IT-approved blueprint, signs in under its own identity so audit logs never blame a borrowed human login, receives least-privilege access under a named manager, and inherits every guardrail and kill switch you already established from day one."
+   },
+   "points": [
+    "Capabilities describe an autopilot. Identity establishes it.",
+    "Use Microsoft's Autopilot, or build your own in Foundry",
+    "Inherited controls are what scale"
+   ],
+   "ask": "Which shared, continuous work would you hand to your first autopilot?"
+  },
+  {
+   "id": "autopilot",
+   "act": 8,
+   "view": "autopilot",
+   "labels": [
+    "autopilot"
+   ],
+   "dur": 18,
+   "lead": "sponsor",
+   "cast": [
+    "person",
+    "builder",
+    "data",
+    "security",
+    "quality",
+    "sponsor"
+   ],
+   "castLabels": [],
+   "world": {
+    "token": 0,
+    "autopilot": true,
+    "flow": "autopilot"
+   },
+   "eyebrow": "Close · Hire an autopilot",
+   "title": "You don't build an autopilot. You build a blueprint.",
+   "body": "{customerShort} builds one blueprint for the {agentShort} job, IT approves it once, and each team hires its own copy, with its own account, manager and access. Anyone close to the work can stop a copy. One block on the blueprint stops them all.",
+   "line": "Build it once. Hire it across the organization.",
+   "screens": [
+    {
+     "type": "autopilot",
+     "sid": "autopilot",
+     "anchor": "hub.autopilot"
+    }
+   ],
+   "notes": {
+    "business": "Plan hires like headcount: every copy has a manager who answers for it, and only the access its team gives it.",
+    "security": "Every copy signs in as itself. Anyone close to the work can stop it; only IT can restart it.",
+    "tech": "The blueprint is a Foundry hosted agent. Each hire gets a Microsoft Entra agent identity and an agent user account."
+   },
+   "talk": {
+    "full": "Look at how cleanly this scales in practice: you don't build separate autopilots for every department; you build one blueprint. {B}'s team creates one blueprint for the {agentShort} role in Microsoft Foundry defining its skills and platforms, without granting access to any team's data. IT approves that blueprint once, and then each business group hires its own dedicated instance with its own identity, account, manager and scoped permissions: {P} manages the team's copy, {SP} the enterprise one, and {Q} a personal one. Notice the comparison at the top: an assistant borrowing Anna's login in group chat risks leaking files Ben shouldn't see and blames Anna in the log, whereas an autopilot signs in as itself with clear attribution. Anyone close to the work can stop a copy while only IT restarts it, and clicking Block the blueprint halts every hired copy instantly.",
+    "business": "Think of an autopilot less like a software rollout and more like hiring a teammate. {customerShort} approves one blueprint for the {agentShort} role, and each team hires its own instance with a named manager: {P} for operations, {SP} for the broader organization, {Q} for quality review. Each copy only receives the access its own team grants, anyone close to the work can pause it, and one block on the blueprint stops every copy at once.",
+    "security": "For security, separating blueprint approval from team-level hiring is huge. A blueprint defines capability, never data access. IT reviews and approves it once; every hired copy authenticates with its own Entra identity and account under least privilege and a named manager. Anyone close to the work can pause a single instance while only IT can re-enable it, and because every instance chains back to the blueprint, blocking the blueprint stops every copy immediately.",
+    "tech": "Under the hood, {B}'s team publishes a Foundry hosted agent as an autopilot blueprint declaring its skills, tools, platform requirements and maximum grantable scope, which a tenant admin approves once. Each hired instance provisions a dedicated Microsoft Entra agent identity and agent user account with its own mailbox, calendar, OneDrive, Teams presence, manager and audit log. Teams grant data access through normal resource membership; updating the blueprint updates every hire, blocking it halts every instance, and all hires appear automatically in Agent 365."
+   },
+   "points": [
+    "A blueprint never grants a team's data",
+    "Each hire gets its own identity, account and manager",
+    "One block stops every copy"
+   ],
+   "ask": "Who would approve the blueprint, and who would manage the first hire?",
+   "notice": "Each hire has its own ID, account and manager. Click Block the blueprint: every copy stops."
+  },
+  {
+   "id": "finale",
+   "act": 8,
+   "kind": "finale",
+   "view": "high",
+   "labels": [],
+   "dur": 16,
+   "world": {
+    "token": 0
+   },
+   "eyebrow": "Close",
+   "title": "One platform to build, govern, optimize and operate trusted agents, wherever your data lives and wherever your agents run.",
+   "talk": {
+    "full": "So stepping back, here is the full picture for {customer}: one platform to build, govern, optimize and operate trusted agents, wherever your data lives and wherever your agents run. Build in GitHub, run and optimize in Microsoft Foundry, ground everything in Microsoft IQ and your own {customerShort} IQ business plugins, govern at scale with Agent 365, and protect end to end with Microsoft Security. Every team keeps owning the layer it already knows best, and the platform weaves them together. A practical next step is simple: spend two hours aligning on the one question you want proven first, build and verify one trusted agent on your own data, and then scale with confidence."
+   },
+   "points": [
+    "One platform to build, govern, optimize and operate trusted agents, wherever your data lives and wherever your agents run",
+    "Build in GitHub. Run and optimize in Foundry. Reach people wherever work happens",
+    "Align in two hours, prove one agent, then scale"
+   ],
+   "ask": "Which decision should we prove first, and who owns it?"
+  }
+ ],
+ "meta": {
+  "heroTitle": "Agents are only as valuable as they are trusted.",
+  "heroSub": "Follow {P}'s decision through seven acts, and meet the team that makes {agentShort} trustworthy.",
+  "finTitle": "One platform to build, govern, optimize and operate trusted agents, wherever your data lives and wherever your agents run.",
+  "finSub": "Build agents with your tools. Trusted to perform. Governed in the enterprise.",
+  "finCta": "Align in two hours. Prove one agent. Then scale.",
+  "finStack": "Built on Microsoft Foundry. Grounded in Microsoft IQ. Governed with Agent 365. Protected by Microsoft Security.",
+  "finFlow": "Build in GitHub. Run and optimize in Foundry. Reach people wherever work happens.",
+  "pillars": [
+   {
+    "label": "Build",
+    "sub": "Any framework and model, {customerShort} IQ context, proven before it ships",
+    "icon": "foundry"
+   },
+   {
+    "label": "Govern",
+    "sub": "Guards on every call and a signed profile",
+    "icon": "guardrail"
+   },
+   {
+    "label": "Optimize",
+    "sub": "Better versions, only with approval",
+    "icon": "top_speed"
+   },
+   {
+    "label": "Operate",
+    "sub": "One list, one off switch, every token",
+    "icon": "agent365"
+   }
+  ],
+  "footer": "Simulation. Fictional people and sample data. No live systems are connected.",
+  "credit": {
+   "text": "Built by Microsoft's AI & Data Global Blackbelt team using the Microsoft IQs",
+   "subject": "Feedback on the Trusted Agents 3D Experience",
+   "title": "Share feedback on this experience: opens an email draft"
+  },
+  "creditOwner": {
+   "to": "johanson.s@microsoft.com",
+   "name": "Johanson"
+  },
+  "pitch": [
+   "Microsoft Foundry is one platform to build, govern, optimize and operate trusted agents at enterprise scale, wherever your data lives and wherever your agents run.",
+   "Agents are only as valuable as they are trusted.",
+   "Draw the trust boundary at the enterprise layer, where identity already lives.",
+   "Your data stays where it lives. Your models already run the business.",
+   "Bring your enterprise context. Package it as a business plugin. Make it yours.",
+   "Connect once in the Foundry Toolbox. Every new agent starts governed.",
+   "A system prompt is a suggestion. A guardrail is enforcement.",
+   "{fdLine}",
+   "Trust isn't a launch. It's a loop.",
+   "Align in two hours. Prove one agent. Then scale."
+  ]
+ },
+ "fiveQuestions": [
+  {
+   "q": "Does it see only what the person asking may see?",
+   "act": [
+    1,
+    2
+   ]
+  },
+  {
+   "q": "Are personal details protected every time it looks something up?",
+   "act": [
+    2,
+    4
+   ]
+  },
+  {
+   "q": "Can it be tricked into leaking data or doing harm?",
+   "act": [
+    4
+   ]
+  },
+  {
+   "q": "Are its answers right, and do they stay right?",
+   "act": [
+    3,
+    6
+   ]
+  },
+  {
+   "q": "Once it's live, who is in charge of it?",
+   "act": [
+    7
+   ]
+  }
+ ],
+ "guards": [
+  {
+   "icon": "fingerprint",
+   "label": "Check who is asking",
+   "plain": "The agent's own ID and the person it acts for, on every call, so each system shows only what that person may see."
+  },
+  {
+   "icon": "search",
+   "label": "Check the request",
+   "plain": "Nothing outside its job, and no personal details sent where they don't belong."
+  },
+  {
+   "icon": "shield_error",
+   "label": "Check what comes back",
+   "plain": "Personal details and hidden instructions are stopped before the agent reads them."
+  },
+  {
+   "icon": "person",
+   "label": "A person approves",
+   "plain": "Anything that changes a record waits for a named person to approve that exact change."
+  }
+ ],
+ "evaluators": [
+  "Your rubric",
+  "Did the job",
+  "Right systems, right details",
+  "Sticks to the sources",
+  "Safe"
+ ],
+ "trustGapSources": [
+  {
+   "title": "McKinsey, The state of AI in 2025: Agents, innovation, and transformation (Nov 2025)",
+   "url": "https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai"
+  },
+  {
+   "title": "Gartner, 25 Jun 2025: over 40% of agentic AI projects will be canceled by the end of 2027",
+   "url": "https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027"
+  }
+ ]
+}

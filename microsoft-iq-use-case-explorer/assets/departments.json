@@ -1,0 +1,74 @@
+{
+ "kind": "microsoft-iq-department-taxonomy",
+ "note": "Starter rooms for the use case explorer. A start, not an answer: keep only the departments the company's public research supports, rename them to the company's own words, and cite every focus area. explorer.py new --industry <key> prints the suggested rooms.",
+ "floors": [
+  {"id": "customer", "name": "Customer-facing", "summary": "Where the company meets its customers"},
+  {"id": "operations", "name": "Operations", "summary": "Where the product or service is made and delivered"},
+  {"id": "corporate", "name": "Corporate", "summary": "The functions that run the company"}
+ ],
+ "core": [
+  {"id": "sales", "name": "Sales", "floor": "customer", "icon": "💼", "focus": ["Account planning and briefings", "Opportunity coverage and forecast accuracy", "Pricing and proposal speed", "Partner and channel coverage"], "plugins": ["Account Briefing", "Proposal", "Deal Review"], "iqs": ["work", "fabric", "web"]},
+  {"id": "marketing", "name": "Marketing", "floor": "customer", "icon": "📣", "focus": ["Campaign planning and measurement", "Brand and content governance", "Market and audience insight", "Launch readiness"], "plugins": ["Campaign Brief", "Content Review", "Market Signals"], "iqs": ["work", "fabric", "foundry", "web"]},
+  {"id": "service", "name": "Customer Service", "floor": "customer", "icon": "🎧", "focus": ["First-contact resolution", "Case deflection and self-service", "Knowledge quality", "Complaint handling"], "plugins": ["Case Resolution", "Complaint Handling", "Service Knowledge"], "iqs": ["foundry", "fabric", "work"]},
+  {"id": "operations", "name": "Operations and Supply Chain", "floor": "operations", "icon": "🚚", "focus": ["Demand and supply planning", "Logistics and fulfilment exceptions", "Inventory and working capital", "Resilience to disruption"], "plugins": ["Supply Exception", "Demand Sensing", "Logistics Disruption"], "iqs": ["fabric", "web", "work"]},
+  {"id": "procurement", "name": "Procurement", "floor": "operations", "icon": "🤝", "focus": ["Supplier risk and performance", "Contract compliance", "Spend under management", "Sourcing events"], "plugins": ["Supplier Risk", "Contract Compliance", "Sourcing Event"], "iqs": ["fabric", "foundry", "web", "work"]},
+  {"id": "rnd", "name": "R&D and Product", "floor": "operations", "icon": "🔬", "focus": ["Portfolio and stage-gate decisions", "Requirements and design reviews", "Regulatory and standards readiness", "Voice of the customer"], "plugins": ["Design Review", "Stage Gate", "Standards Watch"], "iqs": ["foundry", "work", "web", "fabric"]},
+  {"id": "finance", "name": "Finance", "floor": "corporate", "icon": "📊", "focus": ["Close and consolidation", "Forecasting and planning", "Working capital", "Controls and audit readiness"], "plugins": ["Close", "Forecast Variance", "Spend Control"], "iqs": ["fabric", "work", "foundry"]},
+  {"id": "hr", "name": "Human Resources", "floor": "corporate", "icon": "🧑‍🤝‍🧑", "focus": ["Talent acquisition", "Onboarding and skills", "Workforce planning", "Policy questions from employees"], "plugins": ["Onboarding", "Policy Answers", "Workforce Plan"], "iqs": ["foundry", "work", "fabric"]},
+  {"id": "it", "name": "IT", "floor": "corporate", "icon": "🖥️", "focus": ["Service desk and requests", "Change and incident management", "Security and compliance posture", "Application portfolio"], "plugins": ["Incident Response", "Change Review", "Service Request"], "iqs": ["work", "foundry", "fabric", "web"]},
+  {"id": "legal", "name": "Legal and Compliance", "floor": "corporate", "icon": "⚖️", "focus": ["Contract review", "Regulatory change", "Policy management", "Investigations and audits"], "plugins": ["Contract Review", "Regulatory Change", "Policy Attestation"], "iqs": ["foundry", "web", "work"]}
+ ],
+ "industries": {
+  "health": {
+   "label": "Health (providers, payers, life sciences, medical technology)",
+   "match": ["health", "hospital", "medical", "pharma", "life science", "payer", "provider", "diagnostic", "device", "nutrition"],
+   "rooms": [
+    {"id": "clinical-ops", "name": "Clinical Operations", "floor": "operations", "icon": "🩺", "focus": ["Trial or care-site operations", "Protocol adherence", "Capacity and scheduling"], "plugins": ["Site Readiness", "Protocol Deviation"], "iqs": ["foundry", "fabric", "work"]},
+    {"id": "care-management", "name": "Care Management", "floor": "customer", "icon": "❤️", "focus": ["Patient follow-up and transitions", "Program enrollment", "Care gaps"], "plugins": ["Care Transition", "Care Gap"], "iqs": ["fabric", "foundry", "work"]},
+    {"id": "revenue-cycle", "name": "Claims and Revenue Cycle", "floor": "operations", "icon": "🧾", "focus": ["Denials and appeals", "Prior authorization", "Coding accuracy"], "plugins": ["Denial Appeal", "Prior Authorization"], "iqs": ["foundry", "fabric", "web"]}
+   ]
+  },
+  "manufacturing": {
+   "label": "Manufacturing",
+   "match": ["manufactur", "industrial", "automotive", "chemical", "aerospace", "machinery"],
+   "rooms": [
+    {"id": "plant-ops", "name": "Plant Operations", "floor": "operations", "icon": "🏭", "focus": ["Downtime and throughput", "Shift handover", "Maintenance planning"], "plugins": ["Shift Handover", "Downtime Response"], "iqs": ["fabric", "work", "foundry"]},
+    {"id": "quality", "name": "Quality", "floor": "operations", "icon": "✅", "focus": ["Nonconformance and CAPA", "Supplier quality", "Audit readiness"], "plugins": ["Nonconformance", "Supplier Quality"], "iqs": ["foundry", "fabric", "web"]},
+    {"id": "field-service", "name": "Field Service", "floor": "customer", "icon": "🛠️", "focus": ["First-time fix", "Parts availability", "Technician knowledge"], "plugins": ["Service Visit", "Parts Readiness"], "iqs": ["foundry", "fabric", "work", "web"]}
+   ]
+  },
+  "retail": {
+   "label": "Retail and consumer goods",
+   "match": ["retail", "consumer", "grocery", "apparel", "e-commerce", "restaurant"],
+   "rooms": [
+    {"id": "merchandising", "name": "Merchandising", "floor": "customer", "icon": "🛍️", "focus": ["Assortment and range reviews", "Promotions", "Pricing moves in the market"], "plugins": ["Range Review", "Promotion Plan"], "iqs": ["fabric", "web", "work"]},
+    {"id": "store-ops", "name": "Store Operations", "floor": "operations", "icon": "🏬", "focus": ["Store execution", "Staffing", "Shrink and safety"], "plugins": ["Store Walk", "Weather Readiness"], "iqs": ["fabric", "web", "foundry", "work"]}
+   ]
+  },
+  "financial-services": {
+   "label": "Financial services",
+   "match": ["bank", "insur", "capital", "asset management", "wealth", "financial"],
+   "rooms": [
+    {"id": "risk", "name": "Risk", "floor": "corporate", "icon": "🛡️", "focus": ["Credit and operational risk", "Regulatory reporting", "Model and control reviews"], "plugins": ["Risk Review", "Regulatory Change"], "iqs": ["fabric", "foundry", "web"]},
+    {"id": "underwriting", "name": "Underwriting", "floor": "operations", "icon": "📑", "focus": ["Submission intake", "Appetite and guidelines", "Portfolio exposure"], "plugins": ["Submission Triage", "Exposure Check"], "iqs": ["foundry", "fabric", "web", "work"]},
+    {"id": "advisory", "name": "Advisory", "floor": "customer", "icon": "🧭", "focus": ["Client reviews", "Suitability and disclosures", "Next best conversation"], "plugins": ["Client Review", "Suitability Check"], "iqs": ["work", "fabric", "foundry", "web"]}
+   ]
+  },
+  "energy": {
+   "label": "Energy and utilities",
+   "match": ["energy", "utility", "utilities", "oil", "gas", "power", "renewable", "mining"],
+   "rooms": [
+    {"id": "asset-ops", "name": "Asset Operations", "floor": "operations", "icon": "⚡", "focus": ["Asset health and maintenance", "Outage response", "Grid or site reliability"], "plugins": ["Outage Response", "Asset Health"], "iqs": ["fabric", "web", "work", "foundry"]},
+    {"id": "hse", "name": "Health, Safety and Environment", "floor": "operations", "icon": "🦺", "focus": ["Incident reporting and learning", "Permits and procedures", "Emissions reporting"], "plugins": ["Incident Learning", "Permit to Work"], "iqs": ["foundry", "fabric", "web"]}
+   ]
+  },
+  "public-sector": {
+   "label": "Public sector",
+   "match": ["government", "public sector", "agency", "ministry", "municipal", "city of", "state of", "department of"],
+   "rooms": [
+    {"id": "case-management", "name": "Case Management", "floor": "operations", "icon": "🗂️", "focus": ["Case backlog", "Eligibility and policy rules", "Inter-agency handoffs"], "plugins": ["Case Review", "Eligibility Check"], "iqs": ["foundry", "fabric", "work"]},
+    {"id": "citizen-services", "name": "Citizen Services", "floor": "customer", "icon": "🏛️", "focus": ["Service requests", "Information in plain language", "Events and emergencies"], "plugins": ["Service Request", "Emergency Information"], "iqs": ["foundry", "web", "fabric"]}
+   ]
+  }
+ }
+}

@@ -1,0 +1,466 @@
+{
+  "data": {
+    "databricks": {
+      "option": "Azure Databricks is the main lakehouse",
+      "tile": [
+        "Azure Databricks",
+        "Your lakehouse and Unity Catalog"
+      ],
+      "narrative": "dbx",
+      "lead": "Databricks led",
+      "slides": "25 to 28, 38, 48",
+      "headline": "Keep your lakehouse. Bring your business context to every agent.",
+      "say": "Your lakehouse stays right where it is. Unity Catalog stays the authority for your tables, Databricks data agents join your shared Toolbox as governed tools, and your certified semantic models carry the business meaning into every agent through Microsoft IQ.",
+      "path": [
+        [
+          "Meaning",
+          "Certified semantic models and Fabric IQ carry the business definitions your leaders already trust."
+        ],
+        [
+          "Reach",
+          "Agents query Unity Catalog tables in place as each person, or read mirrored catalogs in OneLake with zero second copies."
+        ],
+        [
+          "One governed context",
+          "Package your context once as your organization IQ Business Plugin and reuse it through your Toolbox across every agent."
+        ]
+      ],
+      "internal": "Lead with partnership: Azure Databricks is a first party Azure service. Never position against the lakehouse. Unity Catalog stays the authority; Genie spaces and Databricks data agents wrap as governed tools through Foundry Toolbox and Azure AI Gateway. Note Ignite Nov 2026: Databricks native storage in OneLake is Mixed (Fabric GA, Databricks Preview), and Mirrored Azure Databricks catalog is GA.",
+      "confirm": [
+        "Is Unity Catalog enabled on the workspaces the use case needs?",
+        "Are Databricks groups synced from Microsoft Entra ID?",
+        "Which gold tables back your certified Power BI semantic models?"
+      ],
+      "deck": "Unity Catalog stays the authority for your data. Agents reach it in place as each user, grounded in your certified business meaning.",
+      "see": "Unity Catalog data in OneLake, {model} inside {orgIq} as a Business Plugin, and cited policy answers through {toolbox}."
+    },
+    "fabric": {
+      "option": "Microsoft Fabric and OneLake lead",
+      "tile": [
+        "Microsoft Fabric",
+        "Your gold data in OneLake"
+      ],
+      "narrative": "fab",
+      "lead": "Fabric led",
+      "slides": "156 to 161, 54, 55",
+      "headline": "Your gold is already in OneLake. Turn it into enterprise context for every agent.",
+      "say": "Because your gold data already lives in OneLake, you have a head start. Security is defined once, every engine reads the same copy, and Fabric IQ turns your semantic models into reusable business context every agent shares.",
+      "path": [
+        [
+          "Meaning",
+          "Certified semantic models on your OneLake gold carry the business definitions."
+        ],
+        [
+          "Enterprise context",
+          "Fabric IQ, Foundry IQ, Work IQ and Web IQ come together as your organization IQ Business Plugin."
+        ],
+        [
+          "One governed copy",
+          "OneLake security set once; every engine and every agent reads the same copy through your Toolbox."
+        ]
+      ],
+      "internal": "Switch the viewer to Fabric led (Narrative toggle) so the twelve twin slides swap in. Fabric data agents wrap as governed tools in Foundry Toolbox; say Preview out loud for the Fabric IQ ontology and Fabric IQ tool, and Frontier (Preview) for Business Plugins. Power BI answers in Microsoft 365 Copilot are GA.",
+      "confirm": [
+        "Which Fabric capacity and workspaces hold the gold data?",
+        "Is OneLake security in use today?",
+        "Which semantic models are certified?"
+      ],
+      "deck": "One copy in OneLake, security defined once, and every engine and agent sharing the same business meaning.",
+      "see": "Your data in OneLake, {model} inside {orgIq} as a Business Plugin, and cited answers through {toolbox}."
+    },
+    "snowflake": {
+      "option": "Snowflake holds the gold data",
+      "tile": [
+        "Snowflake",
+        "Your gold data and warehouse"
+      ],
+      "narrative": "dual",
+      "lead": "Fabric led",
+      "slides": "49, 76",
+      "headline": "Keep your gold in Snowflake. Bring trusted enterprise context to every agent.",
+      "say": "Your gold data stays right where it is in Snowflake. You mirror only what agents and reports need into OneLake without building pipelines, and Snowflake's own data agents become governed tools inside your shared Toolbox.",
+      "path": [
+        [
+          "Meaning",
+          "Power BI semantic models and Fabric IQ carry the business definitions leaders trust."
+        ],
+        [
+          "Reach",
+          "Mirror the tables agents need into OneLake, with no pipelines to build or maintain."
+        ],
+        [
+          "One governed context",
+          "OneLake security and your shared Toolbox give every agent the same rules and business meaning."
+        ]
+      ],
+      "internal": "Never compare platforms. Mirroring into OneLake is GA with some sources in Preview: check Snowflake and any Iceberg shortcut status before you show it. Cortex Agents and the Snowflake managed MCP server become governed tools through Foundry Toolbox and Azure AI Gateway (internal names only, never on a customer slide).",
+      "confirm": [
+        "Which Snowflake databases hold the data the use case needs?",
+        "How do Snowflake roles map to Microsoft Entra ID groups?",
+        "Is any data restricted to Snowflake by policy?"
+      ],
+      "deck": "Your gold stays in Snowflake. Mirror what agents need into OneLake and reach Snowflake's agents as governed tools.",
+      "see": "Snowflake tables mirrored into OneLake, {model} inside {orgIq}, and cited answers through {toolbox}."
+    },
+    "multicloud": {
+      "option": "Data spread across several clouds",
+      "tile": [
+        "Data on several clouds",
+        "Object stores and databases"
+      ],
+      "narrative": "dual",
+      "lead": "Fabric led",
+      "slides": "51, 52, 56",
+      "headline": "Data on every cloud. One enterprise context and one trust boundary.",
+      "say": "Your data does not need to move to another cloud. We shortcut or mirror source by source, check the status of each connector up front, and apply one identity and one set of business definitions across every engine.",
+      "path": [
+        [
+          "Meaning",
+          "Certified semantic models and Fabric IQ unify business definitions across every cloud."
+        ],
+        [
+          "Reach",
+          "OneLake shortcuts to object stores and mirroring for databases keep data where it lives."
+        ],
+        [
+          "One governed context",
+          "One Entra identity, one organization IQ Business Plugin and one Toolbox across every source."
+        ]
+      ],
+      "internal": "Check the GA or Preview status of each shortcut (Azure, AWS S3, GCS, Iceberg) and mirroring source before the workshop; say it out loud. Lead with identity and enterprise context across clouds, never migration.",
+      "confirm": [
+        "Which clouds and stores hold the data the use case needs?",
+        "Which sources must never leave their cloud or region?"
+      ],
+      "deck": "Data stays on each cloud. Shortcut or mirror source by source, with one identity and one business context.",
+      "see": "Sources shortcut or mirrored into OneLake, {model} inside {orgIq}, and cited answers through {toolbox}."
+    },
+    "operational": {
+      "option": "Operational databases and ERP lead (SQL, Oracle, SAP)",
+      "tile": [
+        "Systems of record",
+        "Operational databases and ERP"
+      ],
+      "narrative": "new",
+      "lead": "Databricks led",
+      "slides": "50, 55",
+      "headline": "Your systems of record stay the source. Agents act only through governed tools.",
+      "say": "Your operational systems and ERP stay the single source of truth. Agents read through governed Toolbox connections as each user, reason over your shared business meaning, and wait for a person to approve before changing a record.",
+      "path": [
+        [
+          "Meaning",
+          "Certified semantic models and Fabric IQ carry consistent business definitions."
+        ],
+        [
+          "Reach",
+          "Mirror operational databases into OneLake where supported, and expose write actions as governed tools."
+        ],
+        [
+          "One governed context",
+          "One shared Toolbox eliminates point to point wiring and enforces approvals on every write."
+        ]
+      ],
+      "internal": "Mirroring status differs by source (SQL, Oracle, SAP): check each one and say it out loud. Write actions go through approved MCP or OpenAPI tools in Foundry Toolbox with Agent controls policy hooks (Preview) and human approvals (GA) in Act 4.",
+      "confirm": [
+        "Which systems of record does the use case read, and which does it write to?",
+        "How are those systems exposed today (APIs, databases, files)?"
+      ],
+      "deck": "Systems of record stay the source. Agents read through governed tools and wait for a person before acting.",
+      "see": "Systems of record reached through {toolbox}, {model} inside {orgIq}, and cited policy answers."
+    },
+    "unknown": {
+      "option": "Not sure yet",
+      "tile": [
+        "Your data platforms",
+        "To confirm in the intake"
+      ],
+      "narrative": "new",
+      "lead": "Databricks led",
+      "slides": "24 to 28",
+      "headline": "Your data stays where it lives. Bring enterprise context to every agent.",
+      "say": "Your data stays where it lives today. We connect each source once through a governed Toolbox, ground agents in your agreed business definitions, and pass each person's identity on every call.",
+      "path": [
+        [
+          "Meaning",
+          "Semantic models and Microsoft IQ carry the business definitions every agent shares."
+        ],
+        [
+          "Reach",
+          "Agents reach each source in place as each user through the Foundry Toolbox."
+        ],
+        [
+          "One governed context",
+          "Package context once as a reusable Business Plugin and expose systems once through your Toolbox."
+        ]
+      ],
+      "internal": "Ask intake C1 to C3 before you choose the narrative. Until then run the default (Databricks led) and keep the data path generic.",
+      "confirm": [
+        "Which data platform is primary?",
+        "Where do the key business definitions live?"
+      ],
+      "deck": "Your data stays where it lives. Agents reach it as each user through the Foundry Toolbox.",
+      "see": "Your data reached where it lives, {model} inside {orgIq}, and cited answers through {toolbox}."
+    }
+  },
+  "powerbi": {
+    "standard": {
+      "option": "Power BI is the standard; certified models run the business",
+      "tile": [
+        "Power BI",
+        "Certified models run the business"
+      ],
+      "slides": "26, 29, 30",
+      "say": "Your certified Power BI models already define how the business measures performance. Fabric IQ brings those exact measures, relationships and row level rules straight into Microsoft 365 Copilot and every Foundry agent so nobody redefines KPIs in prompts.",
+      "internal": "Position certified semantic models as the business brain behind their <Customer> IQ Business Plugin. Power BI answers in Microsoft 365 Copilot are GA; say Preview out loud for the Fabric IQ ontology and Fabric IQ tool.",
+      "confirm": [
+        "Which certified models does the use case need?",
+        "Is row level security configured on them today?"
+      ],
+      "deck": "Your certified Power BI models already run the business. Every agent reuses the exact same measures and security."
+    },
+    "some": {
+      "option": "Power BI in some teams",
+      "tile": [
+        "Power BI",
+        "Used by some teams"
+      ],
+      "slides": "26, 29",
+      "say": "Start with the one or two semantic models your leaders already trust. Certifying those models gives every agent and report the same numbers from day one.",
+      "internal": "Identify the one or two models the use case needs and plan certification. Do not turn the workshop into a BI migration.",
+      "confirm": [
+        "Which models does the use case need, and who owns them?"
+      ],
+      "deck": "Start from the models people already trust so every agent shares one set of business definitions."
+    },
+    "none": {
+      "option": "Another BI tool or no shared semantic layer",
+      "tile": [
+        "Your reporting",
+        "Business definitions to align"
+      ],
+      "slides": "29",
+      "say": "Every agent needs shared business definitions rather than prompts that guess what a metric means. We define those entities and measures once in one governed semantic layer.",
+      "internal": "Do not lead with replacing their BI tool. Anchor on why a shared semantic layer prevents conflicting agent answers, and propose a semantic model only where it serves the use case.",
+      "confirm": [
+        "Where do the key business definitions and KPIs live today?"
+      ],
+      "deck": "Business definitions live in one governed semantic layer that every agent shares."
+    },
+    "unknown": {
+      "option": "Not sure yet",
+      "tile": [
+        "Your reporting",
+        "To confirm in the intake"
+      ],
+      "slides": "26",
+      "say": "Whether someone asks a dashboard or an agent, the business metric should mean the exact same thing every time.",
+      "internal": "Ask intake C2 and C3 before Day 1.",
+      "confirm": [
+        "How widely is Power BI used, and which models are certified?"
+      ],
+      "deck": "Every metric should mean the same thing to every agent and every report."
+    }
+  },
+  "agents": {
+    "copilot-studio": {
+      "option": "Copilot Studio",
+      "tile": [
+        "Copilot Studio",
+        "Agents your makers build"
+      ],
+      "say": "Makers keep building fast in Copilot Studio while developers build in code on Foundry, and both land inside the same governed estate and reuse the same Toolbox.",
+      "internal": "Show the two doors in Act 1. Foundry IQ in Copilot Studio is GA; Copilot Studio calling Foundry agents is Preview: say both clearly.",
+      "slides": "16, 21"
+    },
+    "m365": {
+      "option": "Microsoft 365 Copilot",
+      "tile": [
+        "Microsoft 365 Copilot",
+        "Where your people work"
+      ],
+      "say": "People should not have to learn another portal to use an agent. We publish trusted agents once so they show up right inside Microsoft 365 Copilot and Teams.",
+      "internal": "Act 5 publishes the use case agent to Microsoft 365 Copilot and Teams (GA), with Microsoft IQ Business Plugins (Frontier/Preview) bringing reusable enterprise context across surfaces.",
+      "slides": "83"
+    },
+    "crm": {
+      "option": "Agents in the CRM",
+      "tile": [
+        "CRM agents",
+        "Agents inside your CRM"
+      ],
+      "say": "Keep the agents inside your CRM doing what they do best. Call them as governed tools through your Toolbox, and bring them into one enterprise registry so security sees every agent in one place.",
+      "internal": "Never name the CRM vendor's agent product on a customer slide and never compare. Call them over A2A or MCP through Foundry Toolbox and Azure AI Gateway, and register them in Agent 365 (Act 7).",
+      "slides": "100 to 103"
+    },
+    "itsm": {
+      "option": "Agents in the service desk",
+      "tile": [
+        "Service desk agents",
+        "Agents inside your service desk"
+      ],
+      "say": "Your service desk agents keep running their workflows while joining the same registry, with clear owners, spending visibility and run time protection.",
+      "internal": "Govern, never compare. Show them as governed tools in the Toolbox and tracked in Agent 365 (Act 7).",
+      "slides": "100 to 103"
+    },
+    "erp": {
+      "option": "Agents in the ERP",
+      "tile": [
+        "ERP agents",
+        "Agents inside your ERP"
+      ],
+      "say": "ERP agents stay connected to your system of record through approved tools, with policy controls and human approval standing in front of every consequential write.",
+      "internal": "Govern, never compare. Highlight Agent controls (Preview) and approvals on write actions (GA) in Act 4.",
+      "slides": "79, 100 to 103"
+    },
+    "other-cloud": {
+      "option": "Agents on another cloud",
+      "tile": [
+        "Agents on other clouds",
+        "Built on other cloud AI services"
+      ],
+      "say": "Agents built on other clouds do not need to be rewritten. Route their model and tool traffic through Azure AI Gateway and track them in the same enterprise registry.",
+      "internal": "Azure AI Gateway (GA) governs model aliases and MCP tool calls across clouds; A2A calls external agents as governed tools. Never compare clouds.",
+      "slides": "21, 100 to 103"
+    },
+    "oss": {
+      "option": "Open source frameworks in code",
+      "tile": [
+        "Agents in code",
+        "Built with open source frameworks"
+      ],
+      "say": "Your engineers keep their preferred frameworks, whether Microsoft Agent Framework, LangGraph, CrewAI or custom Python and .NET. Run them as Foundry hosted agents and they inherit identity, guardrails, Insights and evaluations automatically.",
+      "internal": "Foundry hosted agents (GA) run any framework in a per session isolated sandbox; Insights for LangGraph, LangChain and CrewAI is GA (Nov 2026); Microsoft Agent Framework 1.0 is GA.",
+      "slides": "17 to 19"
+    }
+  },
+  "github": {
+    "ghe-copilot": {
+      "option": "GitHub with GitHub Copilot",
+      "tile": [
+        "GitHub and GitHub Copilot",
+        "Where your code lives"
+      ],
+      "slides": "134 to 140, 67",
+      "say": "Teams build agent instructions, skills and Business Plugins right in GitHub and run them in Foundry. No passing rubric, no merge, and deployments run without stored secrets.",
+      "internal": "Use the Build in GitHub slides (134 to 140). Quality rubric evaluators and evaluations are GA; safety and task rubric evaluators and GitHub Actions evaluation triggers are Preview: say it clearly.",
+      "seeBuild": "Its instructions, skill files and Business Plugin config in GitHub, two hosted versions, Entra Agent ID and live traces.",
+      "seeQuality": "Two versions compared on your golden requests, with your business rubric enforced as a required check in GitHub."
+    },
+    "github": {
+      "option": "GitHub without GitHub Copilot",
+      "tile": [
+        "GitHub",
+        "Where your code lives"
+      ],
+      "slides": "134 to 140, 67",
+      "say": "Your teams treat agents like production software in GitHub: versioned instructions and skills, an automated rubric check on every pull request, and secretless deploys to Foundry.",
+      "internal": "GitHub Copilot is a natural opening: show agent mode helping authors iterate on skills and tests (slides 134 to 140).",
+      "seeBuild": "Its instructions and skill files in GitHub, two hosted versions, Entra Agent ID and live traces.",
+      "seeQuality": "Two versions compared on your golden requests, with your business rubric enforced as a required check in GitHub."
+    },
+    "ado": {
+      "option": "Azure DevOps",
+      "tile": [
+        "Azure DevOps",
+        "Where your code ships"
+      ],
+      "slides": "67, 93",
+      "say": "You do not have to switch pipelines. The exact same rubric release gate and versioned agent layout run inside the Azure DevOps pipelines you already use.",
+      "internal": "Keep the contract, not the tool: Foundry evaluations in Azure Pipelines (Preview) enforce the same quality bar.",
+      "seeBuild": "Its instructions and skill files in Azure DevOps, two hosted versions, Entra Agent ID and traces.",
+      "seeQuality": "Two versions compared on your golden requests, with your business rubric running as a release gate in Azure DevOps."
+    },
+    "other": {
+      "option": "Another pipeline",
+      "tile": [
+        "Your pipeline",
+        "Where your code ships"
+      ],
+      "slides": "67, 93",
+      "say": "Whatever pipeline you ship software through today, the same evaluation gate and one step rollback protect every agent release.",
+      "internal": "Same contract in any CI/CD pipeline using Foundry CLI (azd ai, GA). Do not compare pipeline tools.",
+      "seeBuild": "Its instructions and skill files, two hosted versions, Entra Agent ID and live traces.",
+      "seeQuality": "Two versions compared on your golden requests, with your business rubric running as a release gate in your pipeline."
+    },
+    "unknown": {
+      "option": "Not sure yet",
+      "tile": [
+        "Your pipeline",
+        "To confirm in the intake"
+      ],
+      "slides": "67",
+      "say": "Every agent ships like software through an automated quality gate, with a clean one step rollback ready.",
+      "internal": "Ask intake D2 before Day 1.",
+      "seeBuild": "Its instructions and skill files, two hosted versions, Entra Agent ID and live traces.",
+      "seeQuality": "Two versions compared on your golden requests, a business rubric drafted from your policies, and a red team run."
+    }
+  },
+  "iqAndToolbox": {
+    "headline": "Bring your Enterprise Context and make it yours, then wire every system once.",
+    "say": "Microsoft IQ brings together Work IQ, Fabric IQ, Foundry IQ and Web IQ into your own reusable enterprise context, packaged as a Business Plugin. Expose it alongside your enterprise systems through one shared Toolbox so you eliminate N×M rewiring across every agent and every tool.",
+    "internal": "Frame Act 2 around two memorable ideas: (1) Microsoft IQ becomes <Customer> IQ packaged as a reusable Business Plugin (Frontier/Preview) so Microsoft 365 Copilot, Copilot Studio, GitHub Copilot and Foundry agents all share one business brain; (2) <Customer> Toolbox (Foundry Toolbox GA + Azure AI Gateway MCP federation GA) replaces brittle N×M point to point agent and tool integrations with connect once, govern once, reuse everywhere."
+  },
+  "hosting": {
+    "headline": "Build it once. Run it where the job needs it. Where it runs decides what you build yourself.",
+    "say": "Teams build and test locally on a laptop or dev box, self host containers on Azure Container Apps or AKS when they want full infrastructure ownership, or run Foundry hosted agents managed by Microsoft or on their own AKS so identity, session isolation, guardrails and evaluations come built in. Wherever an agent runs, Azure AI Gateway gives one governed path to every model and tool.",
+    "internal": "Canonical Ignite Nov 2026 three category hosting model: (1) Local development (laptop or dev box with Foundry Toolkit and azd ai GA); (2) Self hosted containers (Azure Container Apps or your AKS, with Agent Sandbox extension for AKS Preview and Agent controls hooks Preview); (3) Foundry hosted agents (managed by Microsoft GA, or on your own AKS Coming soon preview; plus managed Copilot harness Preview). Pair with Azure AI Gateway (GA) for universal model and MCP governance."
+  },
+  "see": {
+    "align": "{Agent} answers a real request from your intake, end to end in about {runSeconds} seconds, crossing every layer you will decide on.",
+    "tools": "{orgIq} and your enterprise tools inside {toolbox}, eliminating N×M rewiring, with two people seeing different rows.",
+    "controls": "A hidden instruction and stray personal detail caught in a tool response, an Agent controls policy receipt, and a person approving before the write runs.",
+    "trust": "Its eight part trust profile with live evidence, then {agent} published once and answering in Teams and Microsoft 365 Copilot.",
+    "optimize": "The continuous improvement loop: Insights spotting misses, the optimizer scoring candidates on your rubric and cost, and a one step rollback.",
+    "govern": "Every agent in Agent 365, including local coding agents on laptops, plus cost budgets, data loss prevention and the audit trail."
+  },
+  "bannedCustomer": [
+    "Agentforce",
+    "Einstein",
+    "Joule",
+    "Now Assist",
+    "Agentspace",
+    "Gemini Enterprise",
+    "Bedrock",
+    "AgentCore",
+    "Cortex",
+    "Genie",
+    "Agent Bricks",
+    "Mosaic",
+    "watsonx",
+    "Glean",
+    "versus",
+    " vs ",
+    "compete",
+    "competitor",
+    "displace",
+    "win back",
+    "MSX",
+    "ACR",
+    "pipeline value",
+    "propensity",
+    "Go Big",
+    "consumption",
+    "upsell",
+    "Microsoft Confidential",
+    "internal only"
+  ],
+  "bannedFraming": [
+    "hackathon",
+    "build sprint",
+    "we build your agent",
+    "build agent number one",
+    "agent number one",
+    "agent #1",
+    "one trust profile",
+    "Day 1 · Build",
+    "Day 1 builds",
+    "finished solution",
+    "send us your data",
+    "it all works today"
+  ],
+  "dashes": [
+    "—",
+    "–",
+    " - "
+  ]
+}

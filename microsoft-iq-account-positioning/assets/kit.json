@@ -1,0 +1,3370 @@
+{
+ "FRAME": {
+  "title": "Microsoft IQ propensity: where each customer’s IQ starts",
+  "thesis": "Every company has the same models. No one else has your intelligence.",
+  "short": "Your context is your edge.",
+  "category": "Microsoft IQ is the enterprise context management platform that helps organizations create their own IQ: it curates and activates their know-how, data, skills and tools, so their AI advantage compounds over time.",
+  "pitch": "Organizations are increasingly building agents. Microsoft IQ is how those agents learn your business, earn your trust and turn your intelligence into action: your IQ.",
+  "thirty": "Many organizations have access to similar foundation models. What no one else has is your intelligence: how your people work, how your business runs and what your organization knows. Microsoft IQ turns work, business data, institutional knowledge and the web into context that authorized agents can use, and lets you build, run and keep improving apps and agents across GitHub, Foundry, Fabric and Azure.",
+  "problem": "The enterprise AI challenge is no longer building an agent. It is getting many agents to understand the business, use the right capabilities and deliver outcomes securely at scale. Today every team rebuilds context, tools and integrations for each new project, one team’s proven skills stay hidden from the rest, and there is no clear path from a promising prototype to a production system IT can see, govern and keep improving. People become the integration layer, and the gap between a signal and the action becomes a tax.",
+  "gaps": [
+   {
+    "k": "No shared context",
+    "t": "Intelligence is fragmented",
+    "d": "Business meaning lives across people, data, knowledge and the outside world. AI sees pieces, not the picture."
+   },
+   {
+    "k": "Does not scale",
+    "t": "Context is rebuilt",
+    "d": "Every new Copilot, agent and workflow reconstructs the same understanding, adding cost, complexity and time to value."
+   },
+   {
+    "k": "Not enterprise-ready",
+    "t": "Trust is missing",
+    "d": "When identity, policy and accountability are not built in, leaders narrow what AI can reach and what it can do."
+   }
+  ],
+  "outcomes": [
+   {
+    "t": "Context that enables smarter agents",
+    "d": "Agents start with the customer’s own context (people, business, knowledge and the web) instead of a new pipeline per agent."
+   },
+   {
+    "t": "Quality results your business can trust",
+    "d": "Permission-aware answers with sources, on approved knowledge, inside the controls the customer already runs."
+   },
+   {
+    "t": "Faster impact with shared intelligence",
+    "d": "Build the context once; every next agent inherits it, so the second agent ships faster than the first."
+   }
+  ],
+  "value": [
+   {
+    "k": "Faster",
+    "s": "Revenue",
+    "d": "Conversion and revenue capture"
+   },
+   {
+    "k": "Smarter",
+    "s": "Margin",
+    "d": "Lower cost to serve"
+   },
+   {
+    "k": "Leaner",
+    "s": "Cost",
+    "d": "Less build and run effort"
+   },
+   {
+    "k": "Safer",
+    "s": "Risk",
+    "d": "Less rework, policy adherence"
+   }
+  ],
+  "valueLine": "Response advantage: the organizations that turn signals into coordinated action faster outperform those that respond later.",
+  "compound": {
+   "iso": {
+    "t": "Isolated intelligence",
+    "d": "Every new agent must rebuild context, governance, knowledge and understanding. Value grows linearly."
+   },
+   "shared": {
+    "t": "Shared intelligence",
+    "d": "Every new agent inherits context, governance, knowledge and understanding. Value compounds."
+   }
+  },
+  "ladder": [
+   {
+    "k": "Task automation",
+    "adds": "Work data (people)",
+    "ttv": "Days"
+   },
+   {
+    "k": "Design support",
+    "adds": "+ world knowledge",
+    "ttv": "Weeks"
+   },
+   {
+    "k": "Domain autonomy",
+    "adds": "+ business knowledge",
+    "ttv": "Months"
+   },
+   {
+    "k": "Strategic foresight",
+    "adds": "+ analytical data (context)",
+    "ttv": "Months"
+   }
+  ],
+  "ladderLine": "Start with what you have. Every layer you add increases the organization’s ability to understand, decide and act.",
+  "fourQ": [
+   {
+    "iq": "fabric",
+    "q": "What is the business impact?"
+   },
+   {
+    "iq": "work",
+    "q": "Who is working on this?"
+   },
+   {
+    "iq": "web",
+    "q": "What is happening outside?"
+   },
+   {
+    "iq": "foundry",
+    "q": "What do we already know?"
+   }
+  ],
+  "fourQLine": "Each IQ answers one question. Together they give the enterprise one shared picture.",
+  "whyMs": [
+   {
+    "t": "Breadth and depth of context",
+    "d": "Permission-aware context across work, business data, institutional knowledge and the web, plus third-party systems through connectors."
+   },
+   {
+    "t": "Reuse across agents",
+    "d": "Context, skills, business plugins and tools are captured once and reused, not rebuilt for one assistant."
+   },
+   {
+    "t": "Trust built in",
+    "d": "Entra identity, Purview labels and policies travel with the context; Agent 365 governs the agent fleet alongside."
+   },
+   {
+    "t": "Open and model-diverse",
+    "d": "Any model, any framework; agents reach the IQs over MCP, A2A and REST, including third-party agents."
+   },
+   {
+    "t": "One integrated stack",
+    "d": "Data, developer tools, AI runtime, identity, security, governance and productivity, from one company."
+   }
+  ],
+  "convo": [
+   {
+    "k": "Problem",
+    "d": "Agents lack the context and reusable capabilities the customer’s best teams rely on, and pilots stall before production."
+   },
+   {
+    "k": "Outcome",
+    "d": "Trusted agents that give better answers, take safer actions and improve over time."
+   },
+   {
+    "k": "Architecture",
+    "d": "Only the layers and IQs the scenario needs, the agent surface, and Agent 365 alongside."
+   },
+   {
+    "k": "Trust",
+    "d": "Permissions, provenance, testing, governance and operations."
+   },
+   {
+    "k": "Plan",
+    "d": "One scenario, a phased implementation and measurable results."
+   }
+  ],
+  "gapStats": [
+   {
+    "v": "88%",
+    "t": "of organizations use AI in at least one business function",
+    "s": "McKinsey, The state of AI, Nov 2025"
+   },
+   {
+    "v": "2 in 3",
+    "t": "have not begun scaling AI across the enterprise",
+    "s": "McKinsey, Nov 2025"
+   },
+   {
+    "v": "39%",
+    "t": "see EBIT impact at the enterprise level",
+    "s": "McKinsey, Nov 2025"
+   },
+   {
+    "v": "2.3x",
+    "t": "average ROI for agentic AI",
+    "s": "IDC InfoBrief sponsored by Microsoft, Nov 2025"
+   }
+  ],
+  "related": "Microsoft IQ is the context layer that every agent inherits. The Trusted Agents and Foundry propensity views tell the runtime and governance story (Microsoft Foundry, Agent 365): link to them, do not repeat them.",
+  "readNote": "Read on 29 Nov 2026 from the Microsoft IQ field assets: L100, the Business Narrative, the Amplify Your Intelligence L200 Discussion Guide, the Battlecards, the Field FAQ, Frontier Accelerate seller guidance and the Agents Battlecards FY27Q2. Release states and terms change often: check before customer use.",
+  "kit": [
+   {
+    "t": "Microsoft IQ: learn more and get started",
+    "u": "https://aka.ms/MicrosoftIQ"
+   },
+   {
+    "t": "AI Flex Plan seller guidance",
+    "u": "https://aka.ms/AIFlexPlan"
+   },
+   {
+    "t": "Trusted Agents interactive viewer (runtime and governance story)",
+    "u": "https://aka.ms/trustedagents"
+   }
+  ]
+ },
+ "IQS": {
+  "work": {
+   "k": "work",
+   "n": "Work IQ",
+   "lg": "workiq",
+   "rep": "How your people work",
+   "q": "Who is working on this?",
+   "ctx": "People, meetings, documents, chats and workflows, grounded in what each person is allowed to see; now extending to business applications data (CRM and ERP).",
+   "scen": "Meeting and account preparation, productivity agents, long-running tasks.",
+   "say": "Work IQ already knows your people, content and permissions, so agents start with your context, not a new pipeline.",
+   "reach": "Microsoft 365 Copilot, Copilot Studio, Microsoft Foundry, GitHub Copilot and custom agents, through the Work IQ API and MCP server (REST, A2A and MCP).",
+   "pay": "Enabled with Microsoft 365 E5 or E7. Included when used inside a licensed Copilot Chat experience. Work IQ API use by custom or third-party agents is billed in Copilot Credits. There is no separate Work IQ API subscription or per-user license.",
+   "ga": [
+    "Business applications in Work IQ (CRM and ERP data in the grounding set)",
+    "Retrieve",
+    "Real-time meeting context",
+    "Long-running tasks and agent-to-agent",
+    "Granular MCP policies"
+   ],
+   "pv": [
+    "Memory",
+    "Word, Excel and PowerPoint creation and editing",
+    "Listen event subscriptions",
+    "Agent policy governance with human approval"
+   ],
+   "note": "OpenAI and Anthropic plugins: confirm launch status and naming before you name them.",
+   "signal": "Microsoft 365 Copilot paid seats, penetration and wall to wall",
+   "proof": "80% fewer tokens for a coding harness using Work IQ APIs vs traditional APIs (Microsoft component benchmark)."
+  },
+  "fabric": {
+   "k": "fabric",
+   "n": "Fabric IQ",
+   "lg": "ontology",
+   "rep": "The state of your business",
+   "q": "What is the business impact?",
+   "ctx": "Business entities, systems of record, semantic models, ontologies and the actions that run operations.",
+   "scen": "Decision support, operations, KPI and ontology grounding.",
+   "say": "Your semantic models already define how the business runs. Fabric IQ gives every agent that meaning, answering as the person asking.",
+   "reach": "Microsoft Copilot, agents in Fabric, Microsoft Foundry and Copilot Studio agents over MCP, GitHub Copilot and other agents.",
+   "pay": "Base usage is included in the Copilot user license for Power BI Pro users; advanced usage through Copilot Credits or Fabric capacity. Validate the scenario before quoting.",
+   "ga": [
+    "Semantic models",
+    "Fabric IQ in Microsoft 365 Copilot Chat and Cowork (semantic models, Sep 2026)",
+    "Fabric data agents, and in Copilot Studio",
+    "Fabric IQ MCP server",
+    "Copilot pane in Power BI reports"
+   ],
+   "pv": [
+    "Ontologies (GA has slipped: never claim it)",
+    "Microsoft Copilot in Power BI and Fabric (on by default from 8 Dec 2026)",
+    "Fabric data agents in Microsoft Copilot (GA announced as coming)",
+    "Semantic models in the Excel agent with live PivotTables",
+    "Fabric IQ connector for ChatGPT",
+    "Ontologies in GitHub Copilot",
+    "IQ sharing in Fabric with ontology support"
+   ],
+   "note": "Answers follow row-level and object-level security on every call. The standalone Power BI Copilot and Copilot in apps retire in January 2027: position Microsoft Copilot in Power BI and Fabric instead.",
+   "signal": "Power BI monthly users, Fabric (F SKU) and Azure Databricks consumption",
+   "proof": "Power BI semantic models are used at massive scale (the L200 guide cites 20M+ models used by 425K customers)."
+  },
+  "foundry": {
+   "k": "foundry",
+   "n": "Foundry IQ",
+   "lg": "fiq",
+   "rep": "Your institutional knowledge",
+   "q": "What do we already know?",
+   "ctx": "Policies, authoritative documents and knowledge bases, retrieved with agentic reasoning rather than simple search.",
+   "scen": "Knowledge agents, grounded applications, source-backed answers.",
+   "say": "Build a knowledge base once and plug it into every agent, with each user’s permissions enforced on every answer.",
+   "reach": "Agents built in Microsoft Foundry and in Copilot Studio; a Foundry IQ resource in Foundry projects. Sources include SharePoint, OneLake, Azure Blob Storage, MCP and the web.",
+   "pay": "Serverless and dedicated plans (Serverless GA on 30 Nov, full region availability), with an additional meter for agentic retrieval query planning.",
+   "ga": [
+    "Knowledge bases with agentic retrieval (query planning, answer synthesis)",
+    "SharePoint (indexed) knowledge source with SharePoint permissions (Nov 2026)",
+    "Foundry IQ in Copilot Studio",
+    "Foundry IQ Serverless plan (30 Nov)"
+   ],
+   "pv": [
+    "Remote SharePoint knowledge source (live, on behalf of the user)",
+    "Purview sensitivity-label enforcement",
+    "Work IQ knowledge source (field assets say GA; Learn still lists preview: confirm)",
+    "Knowledge graphs",
+    "Microsoft-Retriever-1",
+    "A Foundry IQ resource in every Foundry project"
+   ],
+   "note": "Respects user and document permissions with the caller’s identity at query time; Purview sensitivity labels in preview. Runs on Azure AI Search.",
+   "signal": "Azure AI Search consumption (the retrieval estate Foundry IQ runs on)",
+   "proof": "+36% better response quality, Foundry IQ vs traditional RAG (Microsoft component benchmark)."
+  },
+  "web": {
+   "k": "web",
+   "n": "Web IQ",
+   "lg": "webiq",
+   "rep": "How you connect to the real world",
+   "q": "What is happening outside?",
+   "ctx": "Real-time grounding across web, news, images, video, places and weather, with citations.",
+   "scen": "Market intelligence, research, current events, local and weather data.",
+   "say": "The agent reasons and acts. Web IQ finds fresh, verifiable evidence from the real world.",
+   "reach": "Azure and Microsoft Foundry, over REST and MCP; model-agnostic.",
+   "pay": "Azure consumption and custom contracts; MACC eligible. The price is not final: confirm before quoting.",
+   "ga": [],
+   "pv": [],
+   "access": "Check the current access on the Web IQ page before you offer it.",
+   "note": "Adds Auto and Auto Advanced grounding, weather and places intelligence, scopes and bring your own license.",
+   "signal": "Web IQ and Grounding with Bing consumption",
+   "proof": ""
+  }
+ },
+ "IQ_ORDER": [
+  "work",
+  "fabric",
+  "foundry",
+  "web"
+ ],
+ "PLATFORM": {
+  "what": "Microsoft IQ brings Work IQ, Fabric IQ, Foundry IQ and Web IQ together with 350+ third-party connectors (third-party IQ), curates that context and delivers it through a permission-aware Microsoft IQ endpoint. Business plugins (part of the Frontier program) capture a process, its approvals, the data it needs and its trusted sources, so every agent inherits them.",
+  "api": "Today all four IQs are reachable through the Work IQ API and MCP server. Foundry agents reach Microsoft IQ through an MCP server.",
+  "agent365": "Agent 365 sits alongside Microsoft IQ, not inside it: it gives IT one place to observe, govern and secure every agent.",
+  "sku": "Microsoft IQ is not a new SKU, bundle or price. Customers use it through their existing Microsoft 365, Copilot, Fabric, Foundry, GitHub and Azure licenses and consumption, and are billed for the components they use. The primary motion is Microsoft 365 E7 plus Azure consumption."
+ },
+ "ARCH": {
+  "A": {
+   "k": "A",
+   "n": 1,
+   "name": "Compound IQ: build the company’s IQ",
+   "short": "Compound IQ",
+   "tab": "Compound IQ",
+   "color": "#6B2FB3",
+   "logos": [
+    "workiq",
+    "ontology",
+    "fiq"
+   ],
+   "entry": [
+    "work",
+    "fabric",
+    "foundry"
+   ],
+   "rule": "Work IQ and Fabric IQ both ready (Copilot at scale, and Power BI or a data platform at scale), and agents already built at scale on Foundry or Copilot Studio, or Azure AI Search at scale.",
+   "lead": "Your people already work in Copilot and your business runs on your semantic models. Capture that once in your own IQ, and every agent inherits it.",
+   "why": "The estate behind all four IQs is in place and builders already consume context. The risk is every team rebuilding the same context for each agent.",
+   "steps": [
+    "Open on the response gap: which decision waits today on people stitching context together from work, data and knowledge?",
+    "Pick one process that matters (an account briefing or an executive business review) and capture it as a business plugin: steps, approvals, data and trusted sources, with a named owner.",
+    "Connect only the IQs the scenario needs: Work IQ for who is involved, Fabric IQ on the semantic models leaders trust, Foundry IQ for policies and playbooks, Web IQ for the market.",
+    "Prove reuse: build the second agent on the same context and show what it did not have to rebuild.",
+    "Agree the success measures before the pilot: answer quality and groundedness, time saved, reuse of approved context, policy exceptions and cost."
+   ],
+   "scen": [
+    "brief",
+    "ebr",
+    "supplier"
+   ],
+   "engage": "Technical Workshop end to end, then Validate on their data. Position the Microsoft Frontier Company engineers to co-build their IQ (Industry Advisor assessment), and nominate for Frontier Public where the scenario, sponsors and governance are ready.",
+   "disc": [
+    "ctx1",
+    "reuse1",
+    "fleet"
+   ],
+   "watch": [
+    "Microsoft IQ is not a SKU: nothing new to buy and no platform price. Each IQ is billed as it is used.",
+    "Give a release state per capability, never one state for the platform."
+   ]
+  },
+  "B": {
+   "k": "B",
+   "n": 2,
+   "name": "IQ-ready, agents next",
+   "short": "IQ-ready",
+   "tab": "IQ-ready, agents next",
+   "color": "#2563C9",
+   "logos": [
+    "workiq",
+    "ontology",
+    "agent"
+   ],
+   "entry": [
+    "work",
+    "fabric"
+   ],
+   "rule": "Work IQ and Fabric IQ both ready; agent builders and Azure AI Search below the high bar.",
+   "lead": "Copilot already answers from your people’s work and from your semantic models. Turn that context into your first agents, without building a pipeline.",
+   "why": "The context is in place but few agents consume it yet: the first agents can start from what Copilot already knows.",
+   "steps": [
+    "Show Copilot answering from their work and from the semantic model leaders trust most (both generally available).",
+    "Choose the first agent from the starter scenarios: an executive business review or an account briefing on Work IQ and Fabric IQ.",
+    "Build it where their builders are: Copilot Studio for makers, Microsoft Foundry for pro developers. Both reach the IQs.",
+    "Add Foundry IQ for the policies and playbooks the agent must follow, and Web IQ when it needs the market.",
+    "Fund the build: the Cloud Accelerate Factory for a pre-defined agent scenario, agent credits on new Foundry spend."
+   ],
+   "scen": [
+    "ebr",
+    "brief"
+   ],
+   "engage": "Technical Workshop modules for work context and business context, then Demonstrate and Validate. Nominate for Frontier Public where a scenario and sponsors are clear.",
+   "disc": [
+    "ctx3",
+    "trust2",
+    "world"
+   ],
+   "watch": [
+    "Semantic models are generally available; ontologies are in preview."
+   ]
+  },
+  "C": {
+   "k": "C",
+   "n": 3,
+   "name": "Work IQ-led",
+   "short": "Work IQ-led",
+   "tab": "Work IQ-led",
+   "color": "#B4009E",
+   "logos": [
+    "workiq",
+    "m365",
+    "fiq"
+   ],
+   "entry": [
+    "work"
+   ],
+   "rule": "Copilot at scale (wall to wall or 10,000+ seats); business data below the high bar.",
+   "lead": "Work IQ already knows how your people work. Extend it from Copilot to every agent you build.",
+   "why": "Copilot is where their people already work, and Work IQ comes with it. The next step is to carry that context into their own agents.",
+   "steps": [
+    "Start from Copilot: meeting and account preparation on Work IQ, inside the licensed Copilot experience.",
+    "Take the same context into their own agents through the Work IQ API and MCP server (use by custom or third-party agents is billed in Copilot Credits).",
+    "Add Foundry IQ with the SharePoint knowledge source for a policy and procedure assistant.",
+    "Find the semantic model behind their most-watched KPIs: that is where Fabric IQ starts."
+   ],
+   "scen": [
+    "brief",
+    "policy",
+    "eng"
+   ],
+   "engage": "Technical Workshop module for work context (with real-time Work IQ awareness), then Demonstrate with simulated data.",
+   "disc": [
+    "ctx2",
+    "trust3",
+    "tokens"
+   ],
+   "watch": [
+    "Do not mention any future rebranding of the Work IQ API and MCP server.",
+    "Work IQ is enabled with Microsoft 365 E5 or E7; agent use outside Copilot Chat is billed in Copilot Credits."
+   ]
+  },
+  "D": {
+   "k": "D",
+   "n": 4,
+   "name": "Fabric IQ-led",
+   "short": "Fabric IQ-led",
+   "tab": "Fabric IQ-led",
+   "color": "#0F7B6C",
+   "logos": [
+    "ontology",
+    "powerbi",
+    "fabric"
+   ],
+   "entry": [
+    "fabric"
+   ],
+   "rule": "Power BI at scale, or Fabric or Azure Databricks at the high bar; Copilot below the high bar.",
+   "lead": "Your semantic models already define how the business runs. Fabric IQ gives every agent that meaning, as the person asking.",
+   "why": "The business meaning is already modeled. Fabric IQ turns it into context every agent can use, under the security the models already carry.",
+   "steps": [
+    "Start with the semantic model leaders trust most: Copilot answers from it today (semantic models in Fabric IQ are generally available).",
+    "Follow the data path on the account (Power BI on the lakehouse, Databricks first, Fabric first or Power BI first).",
+    "Ground a Fabric data agent or a Foundry agent on the same model, with row-level and object-level security enforced on every call.",
+    "Where operations need entities, relationships and actions, introduce the ontology, and say it is in preview.",
+    "Add Work IQ for who is involved and Web IQ for what is changing outside: one shared picture."
+   ],
+   "scen": [
+    "supplier",
+    "ebr"
+   ],
+   "engage": "Technical Workshop module for business context (shared business meaning), then Validate on their semantic model.",
+   "disc": [
+    "trust1",
+    "reuse3",
+    "ctx3"
+   ],
+   "watch": [
+    "Ontologies are in preview: never claim GA.",
+    "Never position against Azure Databricks: it is a first-party service and a partner."
+   ]
+  },
+  "E": {
+   "k": "E",
+   "n": 5,
+   "name": "Foundry IQ-led",
+   "short": "Foundry IQ-led",
+   "tab": "Foundry IQ-led",
+   "color": "#D9601F",
+   "logos": [
+    "fiq",
+    "foundry",
+    "studio"
+   ],
+   "entry": [
+    "foundry"
+   ],
+   "rule": "Agent builders at scale (Foundry or Copilot Studio), or Azure AI Search or web grounding at scale; Copilot and business data below the high bar.",
+   "lead": "Your builders keep rebuilding retrieval. Build the knowledge once and plug it into every agent.",
+   "why": "They already build agents or run retrieval at scale, usually one pipeline per agent. Foundry IQ makes that knowledge reusable and permission-aware.",
+   "steps": [
+    "Inventory the retrieval they run today: the indexes, RAG pipelines and connectors behind each agent.",
+    "Move one to a Foundry IQ knowledge base with agentic retrieval, then reuse it from a second agent (Foundry and Copilot Studio both consume it).",
+    "Measure quality and cost on their own questions, before and after. Microsoft’s benchmark (+36% vs traditional RAG) is a component result, not a promise.",
+    "Add Work IQ for people context and Web IQ for fresh, cited evidence."
+   ],
+   "scen": [
+    "policy",
+    "eng",
+    "market"
+   ],
+   "engage": "Technical Workshop module for knowledge integration, then Validate on their documents. Agent credits on new Foundry spend.",
+   "disc": [
+    "reuse1",
+    "tokens",
+    "trust5"
+   ],
+   "watch": [
+    "Foundry IQ Serverless is GA from 30 Nov; knowledge graphs and Microsoft-Retriever-1 are in preview."
+   ]
+  },
+  "F": {
+   "k": "F",
+   "n": 6,
+   "name": "Emerging: start with what you have",
+   "short": "Emerging",
+   "tab": "Emerging",
+   "color": "#5E6B85",
+   "logos": [
+    "bulb",
+    "workiq",
+    "ontology"
+   ],
+   "entry": [],
+   "rule": "No signal at the high bar; at least one at the emerging bar.",
+   "lead": "Start with what you have. Every layer you add helps your agents understand, decide and act.",
+   "why": "Some of the estate is there. One scenario on the strongest layer proves the value before the next layer is added.",
+   "steps": [
+    "Open with the response advantage: how long between a signal and the action today, and who stitches the context together?",
+    "Lead with the IQ of their strongest emerging layer, with one Technical Workshop module (work context, business context or knowledge integration).",
+    "Demonstrate with simulated data first, then validate on their data."
+   ],
+   "scen": [
+    "brief",
+    "policy"
+   ],
+   "engage": "One Technical Workshop module, then Demonstrate. Use partners and the Cloud Accelerate Factory for capacity.",
+   "disc": [
+    "big",
+    "world"
+   ],
+   "watch": []
+  },
+  "G": {
+   "k": "G",
+   "n": 7,
+   "name": "Below threshold",
+   "short": "Below",
+   "tab": "Below threshold",
+   "color": "#9AA3B2",
+   "logos": [
+    "bulb"
+   ],
+   "entry": [],
+   "rule": "Nothing at the emerging bar.",
+   "lead": "Use digital and partner motions; revisit when Copilot, Power BI or agent activity starts.",
+   "why": "No layer of the context estate shows yet in the sources.",
+   "steps": [
+    "Share aka.ms/MicrosoftIQ and the Business Narrative.",
+    "Route to partner-led or digital programs."
+   ],
+   "scen": [],
+   "engage": "Partner-led or digital.",
+   "disc": [
+    "big"
+   ],
+   "watch": []
+  }
+ },
+ "ORDER": [
+  "A",
+  "B",
+  "C",
+  "D",
+  "E",
+  "F",
+  "G"
+ ],
+ "OVERLAY": {
+  "web": {
+   "n": "Web IQ live",
+   "lg": "webiq",
+   "d": "Web IQ or Grounding with Bing already runs here: add market and competitive intelligence (Web IQ with Foundry IQ and Work IQ). Check the current access on the Web IQ page before you offer it."
+  },
+  "dbx": {
+   "n": "Databricks estate",
+   "lg": "dbx",
+   "d": "Coexist. Keep the lakehouse and bring the business meaning into Fabric IQ on the semantic models built on the Databricks gold; mirror the Unity Catalog into OneLake when agents need more tables. Never position against Azure Databricks."
+  },
+  "makers": {
+   "n": "Makers at scale",
+   "lg": "studio",
+   "d": "Copilot Studio runs at scale: Foundry IQ is generally available in Copilot Studio, so makers reuse approved knowledge instead of rebuilding it for each agent."
+  },
+  "dev": {
+   "n": "Developers",
+   "lg": "code",
+   "d": "GitHub Copilot runs here: the product engineering agent (Foundry IQ, Work IQ and GitHub Copilot) works from current specifications, code context, decisions and team standards. Ontologies in GitHub Copilot are in preview."
+  },
+  "pipe": {
+   "n": "IQ pipeline in flight",
+   "lg": "radar",
+   "d": "IQ milestones are already open on the account: protect and commit them before opening new ones."
+  }
+ },
+ "DPATH": {
+  "pbidbx": {
+   "t": "Power BI on the lakehouse",
+   "lead": "Lead with Fabric IQ on the Power BI models already built on the Databricks gold",
+   "d": "Copilot answers from those models today. Ground the agents on the same models, and mirror the Unity Catalog into OneLake (catalog only; tables read in place) when they need more tables."
+  },
+  "dbx": {
+   "t": "Databricks first",
+   "lead": "Mirror the Unity Catalog into OneLake and define the business once in Fabric IQ",
+   "d": "The catalog is mirrored, not the data: tables read in place. Define the business meaning once in Fabric IQ and keep the platform’s own data agents as governed tools."
+  },
+  "fab": {
+   "t": "Fabric first",
+   "lead": "OneLake is already the estate: build Fabric IQ on their semantic models",
+   "d": "Semantic models carry the measures and row-level security. Ground agents on them, and add the ontology where operations need entities and actions (preview)."
+  },
+  "pbi": {
+   "t": "Power BI first",
+   "lead": "Start with Fabric IQ on the Power BI models the business trusts",
+   "d": "Copilot answers from those models today. Bring more data into OneLake by shortcut or mirroring only when an agent needs it."
+  },
+  "none": {
+   "t": "Knowledge first",
+   "lead": "Start with Foundry IQ and Work IQ",
+   "d": "Ground the first agent on documents and the work graph; add Fabric IQ when a semantic model enters the scenario."
+  }
+ },
+ "DPATH_WATCH": [
+  "Ontologies are in preview: say so. Semantic models are generally available.",
+  "Mirroring does not carry Unity Catalog row filters and masks: define OneLake security.",
+  "Never position against Azure Databricks: credit Unity Catalog."
+ ],
+ "SCEN": {
+  "brief": {
+   "t": "Customer or account briefing",
+   "iqs": [
+    "work",
+    "fabric",
+    "foundry",
+    "web"
+   ],
+   "d": "One current, source-backed view of relationships, activity, performance, product knowledge and market context."
+  },
+  "supplier": {
+   "t": "Supplier risk and operational exceptions",
+   "iqs": [
+    "fabric",
+    "work",
+    "web"
+   ],
+   "d": "Detect issues, understand the business impact, share the skill across regions and run it continuously."
+  },
+  "policy": {
+   "t": "Policy and procedure assistant",
+   "iqs": [
+    "foundry",
+    "work"
+   ],
+   "d": "Consistent guidance from approved policies in the flow of work."
+  },
+  "eng": {
+   "t": "Product engineering agent",
+   "iqs": [
+    "foundry",
+    "work"
+   ],
+   "plus": "GitHub Copilot",
+   "d": "Works from current specifications, code context, decisions and team standards."
+  },
+  "market": {
+   "t": "Market and competitive intelligence",
+   "iqs": [
+    "web",
+    "foundry",
+    "work"
+   ],
+   "d": "Combines current external signals with internal strategy and customer context."
+  },
+  "ebr": {
+   "t": "Executive business review",
+   "iqs": [
+    "fabric",
+    "work",
+    "foundry"
+   ],
+   "d": "Connects metrics, decisions, narratives, risks and actions."
+  }
+ },
+ "SCEN_ORDER": [
+  "brief",
+  "supplier",
+  "policy",
+  "eng",
+  "market",
+  "ebr"
+ ],
+ "DISC": {
+  "ctx1": {
+   "g": "Business context",
+   "q": "How are you ensuring your agents actually understand how your business works (your data, workflows, people, policies) without you having to teach it every time?"
+  },
+  "ctx2": {
+   "g": "Business context",
+   "q": "How confident are you that your agents truly understand how your organization operates?"
+  },
+  "ctx3": {
+   "g": "Business context",
+   "q": "Where are your teams still rebuilding the same AI capabilities, and what is preventing reuse of context across projects?"
+  },
+  "trust1": {
+   "g": "Accuracy and trust",
+   "q": "As your AI usage scales and data grows, how are you ensuring your agents stay accurate?"
+  },
+  "trust2": {
+   "g": "Accuracy and trust",
+   "q": "What would need to be true for you to fully trust an AI agent to take action in your core business processes, and what is missing today?"
+  },
+  "trust3": {
+   "g": "Accuracy and trust",
+   "q": "Where have you held back from deploying an agent because you couldn’t trust it to act on its own?"
+  },
+  "trust5": {
+   "g": "Accuracy and trust",
+   "q": "How confident are you that your AI agents are leading to accurate, well-reasoned answers and actions?"
+  },
+  "reuse1": {
+   "g": "Reuse, speed and cost",
+   "q": "When an agent completes a task, how does it make other agents better?"
+  },
+  "reuse3": {
+   "g": "Reuse, speed and cost",
+   "q": "Where do you see duplication and rework slowing down your AI solutions from reaching production at scale?"
+  },
+  "tokens": {
+   "g": "Reuse, speed and cost",
+   "q": "How are you optimizing your token usage while maintaining the business outcome?"
+  },
+  "big": {
+   "g": "Opening",
+   "q": "How do you maximize the value of your business context to deliver intelligence that transforms your business with AI agents?"
+  },
+  "world": {
+   "g": "Opening",
+   "q": "Which of these looks most like your world, and where would your own IQ start?"
+  },
+  "fleet": {
+   "g": "Scale",
+   "q": "How many agents do you expect to be running in a year, and how much of the context are they rebuilding today?"
+  },
+  "gap": {
+   "g": "Commercial",
+   "q": "Which of these three is the biggest gap for you today: getting the right expertise, simplifying how you fund agents, or getting your teams ready to use them?"
+  },
+  "flex1": {
+   "g": "Commercial",
+   "q": "As your AI usage grows, where would flexibility to shift spend across services matter most for you? And how do you plan and track AI spend today?"
+  },
+  "flex2": {
+   "g": "Commercial",
+   "q": "Which of these services are you already consuming or planning to, and where would you want the flexibility to shift as your needs evolve?"
+  }
+ },
+ "DISC_GROUPS": [
+  "Opening",
+  "Business context",
+  "Accuracy and trust",
+  "Reuse, speed and cost",
+  "Scale",
+  "Commercial"
+ ],
+ "LISTEN": [
+  "Teams starting from scratch for each agent",
+  "Repeated integrations, grounding and RAG rebuilds",
+  "Inconsistent or generic answers, accuracy checks before anything ships",
+  "Pilots blocked by identity, security or compliance",
+  "Token costs rising",
+  "Agent sprawl, or no view of which agents create value"
+ ],
+ "OBJ": {
+  "diy": {
+   "hear": "“We can build this ourselves with Graph, search, vector databases and custom RAG.”",
+   "say": "You can assemble the components, but you then own context assembly, permissions, identity, retrieval planning, source governance, skill distribution, lifecycle, evaluation, hosting and ongoing adaptation for every agent. The value is governed, reusable intelligence and a path to production, not another search endpoint."
+  },
+  "md": {
+   "hear": "“Why not keep one markdown file and point every agent at it?”",
+   "say": "That works for a small team and is a useful starting pattern. At enterprise scale you also need inheritance, permissions, endorsement, labels, source references, versioning, audit, conflict management and lifecycle controls. Business plugins keep the simplicity and add enterprise governance."
+  },
+  "lockin": {
+   "hear": "“Is this a Microsoft lock-in strategy?”",
+   "say": "It is open by design: model-diverse, framework-agnostic, connected to hundreds of third-party sources and reaching third-party assistants. Be transparent that identity, governance and commercial behavior depend on the products used."
+  },
+  "separate": {
+   "hear": "“Why should we trust Microsoft to unify products that still feel separate?”",
+   "say": "Acknowledge it: the products have distinct experiences and commercial models today, and that does not change overnight. Show what works now, name what is in preview and describe the direction separately."
+  },
+  "cost": {
+   "hear": "“Will this increase Fabric capacity or token costs?”",
+   "say": "It can add retrieval, indexing, evaluation, agent and application consumption, while reducing duplicated pipelines and unnecessary context. Model the workload with budgets and telemetry. Never promise lower total cost without a measured scenario."
+  },
+  "google": {
+   "hear": "“Google already has one agent platform.”",
+   "say": "Google fetches work context through connectors, which copy data into Google Cloud or send queries across with broad tenant consent. Microsoft grounds every agent in how the company actually works (the Microsoft 365 work graph, Fabric data and ontologies, line-of-business systems and connectors), captured once and reused with Entra identity, Purview permissions and Agent 365 governance already attached."
+  }
+ },
+ "OBJ_ORDER": [
+  "diy",
+  "md",
+  "lockin",
+  "separate",
+  "cost",
+  "google"
+ ],
+ "COMPETE": [
+  {
+   "k": "google",
+   "n": "Google: Gemini Enterprise, Agent Builder, Looker",
+   "lg": "gcp",
+   "credit": "Strong multimodal models, long context, retrieval, connector breadth, BigQuery scale, Looker semantics and solid cloud controls.",
+   "we": "A persistent, shared intelligence layer instead of context spread across an app, agent tooling and BI. Work IQ is native to Microsoft 365; Fabric IQ carries business meaning beyond BI.",
+   "ask": "Workspace or Microsoft 365 customer? Context beyond search? Do agents need current work signals or streaming business data? Must the definitions extend beyond BI?"
+  },
+  {
+   "k": "aws",
+   "n": "AWS: Bedrock, Knowledge Bases, AgentCore",
+   "lg": "aws",
+   "credit": "Infrastructure depth, global footprint, modular building blocks and model choice.",
+   "we": "An integrated layer across work context, managed knowledge and business meaning, rather than an intelligence stack the customer assembles and governs.",
+   "ask": "A composable developer stack or a shared intelligence layer? How much engineering can go into retrieval, semantics and governance? Do agents need Microsoft 365 work context?"
+  },
+  {
+   "k": "openai",
+   "n": "OpenAI: ChatGPT Enterprise, connectors, Frontier",
+   "lg": "agent",
+   "credit": "Model leadership perception, very broad employee familiarity, enterprise privacy and access controls.",
+   "we": "Persistent, reusable context rather than context assembled per conversation; Work IQ and Microsoft 365 integration, governed knowledge and shared semantics. Microsoft IQ reaches ChatGPT too (the Fabric IQ connector for ChatGPT is in preview).",
+   "ask": "Is employee ChatGPT use driving the evaluation? Model capability or a governed enterprise platform? How is context reused across agents?"
+  },
+  {
+   "k": "anthropic",
+   "n": "Anthropic: Claude Enterprise, MCP, Claude Code",
+   "lg": "mcp",
+   "credit": "Strong reasoning, developer popularity, openness and MCP support.",
+   "we": "Enterprise-wide context, reusable knowledge, managed retrieval and shared business semantics, governed with Purview; not project- or tool-centric context.",
+   "ask": "Coding, research or project work? Must knowledge be shared across agents? Managed retrieval, synchronization and private networking?"
+  },
+  {
+   "k": "palantir",
+   "n": "Palantir: Foundry, AIP, Ontology",
+   "lg": "ontology",
+   "credit": "Operational ontology, governed actions, auditability and fit for mission-critical work. Its ontology can be stronger than our story where the customer needs a very mature one.",
+   "we": "Broader reach across work context, enterprise knowledge and data, and a faster start for narrower needs.",
+   "ask": "Enterprise-wide productivity and knowledge, or one high-value operational workflow? How mature is their ontology? Must agents take governed actions?"
+  },
+  {
+   "k": "dbx",
+   "n": "Databricks: partner and competitor",
+   "lg": "dbx",
+   "credit": "A governed data platform (Unity Catalog), data engineering at scale and agent tooling on governed data.",
+   "we": "Add work context, enterprise knowledge and business semantics on top of the lakehouse. Azure Databricks integrates with Power BI, Fabric, Purview, Foundry, Copilot Studio and Entra.",
+   "ask": "Is Databricks strategic? Custom AI on governed data, or cross-work enterprise intelligence? Which Power BI, Fabric and Azure investments sit beside it?",
+   "coexist": true
+  }
+ ],
+ "COMPETE_RULES": [
+  "Differentiate on the breadth and depth of permission-aware enterprise context across work, data, knowledge and the web.",
+  "Emphasize reuse across agents (context, skills, plugins and tools), not a single assistant.",
+  "Show the integration of data, developer tools, AI runtime, identity, security, governance and productivity.",
+  "Credit real competitor strengths; avoid absolute claims about their security, openness, performance or cost.",
+  "Never position against Azure Databricks, and no competitor names on customer material.",
+  "Glean, Salesforce (Agentforce, Data Cloud), ServiceNow and Snowflake have no Microsoft IQ battlecard yet: use these principles and approved compete guidance."
+ ],
+ "PERSONAS": [
+  {
+   "r": "CEO and CXO",
+   "m": "Response advantage: act on the signal before revenue and margin move."
+  },
+  {
+   "r": "CIO and CTO",
+   "m": "Stop rebuilding context for every agent: one governed context layer and a path from pilot to production."
+  },
+  {
+   "r": "CDO, data and analytics",
+   "m": "The semantic models (and the ontology) you built become every agent’s business meaning; data stays where it lives."
+  },
+  {
+   "r": "CISO and IT",
+   "m": "Permission-aware by design: identity, labels and policy travel with every answer; Agent 365 governs the fleet alongside."
+  },
+  {
+   "r": "AI builders and developers",
+   "m": "One permission-aware API and MCP endpoint, knowledge bases built once with agentic retrieval, work context without pipelines."
+  },
+  {
+   "r": "Makers",
+   "m": "Foundry IQ and Work IQ inside Copilot Studio: reuse approved knowledge and business plugins."
+  }
+ ],
+ "ENGAGE": {
+  "workshop": "Technical Workshop: end to end, or modules for work context, business context or knowledge integration. It designs an integrated Microsoft IQ solution with the customer’s technical team and moves to a proof of concept.",
+  "stages": [
+   {
+    "k": "Demonstrate",
+    "s": "PoC",
+    "d": "Show the value with simulated data."
+   },
+   {
+    "k": "Validate",
+    "s": "Pilot",
+    "d": "Real sample output on their data, in their environment or a Microsoft one. A snapshot, no live integration."
+   },
+   {
+    "k": "Scale",
+    "s": "Production",
+    "d": "Real-time integration with their systems, a functional implementation in production."
+   }
+  ],
+  "phases": [
+   "Discover the business question, users, current workflow, authoritative sources and risk profile.",
+   "Curate a focused business plugin with a named owner, approved sources, skills and expected questions.",
+   "Connect only the IQs and connectors the first scenario needs.",
+   "Test quality, permissions, provenance, cost, latency and failure modes with representative users.",
+   "Publish to a controlled audience with change-management guidance, and publish proven skills.",
+   "Operate and improve: monitor usage, quality, freshness, cost and policy signals; evaluate and re-tune.",
+   "Scale with more teams, reusable skills and additional agent surfaces."
+  ],
+  "frontierPublic": "Frontier Public is open-enrollment early access to selected pre-release capabilities. Prioritize customers with a clear scenario, committed executive and technical sponsors, data and governance readiness and willingness to give structured feedback. Never imply admission before it is confirmed."
+ },
+ "MEASURES": [
+  "Answer quality, task success and groundedness",
+  "Time saved and cycle-time reduction",
+  "Reuse of approved context, skills and plugins",
+  "Permission or policy exceptions",
+  "Freshness and certification status",
+  "Latency, token usage and consumption cost",
+  "User satisfaction and adoption",
+  "The scenario’s business outcome"
+ ],
+ "BILLING": [
+  {
+   "k": "Microsoft IQ",
+   "t": "No new SKU or bundle; the underlying product licenses and consumption apply.",
+   "g": "Never quote a platform price."
+  },
+  {
+   "k": "Enterprise Context Management",
+   "t": "Delivered as a Fabric workload: Fabric capacity or on-demand; billed in Copilot Credits when called from Copilot without Fabric capacity.",
+   "g": "A no-cost tier with paid premium capabilities is proposed, not final."
+  },
+  {
+   "k": "Work IQ",
+   "t": "Enabled with Microsoft 365 E5 or E7. Included when used inside a licensed Copilot Chat experience. Work IQ API use by custom or third-party agents is billed in Copilot Credits. There is no separate Work IQ API subscription or per-user license.",
+   "g": "No separate Work IQ API subscription."
+  },
+  {
+   "k": "Fabric IQ",
+   "t": "Base usage is included in the Copilot user license for Power BI Pro users; advanced usage through Copilot Credits or Fabric capacity. Validate the scenario before quoting.",
+   "g": "Validate the scenario before quoting."
+  },
+  {
+   "k": "Foundry IQ",
+   "t": "Serverless and dedicated plans (Serverless GA on 30 Nov, full region availability), with an additional meter for agentic retrieval query planning.",
+   "g": "One serverless tier with usage-based billing."
+  },
+  {
+   "k": "Web IQ",
+   "t": "Azure consumption and custom contracts; MACC eligible. The price is not final: confirm before quoting.",
+   "g": "Confirm the price before quoting."
+  }
+ ],
+ "BILLING_NOTE": "When use moves from license-covered to metered, the experience is meant to be transparent: users and admins see when metering starts, which budget applies and which controls exist (“no bait and switch”).",
+ "GUARDRAILS": [
+  "Microsoft Confidential: internal seller preparation only. Never put the page, its numbers or its compete text in front of a customer.",
+  "Give a release state per capability. Never one state for Microsoft IQ as a whole.",
+  "No IQ is a model or a model tier, and Microsoft IQ is not tied to one model provider.",
+  "Agent 365 sits alongside Microsoft IQ, not inside it.",
+  "Microsoft IQ does not remove the need for underlying licenses or consumption. Never promise lower total cost.",
+  "Never quote internal research statistics, internal usage caps or draft pricing. Never quote a platform price.",
+  "Ontologies are in preview: never claim GA. Do not mention any future rebranding of the Work IQ API.",
+  "Fabric, Foundry and GitHub keep their own brands: nothing is folded into Microsoft IQ.",
+  "Never position against Azure Databricks. Credit competitor strengths; no absolute claims.",
+  "Customer names and claims are approval-sensitive. Commercial terms are dated: confirm before quoting."
+ ],
+ "STATUS_NOTE": "Release states are the internal working view at Ignite 2026 (Nov 2026), checked against Microsoft Learn on 29 Nov 2026 where noted. Confirm every label against current launch documentation before you use it with a customer.",
+ "HUB": {
+  "name": "Microsoft IQ Experience Builder",
+  "kind": "an Agent Skill",
+  "url": "https://aka.ms/IQExperienceHub",
+  "short": "aka.ms/IQExperienceHub",
+  "headline": "Name a customer. Get their Microsoft IQ story, researched and built.",
+  "body": "The skill works from your Microsoft IQ context: Web IQ researches the customer, Work IQ brings your MSX records and account conversations, and Fabric IQ reads six months of real usage. It proposes the four use cases that fit best, then builds a customer-branded demo where agents built in Microsoft Foundry or Copilot Studio, with any framework and any model, work one real decision, grounded in Work IQ, Fabric IQ, Foundry IQ and Web IQ, with the guides to present it.",
+  "runs": "Runs in Copilot Cowork, and in other agent platforms that support Agent Skills, like GitHub Copilot and Claude Code.",
+  "why": "Use it to envision the use case before the first workshop: it builds an experience for every audience, from the C-suite to business and technical leaders, on the customer’s own business.",
+  "editions": [
+   {
+    "k": "seller",
+    "n": "Seller edition",
+    "url": "https://aka.ms/microsoftiqdemoskill",
+    "who": "You run it, for your own meeting",
+    "d": "Starts from a customer, an opportunity or a business process. Reads the account with your Microsoft IQ context (MSX opportunities, six months of usage, Work IQ and public signals), proposes the four use cases that fit best and waits for your choice. Builds the customer-branded demo and a Seller Prep Guide that positions it for every audience."
+   },
+   {
+    "k": "customer",
+    "n": "Customer edition",
+    "url": "https://aka.ms/microsoftiqcxdemoskill",
+    "who": "They run it, for their team",
+    "d": "Hand it over in one email. Their team starts from an organization name or a business problem, explores use cases and builds its own demo, with a Demo Guide and the value case. Public research only: no internal content and no connections."
+   }
+  ],
+  "steps": [
+   "First time: download the skill’s .zip from its aka.ms page and upload it once. In Copilot Cowork, open Plugins and choose Cowork; select Add, then Upload, and drop the .zip in. In GitHub Copilot, Claude Code or another agent that supports Agent Skills, unzip it into its skills folder instead, for example .github/skills/ or .claude/skills/.",
+   "After that: just the prompt. Tell the hub who the customer is; it writes the prompt the skill expects. Paste it into a new task.",
+   "Choose, then present: the skill proposes the four use cases that fit best and waits for your choice, then builds the experience and the guide."
+  ],
+  "prompt": {
+   "seller": [
+    "Build a Microsoft IQ demo and prep guide for {name}.",
+    "Use case to consider: {usecase}.",
+    "Industry: {industry}.",
+    "Primary persona: {persona}."
+   ],
+   "customer": [
+    "Create a Microsoft IQ demo for {name}.",
+    "Business problem: {problem}.",
+    "Industry: {industry}."
+   ]
+  },
+  "finale": "Every experience ends in Microsoft 365 Copilot and shows business plugins: land value today with Copilot, Cowork, Fabric IQ and business plugins, then graduate to Foundry agents when the use case needs more orchestration.",
+  "explore": "The Explore tab shows live customer experiences to open before you build your own.",
+  "deck": "https://aka.ms/iqdemoskill-deck",
+  "persona": {
+   "work": "CIO and CTO",
+   "fabric": "CDO, data and analytics",
+   "foundry": "AI builders and developers",
+   "web": "CEO and CXO",
+   "makers": "Makers"
+  }
+ },
+ "ACCEL": {
+  "name": "IQ Accelerator",
+  "url": "https://github.com/mcaps-microsoft/iq-accelerator",
+  "hub": "https://scaling-barnacle-l6yo68m.pages.github.io/",
+  "line": "Outcome defined? Make it real with the IQ Accelerator. The demo shows what is possible; the IQ Accelerator makes it run.",
+  "d": "A Solution Engineer starts from an industry pack, shapes it around the customer and deploys a working example with GitHub Copilot into the customer’s own subscription and Fabric workspace: an industry dataset in Fabric, a Foundry agent that composes Work IQ, Fabric IQ, Foundry IQ and Web IQ, and an authenticated web application, with realistic data, company knowledge and end-to-end workflows.",
+  "packs": [
+   "Retail merchandising",
+   "Electric utility work optimization",
+   "Healthcare provider operations",
+   "Mining integrated operations",
+   "Group benefits operations",
+   "Agri-retail operations",
+   "Wealth advisory",
+   "Business banking"
+  ],
+  "how": [
+   "See it: the demo hub, with Replay and Live modes and no deployment",
+   "Deploy a pack into your own environment: /deploy-iq-accelerator",
+   "Tailor the demo in the browser: the story editor (/story/edit), no redeploy",
+   "Customize a pack around the customer’s scenario, knowledge, data and tools",
+   "Build a new industry pack: /generate-iq-pack"
+  ],
+  "who": "Solution Engineers and GBBs deploy and tailor it.",
+  "program": "Tag the opportunity to the MSX sales program “AI Apps GBB | Microsoft IQ Accelerator”, and Microsoft IQ milestones to the “Microsoft IQ” program, so the motion shows in the program lists.",
+  "next": "A sensible next move: a working session with the process owners on one real decision, then a technical workshop with the Agentic Loop and the IQ Accelerator.",
+  "fit": [
+   {
+    "m": "pharma|life sci|biotech|medtech|med tech|medical device",
+    "p": "Healthcare provider operations",
+    "near": true
+   },
+   {
+    "m": "payor|payer|health plan",
+    "p": "Healthcare provider operations",
+    "near": true
+   },
+   {
+    "m": "health|provider|hospital|clinic|care",
+    "p": "Healthcare provider operations"
+   },
+   {
+    "m": "wealth|asset manag|brokerage",
+    "p": "Wealth advisory"
+   },
+   {
+    "m": "bank|lending|credit union",
+    "p": "Business banking"
+   },
+   {
+    "m": "insur|benefit",
+    "p": "Group benefits operations"
+   },
+   {
+    "m": "retail|consumer|grocery|apparel|cpg",
+    "p": "Retail merchandising"
+   },
+   {
+    "m": "oil|gas|petrol|refin|upstream|midstream|downstream|lng",
+    "p": "Mining integrated operations",
+    "near": true
+   },
+   {
+    "m": "utilit|power and|energy",
+    "p": "Electric utility work optimization"
+   },
+   {
+    "m": "mining|metals",
+    "p": "Mining integrated operations"
+   },
+   {
+    "m": "agri|farm|crop",
+    "p": "Agri-retail operations"
+   }
+  ]
+ },
+ "TTD": {
+  "n": "Turn on talk to your data",
+  "line": "Their people already work in Copilot and already trust Power BI. Turn on talk to your data, and every Copilot user can ask the semantic models the business runs on, within the access they already have.",
+  "why": "Fabric IQ in Microsoft 365 Copilot Chat and Cowork is generally available (Sep 2026). It answers from the governed semantic models, honoring row-level and object-level security, sensitivity labels and DLP.",
+  "steps": [
+   "Microsoft 365 admin center: keep “Fabric data available in Microsoft Copilot” on (on by default).",
+   "Fabric admin portal: “Users can use Copilot and other features powered by Azure OpenAI” (on by default). Outside the US and EU, also allow processing outside the capacity’s geographic region.",
+   "Model readiness: approve the semantic models leaders use most for Copilot and add descriptions, starting with the models behind the most-used reports.",
+   "Copilot in Power BI reports runs on paid Fabric F2 or larger, Power BI Premium P1 or larger, or a Fabric Copilot capacity.",
+   "Microsoft Copilot in Power BI and Fabric (preview) turns on by default on 8 Dec 2026. The standalone Power BI Copilot retires in January 2027: do not build on it."
+  ],
+  "hind": "Hindrance: people who opened Copilot in Power BI last month and found it unavailable (licensing, capacity or tenant settings), the clearest sign a switch is off.",
+  "next": "Then grow it: Fabric data agents (GA, also in Copilot Studio) for questions a single semantic model cannot answer, and ontologies (preview) when the business needs one shared language across systems.",
+  "src": [
+   {
+    "t": "Fabric IQ in Microsoft 365 Copilot (Microsoft Learn)",
+    "u": "https://learn.microsoft.com/fabric/iq/connectors/microsoft-365-copilot-overview"
+   },
+   {
+    "t": "Enable Copilot in Power BI (Microsoft Learn)",
+    "u": "https://learn.microsoft.com/power-bi/create-reports/copilot-enable-power-bi"
+   },
+   {
+    "t": "Microsoft Copilot in Power BI and Fabric (Microsoft Learn)",
+    "u": "https://learn.microsoft.com/fabric/iq/connectors/copilot-power-bi-fabric"
+   },
+   {
+    "t": "New Microsoft data innovations unlock what only your business knows (28 Sep 2026)",
+    "u": "https://blogs.microsoft.com/blog/2026/09/28/new-microsoft-data-innovations-unlock-what-only-your-business-knows/"
+   },
+   {
+    "t": "Power BI November 2026 Feature Summary (17 Nov 2026)",
+    "u": "https://community.fabric.microsoft.com/blog/fbc_pbiupdatesblog/power-bi-november-2026-feature-summary/5414287"
+   }
+  ]
+ },
+ "FIQSP": {
+  "n": "Foundry IQ on SharePoint, permission-aware",
+  "line": "Their knowledge already lives in SharePoint. Build a Foundry IQ knowledge base on it once, and every agent answers from it with each user’s access enforced.",
+  "points": [
+   "SharePoint (indexed) knowledge source: generally available (Nov 2026). Libraries, lists, pages and subsites, with user, Entra group and SharePoint site-group permissions carried into retrieval and filtered with the caller’s identity at query time.",
+   "Remote SharePoint knowledge source: preview. It queries SharePoint live on behalf of the user, with no copy of the content, honoring SharePoint permissions and Purview sensitivity labels.",
+   "One knowledge base, many agents: Microsoft Foundry agents, Copilot Studio, Microsoft Agent Framework and MCP hosts call the same Foundry IQ knowledge base."
+  ],
+  "care": "Say “honors the supported SharePoint permission model”, not “every SharePoint policy”: the indexed source replicates a subset of permissions on the indexer’s schedule, some sharing links, guests and Conditional Access setups are not supported, and Purview label enforcement is in preview.",
+  "ask": "Which SharePoint sites hold the policies, procedures and playbooks your teams look up most, and who owns them?",
+  "articles": [
+   {
+    "d": "18 Nov 2026",
+    "t": "Foundry IQ SharePoint (indexed) knowledge source is now generally available",
+    "u": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/foundry-iq-sharepoint-indexed-knowledge-source-is-now-generally-available/4573317",
+    "w": "Indexed (GA) and remote (preview) SharePoint sources compared."
+   },
+   {
+    "d": "17 Nov 2026",
+    "t": "Introducing the new Microsoft IQ",
+    "u": "https://azure.microsoft.com/en-us/blog/introducing-the-new-microsoft-iq-putting-your-organizations-intelligence-to-work-in-every-agent/",
+    "w": "Foundry IQ as the organization’s curated institutional knowledge."
+   },
+   {
+    "d": "17 Nov 2026",
+    "t": "Foundry IQ: introducing knowledge graphs, engineered for agents",
+    "u": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/foundry-iq-introducing-knowledge-graphs-engineered-for-agents/4572683",
+    "w": "Knowledge graphs (preview); SharePoint with permissions."
+   },
+   {
+    "d": "12 Oct 2026",
+    "t": "Building permission-aware hosted agents for SharePoint in Foundry Agent Service",
+    "u": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/building-permission-aware-hosted-agents-for-sharepoint-in-foundry-agent-service/4562526",
+    "w": "The user’s token passed through, tested with two users."
+   },
+   {
+    "d": "2 Jun 2026",
+    "t": "Foundry IQ: new governance and enterprise AI security capabilities",
+    "u": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/foundry-iq-new-governance-and-enterprise-ai-security-capabilities/4524825",
+    "w": "Incremental permission sync, site groups, lists and pages."
+   },
+   {
+    "d": "Nov 2026 (Learn)",
+    "t": "What is Foundry IQ?",
+    "u": "https://learn.microsoft.com/azure/foundry/agents/concepts/what-is-foundry-iq",
+    "w": "Knowledge bases, knowledge sources and agentic retrieval."
+   },
+   {
+    "d": "Nov 2026 (Learn)",
+    "t": "SharePoint access control in Azure AI Search",
+    "u": "https://learn.microsoft.com/azure/search/search-indexer-sharepoint-access-control-lists",
+    "w": "What the indexed source honors, and its limits."
+   }
+  ]
+ },
+ "WIQUSE": {
+  "line": "Copilot Cowork works from Work IQ: every task starts from the people, meetings, files and chats each user can see.",
+  "meter": "Work IQ has no consumption meter of its own. Cowork credits and Microsoft 365 Copilot agent users are the closest signs of Work IQ in use.",
+  "next": "Where Cowork is in use, capture the processes people run most as business plugins, then graduate them to Foundry agents when the use case needs more orchestration."
+ },
+ "FADOPT": {
+  "url": "https://aka.ms/FoundryAdoptionDashboard",
+  "n": "MSXI 2.0 AI Foundry Adoption",
+  "pillars": [
+   {
+    "k": "mu",
+    "n": "Model usage",
+    "d": "Foundry Models ACR above $10K in the last closed month (Enterprise; $1K otherwise)."
+   },
+   {
+    "k": "ti",
+    "n": "Tools & IQ",
+    "d": "Foundry Services ACR above $5K (Enterprise; $1K otherwise); Foundry IQ (Azure AI Search) included."
+   },
+   {
+    "k": "au",
+    "n": "Agent usage",
+    "d": "Agent tokens above 30% of all Foundry tokens."
+   },
+   {
+    "k": "ao",
+    "n": "AI Ops",
+    "d": "Tracing together with evaluations and/or optimize; tracing alone does not count."
+   }
+  ],
+  "acq": "Foundry acquired: 2 or 3 pillars. Foundry adopted: all 4.",
+  "agents": "Agent tokens count prompt agents, hosted agents and agents called through the API. On this page, agent usage is high at 5 million agent tokens and a 5% share of all Foundry tokens, and emerging at a 1% share."
+ },
+ "XB": {
+  "n": "IQ Experience Builder",
+  "url": "https://aka.ms/IQExperienceHub",
+  "short": "aka.ms/IQExperienceHub",
+  "lead": "Name a customer. Get their Microsoft IQ story, researched and built.",
+  "body": "The skill works from your Microsoft IQ context: Web IQ researches the customer, Work IQ brings your MSX records and account conversations, and Fabric IQ reads six months of real usage. It proposes the four use cases that fit best, then builds a customer-branded demo where agents built in Microsoft Foundry or Copilot Studio, with any framework and any model, work one real decision, grounded in Work IQ, Fabric IQ, Foundry IQ and Web IQ, with the guides to present it.",
+  "runs": "Runs in Copilot Cowork, and in other agent platforms that support Agent Skills, like GitHub Copilot and Claude Code.",
+  "why": "Envision the use case before the first workshop, then make it real. The Builder researches the customer, proposes the four use cases that fit best, and builds a customer-branded experience with the guide to present it, for every audience from the C-suite to business and technical leaders.",
+  "flow": [
+   {
+    "k": "envision",
+    "t": "Envision",
+    "tool": "IQ Experience Builder, seller edition",
+    "d": "Run the Builder on the account: the four use cases that fit best, one chosen with you, a customer-branded demo and the Seller Prep Guide."
+   },
+   {
+    "k": "share",
+    "t": "Share",
+    "tool": "Customer edition",
+    "d": "Hand the customer edition to their team in one email: they explore their own use cases and the value case, with public research only and no connection to their systems."
+   },
+   {
+    "k": "shape",
+    "t": "Shape",
+    "tool": "Technical Workshop",
+    "d": "Take the chosen decision into a Technical Workshop module with the process owners: work context, business context or knowledge integration."
+   },
+   {
+    "k": "real",
+    "t": "Make it real",
+    "tool": "IQ Accelerator",
+    "d": "Outcome defined? A Solution Engineer deploys an IQ Accelerator pack into the customer’s own subscription and Fabric workspace, shaped around their scenario."
+   },
+   {
+    "k": "land",
+    "t": "Land",
+    "tool": "MSX",
+    "d": "Open the IQ milestone on the workload that carries it, tag the opportunity to “AI Apps GBB | Microsoft IQ Accelerator” and the milestone to “Microsoft IQ”."
+   }
+  ],
+  "start": [
+   {
+    "t": "Look first",
+    "d": "Open the IQ Experience Hub and go to Explore: open the experience already built for your customer, or the example for their industry."
+   },
+   {
+    "t": "Pick the edition",
+    "d": "Seller edition for your own meeting: it reads the account with your Microsoft IQ context (MSX, six months of usage, Work IQ and public signals). Customer edition for their team: public research only."
+   },
+   {
+    "t": "Install once",
+    "d": "Download the skill’s .zip from its aka.ms page. Copilot Cowork: Plugins, Cowork, Add, Upload. GitHub Copilot or Claude Code: unzip it into .github/skills/ or .claude/skills/."
+   },
+   {
+    "t": "Paste the prompt",
+    "d": "Open an account on this page and copy its prompt: the customer, the use case to consider, the industry and the persona. The skill proposes four use cases and waits for your choice."
+   },
+   {
+    "t": "Present",
+    "d": "The customer-branded demo and the Seller Prep Guide (or the customer’s Demo Guide and value case), with a full-screen presenter, for every audience."
+   },
+   {
+    "t": "Make it real",
+    "d": "Bring a Solution Engineer or GBB in to deploy an IQ Accelerator pack on the customer’s scenario, then open and tag the IQ milestone."
+   }
+  ],
+  "assets": [
+   {
+    "t": "IQ Experience Hub",
+    "u": "https://aka.ms/IQExperienceHub",
+    "k": "hub",
+    "d": "Build, explore and present Microsoft IQ experiences: the Builder, Explore, the customer edition and the presenter."
+   },
+   {
+    "t": "Seller edition (Agent Skill)",
+    "u": "https://aka.ms/microsoftiqdemoskill",
+    "k": "skill",
+    "d": "You run it for your own meeting, with your Microsoft IQ context."
+   },
+   {
+    "t": "Customer edition (Agent Skill)",
+    "u": "https://aka.ms/microsoftiqcxdemoskill",
+    "k": "skill",
+    "d": "Their team runs it, with public research only: a Demo Guide and the value case."
+   },
+   {
+    "t": "Explore: live experiences",
+    "u": "https://aka.ms/IQExperienceHub#/explore",
+    "k": "hub",
+    "d": "Experiences for named companies across industries, each with its business plugin, before and after, and a presenter."
+   },
+   {
+    "t": "Email template for the customer edition",
+    "u": "https://aka.ms/IQExperienceHub#/customer/mail",
+    "k": "hub",
+    "d": "The note that hands the customer edition over."
+   },
+   {
+    "t": "Bring the IQ story to your customer (deck)",
+    "u": "https://aka.ms/iqdemoskill-deck",
+    "k": "deck",
+    "d": "The deck to position the Builder and what it produces."
+   },
+   {
+    "t": "Make it real: the IQ Accelerator",
+    "u": "https://aka.ms/IQExperienceHub#/iq/real",
+    "k": "hub",
+    "d": "From the demo to a working example in the customer’s own environment."
+   },
+   {
+    "t": "IQ Accelerator (GitHub)",
+    "u": "https://github.com/mcaps-microsoft/iq-accelerator",
+    "k": "repo",
+    "d": "Industry packs deployed with GitHub Copilot: a Fabric dataset, a Foundry agent on the four IQs and a web application."
+   },
+   {
+    "t": "IQ Accelerator demo hub",
+    "u": "https://scaling-barnacle-l6yo68m.pages.github.io/",
+    "k": "repo",
+    "d": "Replay and Live modes, no deployment."
+   },
+   {
+    "t": "Foundry agentic loop plugin",
+    "u": "https://github.com/github/awesome-copilot/tree/main/plugins/foundry-agentic-loop",
+    "k": "repo",
+    "d": "Build and evaluate Foundry agents from GitHub Copilot."
+   },
+   {
+    "t": "Trusted Agents Experience Hub",
+    "u": "https://aka.ms/trustedagentshub",
+    "k": "hub",
+    "d": "The companion hub: the runtime and governance story for the same agents."
+   },
+   {
+    "t": "Microsoft IQ",
+    "u": "https://aka.ms/MicrosoftIQ",
+    "k": "deck",
+    "d": "The platform story, assets and FAQ."
+   }
+  ],
+  "tips": [
+   "Start from a decision, not a technology: who decides, by when, on which data.",
+   "Use the persona of the account’s entry IQ (Work IQ: CIO and CTO; Fabric IQ: CDO, data and analytics; Foundry IQ: AI builders and developers; Web IQ: CEO and CXO).",
+   "Bring the guide, not only the demo: it positions the experience for each audience and carries the discovery questions.",
+   "Every experience ends in Microsoft 365 Copilot with business plugins: land value today, then graduate to Foundry agents.",
+   "Named examples use public information only. Customer names and claims stay approval-sensitive: do not show one customer’s experience to another."
+  ],
+  "ex": [
+   {
+    "k": "exxonmobil",
+    "org": "ExxonMobil",
+    "ind": "Energy · Oil and Gas",
+    "t": "LDAR Repair Center",
+    "s": "Repairs from routine leak surveys at production sites, finished before the EPA repair deadline",
+    "re": "^exxon"
+   },
+   {
+    "k": "chevron",
+    "org": "Chevron",
+    "ind": "Energy · Oil and Gas",
+    "t": "Refinery Parts Readiness Tower",
+    "s": "Critical refinery spares at risk before a port closes",
+    "re": "^chevron\\b(?! phillips)"
+   },
+   {
+    "k": "nextera",
+    "org": "NextEra Energy",
+    "ind": "Energy · Utilities and Renewables",
+    "t": "Grid Event Reporting Center",
+    "s": "Grid and generation events assessed and reported inside the NERC reporting window",
+    "re": "^nextera"
+   },
+   {
+    "k": "duke",
+    "org": "Duke Energy",
+    "ind": "Energy · Utilities",
+    "t": "Grid Restoration Readiness Center",
+    "s": "Grid restoration ready before the storm",
+    "re": "^duke energy"
+   },
+   {
+    "k": "xcel",
+    "org": "Xcel Energy",
+    "ind": "Energy · Utilities",
+    "t": "Community Restoration Readiness Center",
+    "s": "Community restoration ready before the storm",
+    "re": "^xcel energy"
+   },
+   {
+    "k": "schwab",
+    "org": "Charles Schwab",
+    "ind": "Financial Services · Wealth and Brokerage",
+    "t": "Transfer Exceptions Center",
+    "s": "Incoming account transfers held up by exceptions, resolved inside the FINRA account transfer timeline",
+    "re": "schwab"
+   },
+   {
+    "k": "jpmorganchase",
+    "org": "JPMorganChase",
+    "ind": "Financial Services · Banking",
+    "t": "Claims Command Center",
+    "s": "Debit card claims due for a decision inside the Regulation E time limit",
+    "re": "^j\\.? ?p\\.? ?morgan"
+   },
+   {
+    "k": "bofa",
+    "org": "Bank of America",
+    "ind": "Financial Services · Banking",
+    "t": "Financial Center Storm Readiness",
+    "s": "Financial centers and ATMs ready before a hurricane",
+    "re": "^bank of america"
+   },
+   {
+    "k": "goldman",
+    "org": "Goldman Sachs",
+    "ind": "Financial Services · Capital Markets",
+    "t": "Settlement Exceptions Center",
+    "s": "Settlement exceptions resolved before the settlement date",
+    "re": "^goldman sachs"
+   },
+   {
+    "k": "travelers",
+    "org": "Travelers",
+    "ind": "Financial Services · Insurance",
+    "t": "Catastrophe Claims Command Center",
+    "s": "Severe-weather property claims ready for the next response decision",
+    "re": "^(the )?travelers"
+   },
+   {
+    "k": "walmart",
+    "org": "Walmart",
+    "ind": "Retail · Omnichannel",
+    "t": "Recall Response Center",
+    "s": "Recalled items off the shelf inside the recall window",
+    "re": "^walmart"
+   },
+   {
+    "k": "kroger",
+    "org": "Kroger",
+    "ind": "Retail · Grocery",
+    "t": "Cold Case Response Center",
+    "s": "Product in cold cases that stopped cooling held, moved or discarded inside the 4-hour food code limit",
+    "re": "^(the )?kroger"
+   },
+   {
+    "k": "homedepot",
+    "org": "The Home Depot",
+    "ind": "Retail · Home Improvement",
+    "t": "Order Delay Response Center",
+    "s": "Delayed online and phone orders: every customer told and offered a choice before the promised ship date",
+    "re": "^(the )?home depot"
+   },
+   {
+    "k": "target",
+    "org": "Target",
+    "ind": "Retail · General Merchandise",
+    "t": "Store Storm Readiness Center",
+    "s": "Stores ready to serve guests safely before a hurricane",
+    "re": "^target( corp|$)"
+   },
+   {
+    "k": "boscovs",
+    "org": "Boscov’s",
+    "ind": "Retail · Department Store",
+    "t": "Product Recall Response Center",
+    "s": "Recalled products cleared inside the recall window",
+    "re": "^boscov"
+   },
+   {
+    "k": "geaerospace",
+    "org": "GE Aerospace",
+    "ind": "Manufacturing · Aerospace",
+    "t": "AD Readiness Center",
+    "s": "Customer engines under a new airworthiness directive, lined up before the compliance limit",
+    "re": "^ge aerospace"
+   },
+   {
+    "k": "whirlpool",
+    "org": "Whirlpool",
+    "ind": "Manufacturing · Home Appliances",
+    "t": "Product Safety Review Center",
+    "s": "Consumer incident reports assessed for the CPSC duty to report, inside the time the guidance allows",
+    "re": "^whirlpool"
+   },
+   {
+    "k": "caterpillar",
+    "org": "Caterpillar",
+    "ind": "Manufacturing · Industrial Equipment",
+    "t": "Supply Continuity Tower",
+    "s": "Inbound parts at risk before a port closes",
+    "re": "^caterpillar"
+   },
+   {
+    "k": "ford",
+    "org": "Ford",
+    "ind": "Manufacturing · Automotive",
+    "t": "Parts Readiness Tower",
+    "s": "Parts at risk before they stop a line",
+    "re": "^ford( motor|$)"
+   },
+   {
+    "k": "johndeere",
+    "org": "John Deere",
+    "ind": "Manufacturing · Agriculture and Construction",
+    "t": "Production Continuity Center",
+    "s": "Production continuity before a supplier disruption reaches the line",
+    "re": "^(john )?deere\\b(?! ?- ?hitachi)"
+   },
+   {
+    "k": "comcast",
+    "org": "Comcast",
+    "ind": "Telco, Media and Gaming · Broadband and Media",
+    "t": "Traceback Response Center",
+    "s": "Robocall traceback requests answered inside the FCC’s 24-hour window",
+    "re": "^comcast"
+   },
+   {
+    "k": "att",
+    "org": "AT&T",
+    "ind": "Telco, Media and Gaming · Wireless and Fiber",
+    "t": "Network Readiness Center",
+    "s": "Sites with enough backup power before a winter storm arrives",
+    "re": "^at ?& ?t\\b"
+   },
+   {
+    "k": "tmobile",
+    "org": "T-Mobile",
+    "ind": "Telco, Media and Gaming · Wireless",
+    "t": "Connection Recovery Readiness Center",
+    "s": "Connections recovered before customers feel the outage",
+    "re": "^t-? ?mobile"
+   },
+   {
+    "k": "skydance",
+    "org": "Skydance",
+    "ind": "Telco, Media and Gaming · Media and Streaming",
+    "t": "Caption Complaint Center",
+    "s": "Closed captioning complaints answered inside the FCC 30-day response window",
+    "re": "^(paramount )?skydance"
+   },
+   {
+    "k": "ea",
+    "org": "Electronic Arts",
+    "ind": "Telco, Media and Gaming · Video Games",
+    "t": "Privacy Request Center",
+    "s": "Player privacy requests completed inside the CCPA’s 45-day window",
+    "re": "^electronic arts"
+   },
+   {
+    "k": "disney",
+    "org": "Disney",
+    "ind": "Sports and Entertainment · Parks and Resorts",
+    "t": "Resort Storm Readiness Center",
+    "s": "Resorts storm ready before the watch becomes a warning",
+    "re": "^(the )?(walt )?disney"
+   },
+   {
+    "k": "nfl",
+    "org": "NFL",
+    "ind": "Sports and Entertainment · Professional Football",
+    "t": "Flex Readiness Center",
+    "s": "Flexed games announced with every club, stadium, partner and ticket holder updated inside the notice window",
+    "re": "^(nfl|national football league)\\b"
+   },
+   {
+    "k": "msg",
+    "org": "MSG Entertainment",
+    "ind": "Sports and Entertainment · Live Venues",
+    "t": "Accessible Seating Center",
+    "s": "Wheelchair positions on sale in every stage and price level before each presale opens",
+    "re": "^(msg|madison square garden)"
+   },
+   {
+    "k": "raptors",
+    "org": "Toronto Raptors",
+    "ind": "Sports and Entertainment · Basketball",
+    "t": "Game Night Readiness Center",
+    "s": "Game night service points ready before a winter storm",
+    "re": "raptors|^maple leaf sports"
+   },
+   {
+    "k": "realmadrid",
+    "org": "Real Madrid",
+    "ind": "Sports and Entertainment · Football Club",
+    "t": "Squad Registration Center",
+    "s": "Squad changes registered before the deadline the day before each match",
+    "re": "^real madrid"
+   },
+   {
+    "k": "accenture",
+    "org": "Accenture",
+    "ind": "Professional Services · Consulting and Technology",
+    "t": "Proposal Readiness Center",
+    "s": "Federal proposals with open gaps, ready before the due time in the solicitation",
+    "re": "^accenture"
+   },
+   {
+    "k": "deloitte",
+    "org": "Deloitte",
+    "ind": "Professional Services · Audit and Assurance",
+    "t": "Audit File Assembly Center",
+    "s": "Audit files assembled and locked before the documentation completion date",
+    "re": "^deloitte"
+   },
+   {
+    "k": "pwc",
+    "org": "PwC",
+    "ind": "Professional Services · Tax",
+    "t": "Tax Extensions Center",
+    "s": "Client extensions with open items filed before the IRS due date",
+    "re": "^(pwc|pricewaterhouse)"
+   },
+   {
+    "k": "ey",
+    "org": "EY",
+    "ind": "Professional Services · Assurance and Advisory",
+    "t": "Engagement Clearance Center",
+    "s": "New engagements cleared for independence and conflicts before work starts",
+    "re": "^(ey|ernst ?& ?young)\\b"
+   },
+   {
+    "k": "kpmg",
+    "org": "KPMG",
+    "ind": "Professional Services · Advisory",
+    "t": "Incident Materiality Center",
+    "s": "Client cyber incidents assessed for materiality before the disclosure committee decides",
+    "re": "^kpmg"
+   },
+   {
+    "k": "brown",
+    "org": "Brown University Health",
+    "ind": "Healthcare and Life Sciences · Provider",
+    "t": "Provider Onboarding Center",
+    "s": "Providers credentialed and onboarded before their start date",
+    "re": "^(brown university health|lifespan)"
+   },
+   {
+    "k": "hca",
+    "org": "HCA Healthcare",
+    "ind": "Healthcare and Life Sciences · Provider",
+    "t": "Hospital Storm Readiness Center",
+    "s": "Hospitals ready on backup power before a hurricane",
+    "re": "^hca\\b"
+   },
+   {
+    "k": "elevance",
+    "org": "Elevance Health",
+    "ind": "Healthcare and Life Sciences · Payor",
+    "t": "Appeals Resolution Center",
+    "s": "Clinical appeals at risk of a late decision",
+    "re": "^elevance",
+    "ed": "customer"
+   },
+   {
+    "k": "abbott",
+    "org": "Abbott",
+    "ind": "Healthcare and Life Sciences · MedTech",
+    "t": "Complaint Intelligence Center",
+    "s": "Device complaints assessed and reported inside the regulatory window",
+    "re": "^abbott( lab|$)"
+   },
+   {
+    "k": "pfizer",
+    "org": "Pfizer",
+    "ind": "Healthcare and Life Sciences · Pharma",
+    "t": "Sterile Supply Continuity Tower",
+    "s": "Critical sterile materials at risk before a port closes",
+    "re": "^pfizer"
+   }
+  ],
+  "gen": [
+   {
+    "org": "Caldova Bank",
+    "ind": "Financial Services · Banking",
+    "t": "Dispute Resolution Center",
+    "s": "Debit card disputes decided inside the Regulation E time limit",
+    "plug": "Card Disputes",
+    "re": "bank|financ|capital|wealth|insur|lending|credit"
+   },
+   {
+    "org": "Caldova Energy",
+    "ind": "Energy · Electric Utility",
+    "t": "Grid Readiness Center",
+    "s": "Critical substations storm ready before the warning starts",
+    "plug": "Grid Storm Readiness",
+    "re": "energ|utilit|power|oil|gas|petrol|renewabl"
+   },
+   {
+    "org": "Caldova Retail",
+    "ind": "Retail · Grocery and General Merchandise",
+    "t": "Recall Command Center",
+    "s": "Recalled products cleared from every shelf inside the recall window",
+    "plug": "Product Recalls",
+    "re": "retail|consumer|grocery|apparel|cpg|food|restaurant|hospitality"
+   },
+   {
+    "org": "Caldova Manufacturing",
+    "ind": "Manufacturing · Industrial Equipment",
+    "t": "Supply Continuity Center",
+    "s": "Inbound components at risk before a port closes",
+    "plug": "Supply Continuity",
+    "re": "manufact|industrial|automotive|aerospace|chemical|mining|metal|mobility|transport|logistic"
+   },
+   {
+    "org": "Caldova Communications",
+    "ind": "Telco, Media and Gaming · Wireless and Fiber",
+    "t": "Site Readiness Center",
+    "s": "Priority network sites storm ready before the winter storm starts",
+    "plug": "Network Storm Readiness",
+    "re": "telco|telecom|media|gaming|communicat|broadcast|entertainment"
+   },
+   {
+    "org": "Caldova Advisory",
+    "ind": "Professional Services · Consulting",
+    "t": "Bid Readiness Center",
+    "s": "Public sector proposals with open gaps, ready before the due time in the solicitation",
+    "plug": "Bid Readiness",
+    "re": "professional|consult|legal|account|advis|services"
+   },
+   {
+    "org": "Caldova Health",
+    "ind": "Healthcare",
+    "t": "Authorization Command Center",
+    "s": "Prior authorizations at risk before scheduled procedures",
+    "plug": "Prior Authorization",
+    "re": "health|hospital|provider|payor|payer|pharma|life sci|medical|care",
+    "set": "iq-caldova-health"
+   },
+   {
+    "org": "Caldova Sports and Entertainment",
+    "ind": "Sports and Entertainment · Arenas and Live Events",
+    "t": "Event Night Readiness Center",
+    "s": "Arena zones and service points storm ready before a winter storm reaches event night",
+    "plug": "Event Night Readiness",
+    "re": "sport|arena|venue|stadium"
+   }
+  ]
+ },
+ "PATTERNS": [
+  {
+   "k": "why",
+   "n": "The number and the why behind it",
+   "iqs": [
+    "fabric",
+    "foundry",
+    "work"
+   ],
+   "logos": [
+    "powerbi",
+    "fiq",
+    "workiq"
+   ],
+   "line": "Power BI and Copilot answer what happened from the semantic model; Foundry IQ adds why, from the documents behind it (contracts, procedures, inspection and incident reports), with each user’s access. One answer, both sources, cited.",
+   "uc": "Ask about a KPI in Copilot and get the number from the semantic model with the reasons from the documents behind it",
+   "how": [
+    "Start where talk to your data is on: Copilot answers from the semantic models leaders trust.",
+    "Build a Foundry IQ knowledge base on the SharePoint libraries that explain the numbers.",
+    "Put both behind one agent: a Copilot Studio agent with the Fabric data agent and the knowledge base, a Foundry agent with both as tools, or one knowledge base that combines the documents and the Fabric data agent (preview).",
+    "Measure on their own questions: answer quality, citations and time to an answer."
+   ],
+   "where": [
+    "Microsoft 365 Copilot",
+    "Copilot Studio",
+    "Microsoft Foundry"
+   ],
+   "status": "Fabric IQ in Microsoft 365 Copilot Chat and Cowork: GA. Fabric data agents: GA (in Copilot Studio: GA; in Microsoft Copilot: coming). Foundry IQ SharePoint (indexed) source: GA. A Fabric data agent as a Foundry IQ knowledge source: preview.",
+   "say": "Ask about a number and get the reason behind it in the same answer: the figure from the reports you already trust, the explanation from your own documents, and each person sees only what they already have access to.",
+   "ask": "Which KPI do your leaders ask about most, and where do the documents that explain it live?"
+  },
+  {
+   "k": "meeting",
+   "n": "From the meeting to the metric",
+   "iqs": [
+    "work",
+    "fabric"
+   ],
+   "logos": [
+    "workiq",
+    "ontology",
+    "m365"
+   ],
+   "line": "Work IQ knows the meeting, the people and what was decided; Fabric IQ brings the latest governed number. Copilot prepares the review with both, and Cowork carries the follow-ups.",
+   "uc": "Business reviews prepared from the latest KPIs and the decisions already made",
+   "how": [
+    "Pick one recurring review: an executive business review or a weekly operations call.",
+    "Approve the semantic model behind its KPIs for Copilot and add descriptions.",
+    "Prepare the review in Copilot from the meeting history (Work IQ) and the KPIs (Fabric IQ); let Cowork run the follow-ups.",
+    "Capture the review as a business plugin, so every team prepares it the same way."
+   ],
+   "where": [
+    "Microsoft 365 Copilot",
+    "Copilot Cowork",
+    "Teams"
+   ],
+   "status": "Fabric IQ in Microsoft 365 Copilot Chat and Cowork: GA. Power BI semantic models in Microsoft Copilot: GA. Business plugins are new at Ignite (Frontier program): do not quote a release state.",
+   "say": "Walk into every review with the latest numbers and what was decided last time, prepared for you, with the follow-ups already assigned.",
+   "ask": "Which recurring review takes your teams the most preparation today?"
+  },
+  {
+   "k": "docs",
+   "n": "Documents become data",
+   "iqs": [
+    "foundry",
+    "fabric"
+   ],
+   "logos": [
+    "fiq",
+    "fabric",
+    "powerbi"
+   ],
+   "line": "Structured documents (invoices, forms, inspection reports, contracts) are extracted once into OneLake tables with Content Understanding, governed in Fabric and modeled in the semantic model or the ontology. Copilot, Power BI and agents then answer across them like any other data, with the source page one click away.",
+   "uc": "Turn the forms and reports the business runs on into governed data every agent can query",
+   "how": [
+    "Pick one document flow with volume and a decision behind it: claims, inspections, invoices or work orders.",
+    "Extract the fields with Content Understanding (Foundry Tools), or Fabric AI functions in a notebook, into OneLake, keeping the link to the source document.",
+    "Add the tables to the semantic model, or to the ontology where entities and actions matter (preview).",
+    "Keep the documents in a Foundry IQ knowledge base, so an answer can cite the page it came from."
+   ],
+   "where": [
+    "Microsoft Foundry",
+    "Microsoft Fabric",
+    "Power BI"
+   ],
+   "status": "Content Understanding API: GA. Fabric AI functions (pandas and PySpark): GA; multimodal: preview. Semantic models: GA. Ontologies: preview.",
+   "say": "The information locked in your forms and reports becomes data you can report on and ask about, without losing the link to the original document.",
+   "ask": "Which documents do your teams retype, or read line by line, before they can decide?"
+  },
+  {
+   "k": "kb",
+   "n": "One knowledge base, every agent, each user’s access",
+   "iqs": [
+    "foundry",
+    "work"
+   ],
+   "logos": [
+    "fiq",
+    "studio",
+    "workiq"
+   ],
+   "line": "Build the Foundry IQ knowledge base once, on the content people already use in SharePoint. Copilot Studio, Foundry agents and MCP hosts all reuse it, with permissions enforced at query time; Work IQ adds who owns each policy and who to ask.",
+   "uc": "A policy and procedure assistant that answers from approved content, with each user’s access",
+   "how": [
+    "Find the SharePoint sites behind the questions people ask most: policies, procedures, playbooks.",
+    "Build one Foundry IQ knowledge base on them, with agentic retrieval.",
+    "Reuse it from a Copilot Studio agent and a Foundry agent, and show the second agent did not rebuild anything.",
+    "Say “honors the supported SharePoint permission model”, never “every SharePoint policy”."
+   ],
+   "where": [
+    "Copilot Studio",
+    "Microsoft Foundry",
+    "Any MCP host"
+   ],
+   "status": "Foundry IQ: GA (some features in preview). SharePoint (indexed) source: GA; remote SharePoint source: preview. Each knowledge base is also an MCP server that GitHub Copilot and other MCP hosts can call.",
+   "say": "Build your knowledge once and let every assistant use it, with each person seeing only what they already can.",
+   "ask": "Which SharePoint sites hold the policies, procedures and playbooks your teams look up most, and who owns them?"
+  },
+  {
+   "k": "market",
+   "n": "The outside signal, the inside response",
+   "iqs": [
+    "web",
+    "fabric",
+    "work"
+   ],
+   "logos": [
+    "webiq",
+    "ontology",
+    "workiq"
+   ],
+   "line": "Web IQ brings the cited outside signal (a regulation, a storm watch, a price move, a recall); Fabric IQ shows what it touches in the business; Work IQ finds the people who must act, before the deadline. It is the shape of the Hub’s readiness and deadline experiences.",
+   "uc": "Act on an outside event before its deadline: what it touches, who must act and by when",
+   "how": [
+    "Name the outside events that force a decision on a deadline: a regulation, the weather, a supplier, a recall.",
+    "Ground the agent on Web IQ for the event and the rule, cited and dated.",
+    "Join it to the business through Fabric IQ (assets, orders, sites, customers) and route the action with Work IQ.",
+    "Run it as a monitor: the agent watches, people decide."
+   ],
+   "where": [
+    "Microsoft Foundry",
+    "Microsoft 365 Copilot",
+    "Teams"
+   ],
+   "status": "Web IQ: over REST, and also as an MCP tool. Check the current access on the Web IQ page before you offer it. Work IQ APIs (MCP, A2A, REST): GA since Jun 2026. Fabric IQ semantic models: GA.",
+   "say": "When something changes outside your walls (a regulation, the weather, a supplier), see what it touches in your business and who needs to act, before the deadline.",
+   "ask": "Which outside events force your teams to scramble against a deadline?"
+  },
+  {
+   "k": "plugins",
+   "n": "Capture the process once: business plugins",
+   "iqs": [
+    "work",
+    "fabric",
+    "foundry"
+   ],
+   "logos": [
+    "workiq",
+    "m365",
+    "studio"
+   ],
+   "line": "Where people already run tasks with Cowork, capture the processes they run most as business plugins: the steps, approvals, data and trusted sources. Every agent inherits them, and they graduate to Foundry agents when they need more orchestration.",
+   "uc": "The process people run most, captured once so every agent runs it the same way",
+   "how": [
+    "Find the most-run Cowork tasks and the people who run them.",
+    "Capture one as a business plugin with a named owner: steps, approvals, data, trusted sources.",
+    "Reuse it in Copilot, Cowork and Copilot Studio agents; graduate it to a Foundry agent when it needs orchestration."
+   ],
+   "where": [
+    "Copilot Cowork",
+    "Microsoft 365 Copilot",
+    "Copilot Studio"
+   ],
+   "status": "Copilot Cowork works from Work IQ. Business plugins are new at Ignite (Frontier program): do not quote a release state.",
+   "say": "Capture how your best people run a process once, so every assistant follows the same steps, approvals and trusted sources.",
+   "ask": "Which process do people run every week that still depends on who happens to know it?"
+  },
+  {
+   "k": "agents",
+   "n": "The IQs outside Copilot: agents and plugins",
+   "iqs": [
+    "work",
+    "fabric",
+    "foundry",
+    "web"
+   ],
+   "logos": [
+    "foundry",
+    "agent",
+    "studio"
+   ],
+   "line": "The same context reaches agents outside Copilot. Foundry agents and Microsoft Agent Framework call Foundry IQ knowledge bases, Fabric data agents, Web IQ and Work IQ as tools and through MCP; Copilot Studio agents publish to Teams, websites and other channels. Agent 365 sits alongside to observe, govern and secure every agent.",
+   "uc": "An agent in their own application or channel that works from the same context as Copilot",
+   "how": [
+    "Pick the channel the process lives in: their application, a website, Teams, a contact center.",
+    "Build the agent where the builders are: Microsoft Foundry for pro developers, Copilot Studio for makers.",
+    "Add the IQs as tools: Foundry IQ knowledge bases, a Fabric data agent, Web IQ, and Work IQ through its API and MCP server.",
+    "Trace and evaluate in Foundry (the AI Ops pillar); register and govern with Agent 365, alongside."
+   ],
+   "where": [
+    "Microsoft Foundry",
+    "Copilot Studio",
+    "Their own applications"
+   ],
+   "status": "Microsoft Agent Framework 1.0 (Apr 2026). Work IQ in Foundry (MCP) and in Copilot Studio: GA. Foundry Toolbox, one governed MCP endpoint: GA. Fabric IQ in Foundry: preview. Publishing Foundry agents to Microsoft 365 Copilot and Teams: GA. Agent 365: GA (May 2026), alongside.",
+   "say": "The context your people use in Copilot can power the agents in your own applications and channels, built once and governed in one place.",
+   "ask": "Where outside Copilot would an agent with your business context help most: an application, a website, a channel?"
+  },
+  {
+   "k": "dev",
+   "n": "The IQs in the developer workflow (GitHub)",
+   "iqs": [
+    "work",
+    "fabric",
+    "foundry"
+   ],
+   "logos": [
+    "code",
+    "workiq",
+    "fiq"
+   ],
+   "line": "Developers already work in GitHub with Copilot. Connect Work IQ, Fabric IQ and Foundry IQ to GitHub Copilot through MCP, so it codes with the business meaning, the decisions and the approved knowledge, then ship agents that carry the same context.",
+   "uc": "GitHub Copilot that knows the business: specs, KPIs and decisions behind the code, and agents built on the same IQs",
+   "how": [
+    "Connect the IQs to GitHub Copilot as MCP servers (VS Code agent mode, Copilot CLI, the coding agent).",
+    "Add the IQ Experience Builder as an Agent Skill, so a product team can envision its own use case.",
+    "Build the first agent from the repo on Microsoft Foundry with the same IQs as tools; evaluate it in CI.",
+    "Govern alongside: Agent 365 and Microsoft Entra Agent ID for the agents, GitHub Advanced Security for the code."
+   ],
+   "where": [
+    "GitHub Copilot",
+    "Microsoft Foundry",
+    "Visual Studio Code"
+   ],
+   "status": "MCP in VS Code, Copilot CLI and the cloud agent: GA. Fabric IQ MCP (semantic models, read-only): GA. Work IQ MCP server: GA. Foundry IQ knowledge bases as MCP servers: on the GA service. Fabric IQ ontologies in GitHub Copilot and Foundry IQ skills for Copilot CLI: preview.",
+   "say": "Bring your business context into the tools your developers already use, so the code and the agents they ship start from what your business already knows.",
+   "ask": "Which product team would gain most if GitHub Copilot knew the business: the specs, the KPIs and the decisions behind the code?"
+  },
+  {
+   "k": "meaning",
+   "n": "One business meaning for every agent",
+   "iqs": [
+    "fabric",
+    "foundry"
+   ],
+   "logos": [
+    "ontology",
+    "fabric",
+    "foundry"
+   ],
+   "line": "Fabric data agents answer from the same semantic models as the reports, and Foundry agents and Copilot Studio reuse them, so every agent counts revenue, margin or downtime the same way. The ontology (preview) adds entities, relationships and actions across systems; OneLake mirroring and shortcuts bring the other platforms in, alongside them.",
+   "uc": "Agents that use the same definitions as the reports leaders trust",
+   "how": [
+    "Pick the semantic model behind the most-used reports.",
+    "Publish a Fabric data agent on it and call it from Copilot Studio and a Foundry agent.",
+    "Mirror or shortcut the other platforms into OneLake instead of copying them.",
+    "Introduce the ontology where operations need entities and actions, and say it is in preview."
+   ],
+   "where": [
+    "Microsoft Fabric",
+    "Microsoft Foundry",
+    "Copilot Studio"
+   ],
+   "status": "Semantic models and Fabric data agents: GA (a data agent takes up to five sources, ontologies and Microsoft Graph included). Ontologies and the ontology MCP server: preview. OneLake shortcuts and mirrored items as Foundry IQ sources: preview.",
+   "say": "Every assistant uses the same definitions as the reports your leaders trust, so the answers agree.",
+   "ask": "Which numbers do different teams define differently today?"
+  }
+ ],
+ "PAIRS": {
+  "work": {
+   "fabric": "Work IQ knows who is involved and what was decided; Fabric IQ adds the governed numbers they decide on, from the semantic models leaders already trust.",
+   "foundry": "Adds the approved policies, procedures and playbooks, permission-aware, so the answer follows the rules, not only the conversation.",
+   "web": "Adds what is changing outside (regulations, markets, weather, competitors), cited and fresh."
+  },
+  "fabric": {
+   "work": "Adds who owns the metric, the meeting where it is discussed and the follow-up in Teams and Outlook: the number reaches the people who act on it.",
+   "foundry": "Adds the documents behind the number (contracts, procedures, incident reports): the why behind the what.",
+   "web": "Adds the outside signal that moves the number: prices, regulations, demand."
+  },
+  "foundry": {
+   "work": "Adds people context: who wrote the policy, who to ask and what the team decided last week.",
+   "fabric": "Adds the business meaning and the numbers, so answers cite the KPI and not only the document.",
+   "web": "Adds fresh, cited public evidence next to the internal knowledge."
+  },
+  "web": {
+   "work": "Turns a market signal into action with the right people, meetings and follow-ups.",
+   "fabric": "Weighs the signal against internal performance: what it means for the numbers.",
+   "foundry": "Matches the signal to internal policies and playbooks: what the company does about it."
+  }
+ },
+ "OUTSIDE": [
+  {
+   "k": "mcp",
+   "n": "MCP servers: any agent, any host",
+   "iqs": [
+    "work",
+    "fabric",
+    "foundry",
+    "web"
+   ],
+   "d": "Each IQ reaches agents through MCP: the Work IQ MCP server, Fabric IQ MCP for the semantic models, every Foundry IQ knowledge base (each one is an MCP server) and Web IQ as an MCP tool. The Foundry Toolbox puts governed tools behind one MCP endpoint. GitHub Copilot, Copilot Studio, Foundry agents and other MCP hosts call the same context.",
+   "status": "Work IQ APIs (MCP, A2A, REST): GA (Jun 2026). Fabric IQ MCP: GA. Foundry IQ: GA service. Foundry Toolbox: GA. Check the current access on the Web IQ page before you offer it."
+  },
+  {
+   "k": "foundry",
+   "n": "Microsoft Foundry agents",
+   "iqs": [
+    "foundry",
+    "fabric",
+    "web",
+    "work"
+   ],
+   "d": "Prompt and hosted agents in Foundry Agent Service, or code-first with Microsoft Agent Framework: Foundry IQ knowledge bases, Fabric data agents, Web IQ, Work IQ and MCP tools in one agent, traced and evaluated in Foundry, published to Microsoft 365 Copilot, Teams or their own applications.",
+   "status": "Agent Framework 1.0 (Apr 2026). Work IQ in Foundry: GA. Fabric IQ in Foundry: preview. A2A in Foundry: preview. Publishing to Microsoft 365 Copilot and Teams: GA."
+  },
+  {
+   "k": "studio",
+   "n": "Copilot Studio agents",
+   "iqs": [
+    "foundry",
+    "fabric",
+    "work"
+   ],
+   "d": "Makers add Work IQ, Fabric data agents, Foundry IQ and SharePoint knowledge, and publish to Teams, Microsoft 365 Copilot, websites and other channels. Use is billed in Copilot Credits.",
+   "status": "Work IQ in Copilot Studio: GA (Oct 2026). Fabric data agents in Copilot Studio: GA (Sep 2026). Foundry IQ in Copilot Studio: confirm the current state before quoting."
+  },
+  {
+   "k": "plugins",
+   "n": "Business plugins and Copilot extensibility",
+   "iqs": [
+    "work"
+   ],
+   "d": "Business plugins capture a process once (steps, approvals, data and trusted sources), and can be built wherever agents run: Microsoft Copilot, GitHub Copilot and Microsoft Foundry, through MCP. Copilot connectors (GitHub included) bring line-of-business content into Work IQ; declarative agents and API plugins extend Microsoft 365 Copilot.",
+   "status": "Business plugins: new at Ignite (Frontier program), no release state to quote. Copilot connectors: GA."
+  },
+  {
+   "k": "apps",
+   "n": "Their own applications and workflows",
+   "iqs": [
+    "foundry",
+    "fabric",
+    "work"
+   ],
+   "d": "Applications call a Foundry IQ knowledge base for retrieval, query Fabric through its SQL and GraphQL endpoints and the semantic models, and reach Work IQ through its REST API. Power Automate and Logic Apps run the event-driven steps.",
+   "status": "Work IQ REST API: GA. Microsoft 365 Copilot Chat API: preview."
+  },
+  {
+   "k": "github",
+   "n": "GitHub Copilot and the developer loop",
+   "iqs": [
+    "work",
+    "fabric",
+    "foundry"
+   ],
+   "d": "The IQs as MCP servers in GitHub Copilot, the IQ Experience Builder as an Agent Skill, and the agents built from the repo on Foundry with the same IQs: see Bring the IQs into GitHub.",
+   "status": "MCP in VS Code, Copilot CLI and the cloud agent: GA. Agent Skills: supported in VS Code and Visual Studio."
+  },
+  {
+   "k": "gov",
+   "n": "Governed alongside",
+   "iqs": [],
+   "d": "Agent 365 sits alongside Microsoft IQ, not inside it: it gives IT one place to observe, govern and secure every agent, with Microsoft Entra Agent ID and Purview. Microsoft IQ is the context; Agent 365 governs the agents. Enterprise MCP allow and deny lists control which MCP servers GitHub Copilot can use.",
+   "status": "Agent 365: GA (May 2026). Enterprise MCP allow and deny lists: GA."
+  }
+ ],
+ "GHIQ": {
+  "n": "Bring the IQs into GitHub",
+  "line": "Their developers already work in GitHub with Copilot, and their business already runs on Microsoft 365 Copilot and Power BI. Bring Work IQ, Fabric IQ and Foundry IQ into the developer workflow, then into every agent they ship.",
+  "rule": "Microsoft 365 Copilot 1,000+ seats, GitHub 100+ seats (Copilot or Enterprise) and Power BI high (10,000+ monthly users, or 1,000+ at half of the eligible seats).",
+  "why": [
+   "The developers who will build the agents already have GitHub Copilot: meet them where they work.",
+   "Context beats code: with the IQs connected, GitHub Copilot works from the business meaning (Fabric IQ), the decisions and specs (Work IQ) and the approved knowledge (Foundry IQ), with each developer’s own access.",
+   "The same connections carry into the agents they ship on Foundry: build with the IQs, ship with the IQs."
+  ],
+  "steps": [
+   {
+    "t": "Connect the IQs as MCP servers",
+    "d": "In GitHub Copilot (VS Code agent mode, Copilot CLI or the cloud agent): the Work IQ MCP server for people, meetings, mail and files; Fabric IQ MCP for the semantic models; a Foundry IQ knowledge base (each one is an MCP server) for approved documents; Web IQ as an MCP tool; Microsoft Learn for product documentation. IT keeps control with enterprise MCP allow and deny lists."
+   },
+   {
+    "t": "Bring GitHub into Work IQ too",
+    "d": "The GitHub Copilot connectors bring repository knowledge and pull requests into Work IQ, so Copilot and every agent know the engineering work as well."
+   },
+   {
+    "t": "Add the skill",
+    "d": "Add the IQ Experience Builder as an Agent Skill in .github/skills/, so any product team can envision a use case on its own business process and build the experience from GitHub Copilot. Foundry IQ skills for Copilot CLI (preview) help build the knowledge bases."
+   },
+   {
+    "t": "Build the first agent from the repo",
+    "d": "The Foundry Toolkit for VS Code or Microsoft Agent Framework, with the same IQs as tools; tracing and evaluations in Foundry (the AI Ops pillar), with evaluations run from GitHub Actions (preview)."
+   },
+   {
+    "t": "Make it real",
+    "d": "The IQ Accelerator deploys an industry pack with GitHub Copilot into the customer’s own subscription and Fabric workspace: a working agent on the four IQs, ready to tailor."
+   },
+   {
+    "t": "Govern alongside",
+    "d": "Agent 365 and Microsoft Entra Agent ID for every agent; GitHub Advanced Security for the code."
+   }
+  ],
+  "mcp": [
+   {
+    "n": "Work IQ MCP server",
+    "iq": "work",
+    "st": "GA (Jun 2026)",
+    "d": "People, meetings, mail, chats and files the developer can already see: the decisions and specs behind the code. Copilot CLI quickstart on Microsoft Learn."
+   },
+   {
+    "n": "Fabric IQ MCP",
+    "iq": "fabric",
+    "st": "GA",
+    "d": "Power BI semantic models and reports, read-only, with the developer’s own access. The earlier remote Power BI endpoint is in preview; Fabric IQ ontologies in GitHub Copilot are in preview."
+   },
+   {
+    "n": "Foundry IQ knowledge base",
+    "iq": "foundry",
+    "st": "GA service",
+    "d": "Every knowledge base is a standalone MCP server: approved documents with agentic retrieval and each caller’s permissions."
+   },
+   {
+    "n": "Web IQ",
+    "iq": "web",
+    "st": "Available",
+    "d": "Cited, current public evidence as an MCP tool in VS Code or Copilot CLI, on a paid Azure subscription."
+   },
+   {
+    "n": "Microsoft Learn MCP server",
+    "iq": "",
+    "st": "",
+    "d": "Current Microsoft documentation and code samples."
+   }
+  ],
+  "proof": "This page was built that way: GitHub Copilot with the Power BI, Work IQ and Microsoft Learn MCP servers and an Agent Skill read the sources, applied the rules and wrote the guidance.",
+  "commercial": [
+   "GitHub AI credits are in AI Flex Plan scope: GitHub usage joins the AI consumption baseline (a GitHub Flex Plan covers GitHub-only commitments).",
+   "Agent Build credits (Service-Specific CACO, 33% up to $500K) cover Foundry and GitHub growth.",
+   "GitHub is a Frontier workload for Corp ECIF (at least 60% of first-year ACR from Databases, Fabric, Foundry and GitHub)."
+  ],
+  "ask": "Which product team would gain most if GitHub Copilot knew the business: the specs, the KPIs and the decisions behind the code?",
+  "status": "Give a release state per capability, never one for Microsoft IQ: the MCP servers above carry their own states (read 30 Nov 2026), and business plugins have none to quote yet.",
+  "src": [
+   {
+    "t": "Fabric IQ MCP (Microsoft Learn, 10 Nov 2026)",
+    "u": "https://learn.microsoft.com/en-us/fabric/iq/connectors/fabric-iq-mcp"
+   },
+   {
+    "t": "Work IQ MCP in GitHub Copilot CLI (Microsoft Learn, 25 Sep 2026)",
+    "u": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/quickstart/github-copilot-cli"
+   },
+   {
+    "t": "Foundry IQ knowledge bases as MCP servers (Microsoft Learn, 9 Nov 2026)",
+    "u": "https://learn.microsoft.com/en-us/azure/search/agentic-retrieval-how-to-retrieve"
+   },
+   {
+    "t": "Foundry IQ skills for GitHub Copilot CLI (preview)",
+    "u": "https://learn.microsoft.com/en-us/azure/search/agentic-retrieval-how-to-install-foundry-iq-skills"
+   },
+   {
+    "t": "What’s new with Web IQ: Ignite 2026 edition (17 Nov 2026)",
+    "u": "https://techcommunity.microsoft.com/blog/azuredevcommunityblog/whats-new-with-web-iq-ignite-2026-edition/4574183"
+   },
+   {
+    "t": "Introducing the new Microsoft IQ (17 Nov 2026)",
+    "u": "https://azure.microsoft.com/en-us/blog/introducing-the-new-microsoft-iq-putting-your-organizations-intelligence-to-work-in-every-agent/"
+   },
+   {
+    "t": "MCP allowlists in enterprise managed settings (GitHub, 6 Aug 2026)",
+    "u": "https://github.blog/changelog/2026-08-06-mcp-allowlists-in-enterprise-managed-settings/"
+   },
+   {
+    "t": "Copilot connectors in Work IQ APIs (Microsoft Learn, 18 Nov 2026)",
+    "u": "https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/connectors-in-work-iq-apis"
+   }
+  ]
+ },
+ "MOTION": {
+  "order": [
+   "fgb",
+   "gb",
+   "flex",
+   "fa"
+  ],
+  "line": "Fabric Go Big builds the foundation, Go Big wins the workload, AI Flex Plan wins the commitment.",
+  "fgb": {
+   "n": "Fabric Go Big",
+   "short": "Fabric Go Big",
+   "c": "#0F7B6C",
+   "line": "Builds the data foundation: OneLake and Fabric, with Fabric IQ on top."
+  },
+  "gb": {
+   "n": "Foundry Go Big",
+   "short": "Go Big",
+   "c": "#D9601F",
+   "line": "Wins the agent workload: frontier models and agents on Foundry, grounded in Foundry IQ."
+  },
+  "flex": {
+   "n": "AI Flex Plan",
+   "short": "AI Flex Plan",
+   "c": "#6B2FB3",
+   "line": "Wins the commitment: one plan across Foundry, Copilot Credits, GitHub AI, Security and Microsoft IQ."
+  },
+  "fa": {
+   "n": "Frontier Accelerate",
+   "short": "Land",
+   "c": "#2563C9",
+   "line": "Lands the first scenario: Technical Workshop, Cloud Accelerate Factory and the IQ Experience Builder."
+  }
+ },
+ "PATHN": {
+  "mcae": "MACC on MCA-E",
+  "renewal": "Renewing MACC",
+  "midterm": "Mid-term MACC on EA",
+  "nomacc": "No MACC",
+  "blocked": "Blocked from MCA-E",
+  "unknown": "Agreement to confirm"
+ },
+ "INTERNAL_TERMS": [
+  "ACR",
+  "pipeline",
+  "archetype",
+  "propensity",
+  "priority score",
+  "tier ",
+  "PBO",
+  "MACC",
+  "ACD",
+  "Go Big",
+  "EmpGuide",
+  "Deal Desk",
+  "CACO",
+  "ECIF",
+  "empowerment",
+  "quota",
+  "attainment",
+  "MSX",
+  "milestone",
+  "Microsoft Confidential",
+  "AWS",
+  "Bedrock",
+  "Vertex",
+  "Google",
+  "Databricks",
+  "Snowflake",
+  "Salesforce"
+ ],
+ "LAY": {
+  "W": {
+   "k": "W",
+   "n": "Work IQ",
+   "iq": "work",
+   "rep": "How your people work",
+   "sig": "Microsoft 365 Copilot seats"
+  },
+  "B": {
+   "k": "B",
+   "n": "Fabric IQ",
+   "iq": "fabric",
+   "rep": "The state of the business",
+   "sig": "Power BI, Fabric and Azure Databricks"
+  },
+  "K": {
+   "k": "K",
+   "n": "Foundry IQ",
+   "iq": "foundry",
+   "rep": "Institutional knowledge",
+   "sig": "Azure AI Search"
+  },
+  "X": {
+   "k": "X",
+   "n": "Web IQ",
+   "iq": "web",
+   "rep": "The real world",
+   "sig": "Web IQ and Grounding with Bing"
+  },
+  "A": {
+   "k": "A",
+   "n": "Agent builders",
+   "iq": "foundry",
+   "rep": "Who consumes the IQs",
+   "sig": "Microsoft Foundry and Copilot Studio"
+  }
+ },
+ "LVN": {
+  "hi": "High",
+  "em": "Emerging",
+  "no": "None"
+ },
+ "PSTATE": {
+  "none": "No IQ pipeline",
+  "thin": "Thin IQ pipeline",
+  "flight": "IQ pipeline in flight"
+ },
+ "PCASE": {
+  "protect": {
+   "t": "Protect",
+   "d": "IQ pipeline in flight: commit the rest, clear the blockers and keep usage current."
+  },
+  "refresh": {
+   "t": "Refresh",
+   "d": "Retrieval or web grounding runs at scale with little or no IQ pipeline: open the milestones so the run rate is not the ceiling."
+  },
+  "create": {
+   "t": "Create",
+   "d": "The context estate is there (tier 1 to 3) but no IQ pipeline is in flight: create the first IQ milestone behind one starter scenario."
+  },
+  "later": {
+   "t": "Later",
+   "d": "Emerging or below threshold, with no IQ pipeline in flight: one workshop module, partner-led or digital motions first."
+  }
+ },
+ "PLAY": {
+  "workshop": "Technical Workshop",
+  "caf": "Cloud Accelerate Factory",
+  "credits": "Agent credits",
+  "fde": "Microsoft Frontier Company",
+  "flex": "AI Flex Plan",
+  "frontier": "Frontier Public nomination"
+ },
+ "USEP": {
+  "ttd": {
+   "n": "Turn on talk to your data",
+   "s": "Talk to data"
+  },
+  "fiqsp": {
+   "n": "Foundry IQ on SharePoint",
+   "s": "SharePoint"
+  },
+  "cowork": {
+   "n": "Work IQ in use: Copilot Cowork",
+   "s": "Cowork"
+  },
+  "pillars": {
+   "n": "Close the Foundry pillars",
+   "s": "Pillars"
+  },
+  "ghiq": {
+   "n": "Bring the IQs into GitHub",
+   "s": "GitHub"
+  }
+ },
+ "FLEXP": {
+  "mcae": {
+   "t": "MACC on MCA-E",
+   "s": "MACC on MCA-E: add it inside the MACC, where it decrements the MACC and inherits the ACD"
+  },
+  "renewal": {
+   "t": "Renewing MACC",
+   "s": "MACC ends by {renewBy}: add it at the renewal, on MCA-E"
+  },
+  "midterm": {
+   "t": "Mid-term MACC on EA",
+   "s": "EA mid-term: commit to AI through a Pre-Purchase Plan now, then AI Flex Plan at the renewal"
+  },
+  "nomacc": {
+   "t": "No MACC",
+   "s": "no MACC: AI Flex Plan on MCA-E as the first commitment"
+  },
+  "unknown": {
+   "t": "Agreement to confirm",
+   "s": "confirm the agreement and MACC with the CE first"
+  }
+ },
+ "commercials": {
+  "schema": "miq-commercials/2",
+  "asOf": "30 Nov 2026",
+  "asOfISO": "2026-11-30",
+  "refreshAfterDays": 30,
+  "headline": "Microsoft IQ has no SKU. Fund the build, and let the usage flow through what the customer already buys.",
+  "oneLine": "Fabric Go Big builds the foundation, Foundry Go Big wins the workload, AI Flex Plan wins the commitment. Microsoft IQ rides on all three: lead with one scenario, fund the build with Frontier Accelerate, and capture the AI spend in one plan where two or more workloads run.",
+  "internal": "Internal only. Terms change: confirm current terms in EmpGuide or with your CE and Deal Desk before you quote.",
+  "embargo": {
+   "until": "2026-11-17",
+   "before": "AI Flex Plan is Microsoft internal and under embargo until GA at Ignite on 17 Nov 2026. Do not share it with the customer yet.",
+   "after": "AI Flex Plan is generally available on MCA-E since 17 Nov 2026. Use the customer pitch (NDA) at aka.ms/AIFlexPlanPitch."
+  },
+  "noSku": "Microsoft IQ is not a new SKU, bundle or price. Customers use it through their existing Microsoft 365, Copilot, Fabric, Foundry, GitHub and Azure licenses and consumption, and are billed for the components they use. The primary motion is Microsoft 365 E7 plus Azure consumption; a MACC can be part of the deal, and AI Flex Plan supports a scoped commitment to Copilot Credits and Foundry usage.",
+  "quota": "IQ usage retires quota in the matching bucket: Foundry IQ and Web IQ to ACR Foundry; Work IQ (agent use, in Copilot Credits) to ACR Copilot Studio; Fabric IQ to ACR Fabric.",
+  "seq": {
+   "line": "Fabric Go Big builds the foundation, Go Big wins the workload, AI Flex Plan wins the commitment.",
+   "fgb": "Fabric Go Big: land OneLake and Fabric, and Fabric IQ on top. Fund it with Frontier Accelerate for Azure (Migration ECIF, Factory, Corp ECIF for Frontier projects).",
+   "gb": "Foundry Go Big: land the agent workload on Foundry with frontier models, grounded in Foundry IQ. Agent Build credits first, empowerment only as needed.",
+   "flex": "AI Flex Plan: one commitment across Foundry, Copilot Credits, GitHub AI, Security and Microsoft IQ, inside the MACC; the path follows the MACC.",
+   "fa": "Frontier Accelerate: land the first scenario with the Technical Workshop, the Cloud Accelerate Factory and the IQ Experience Builder."
+  },
+  "goBig": {
+   "n": "Foundry Go Big",
+   "what": "Lead with frontier GPT-6 (Astra, Sol, Luna) on Microsoft Foundry, with unconstrained capacity in Global Standard and Data Zones, competitive commercials and delivery offers. Measured on Azure OpenAI ACR and PBO.",
+   "iq": "Every Go Big agent needs context. Ground it in Foundry IQ knowledge bases (SharePoint, OneLake, the web) and in Fabric IQ, so the first agent is the first of many on the same context. Foundry IQ and Web IQ usage counts as Foundry consumption (ACR Foundry) and lights up the Tools & IQ pillar.",
+   "position": "Sell the capacity. Attach a workflow. Use the model moment to open one agentic workflow: agents add tokens (1.3x to 3.5x per task versus basic chat, illustrative), anchor identity, knowledge and controls in Foundry, and pull through platform services beyond tokens.",
+   "whyFoundry": [
+    "Higher quality at a lower cost per task: Astra and Sol top the quality index and finish agentic tasks earlier models could not",
+    "Enterprise performance: 99.9% reliability and 99% latency SLAs; pay as you go or provisioned throughput; Global, Regional or Data Zone",
+    "Built on trust: enterprise security, Responsible AI, content safety and the Customer Copyright Commitment",
+    "Platform for scale: build, run and govern agents with Microsoft IQ, Agent 365 and the Foundry control plane"
+   ],
+   "levers": [
+    {
+     "k": "paygo",
+     "v": "Up to 25%",
+     "t": "PAYGO empowerment on GPT-5 and GPT-6",
+     "d": "Customers with an active MACC of $1M+ a year; 20% without a MACC. Net-new workloads on eligible models (aka.ms/AOAIEmpowerment). Authorization Blue.",
+     "ref": "EmpGuide 3509",
+     "u": "https://empguide.trafficmanager.net/concession/3509",
+     "ends": "2026-12-31"
+    },
+    {
+     "k": "ptu",
+     "v": "Up to 10%",
+     "t": "PTU reservations",
+     "d": "10% on 1-month and 5% on 12-month reservations; Global, Data Zone and Regional. For steady, latency-sensitive volume. PTU draws down before an AI Flex Plan.",
+     "ref": "EmpGuide 3261",
+     "u": "https://empguide.trafficmanager.net/concession/3261",
+     "ends": "2027-07-31"
+    },
+    {
+     "k": "caco",
+     "v": "33%",
+     "t": "Agent Build credits (Service Specific CACO)",
+     "d": "33% credits on incremental eligible ACR, up to $500K, at 3:1 ROI on first-year incremental ACR. Foundry and GitHub. Request through Frontier Accelerate for Azure.",
+     "ref": "SS-CACO",
+     "u": "",
+     "ends": ""
+    },
+    {
+     "k": "ede",
+     "v": "18% | 25%",
+     "t": "Factory delivery and Agents EDE",
+     "d": "Cloud Accelerate Factory: no-cost, hands-on delivery for eligible, approved scope (build and test agents, reference architectures, hand over for UAT). Agents EDE (paid Unified): 18% single year, 25% multi year, to reach production.",
+     "ref": "CAF; Agents EDE",
+     "u": "",
+     "ends": ""
+    }
+   ],
+   "rules": [
+    "Discounts do not stack; the 20 to 25% is off the list PAYG price.",
+    "PAYGO empowerment and Agent Build credits can combine.",
+    "Not available in CSP; the Go Big offer is separate from P3.",
+    "Existing PTU empowerment of up to 10% remains available.",
+    "If 25% is not enough to win, go to Deal Desk early with evidence (aka.ms/askdealdesk)."
+   ],
+   "sequence": [
+    {
+     "t": "Confirm fit",
+     "d": "Agree the use case, the model and the production plan; bring in Cloud Accelerate Factory or Agent Factory when delivery effort is the blocker."
+    },
+    {
+     "t": "Compare offers",
+     "d": "Align workload, performance, region and term; include existing entitlements and reservation economics; size the economic gap to the competitor."
+    },
+    {
+     "t": "Credits first",
+     "d": "Size Agent Build credits (SS-CACO) to the year-one gap and the incremental consumption milestones. If that wins, stop there."
+    },
+    {
+     "t": "Empowerment only as needed",
+     "d": "Use field empowerment only for a recurring price gap, tied to a defined workload commitment and approved scope (EmpGuide 3509, 3261)."
+    },
+    {
+     "t": "Escalate early",
+     "d": "Bring exceptions to Deal Desk early with competitor evidence, the consumption plan and the specific approval request."
+    }
+   ],
+   "compete": "Bedrock or Vertex discount pressure: lead with model diversity and present Anthropic models together with more aggressive Azure OpenAI commercials as one combined offer. Tie investment to first-party Azure consumption, not Marketplace spend. Frontier Accelerate for ACO under $500K, Deal Desk above. Never incent Anthropic-only deals.",
+   "msx": "Tag the workload in MSX: AI: Azure OpenAI (PAYGO) or AI: Azure OpenAI (PTU), plus Hosted Agents. Reporting: the Foundry Models dashboard and the weekly field report.",
+   "mails": [
+    {
+     "t": "Model capability led",
+     "d": "For customers already on GPT models: move to GPT-6 for quality and lower cost per task, with capacity in Global Standard and Data Zones."
+    },
+    {
+     "t": "Agentic led",
+     "d": "For a defined business process: propose one agent, built with Agent Build credits and Factory delivery, run and governed on Foundry."
+    }
+   ],
+   "capacity": "Capacity follows the UAT process: coach customers to request Global or Data Zone deployments; request quota at aka.ms/oai/stuquotarequest.",
+   "rule": "A Go Big candidate on this page: Foundry $250K or more over the last 12 months, or $50K or more of Foundry pipeline open (the bars of the Foundry propensity views)."
+  },
+  "fabricGoBig": {
+   "n": "Fabric Go Big",
+   "what": "The FY27 Fabric seller motion, not a single discount program: establish OneLake as the enterprise data and governance foundation, modernize analytics onto Fabric and expand Fabric in high-value data estates, using the investment and delivery levers of Frontier Accelerate for Azure.",
+   "iq": "Fabric IQ runs on the foundation Fabric Go Big builds: the semantic models (generally available), Fabric data agents (generally available) and the ontology (preview). Connect Foundry agents to Fabric IQ so they run on the same business definitions as the reports, and for every Fabric customer, position building their agent platform with Foundry.",
+   "motions": [
+    {
+     "t": "P to F",
+     "d": "Power BI Premium P SKUs to Fabric F SKUs: the largest Power BI estates move first, and talk to your data comes with them."
+    },
+    {
+     "t": "Synapse and ADF to Fabric",
+     "d": "Modernize warehouses and pipelines onto Fabric, with Migration Factory and migration funding."
+    },
+    {
+     "t": "Real-Time Intelligence and Fabric IQ",
+     "d": "Operational signals and the business meaning on one platform: the ontology (preview) adds entities, relationships and actions."
+    },
+    {
+     "t": "OneLake attach and surround",
+     "d": "Bring other platforms into OneLake with mirroring and shortcuts, alongside what the customer runs, Azure Databricks included."
+    },
+    {
+     "t": "Dataverse",
+     "d": "Business application data in OneLake, ready for Fabric IQ and agents."
+    }
+   ],
+   "levers": [
+    {
+     "k": "corp",
+     "v": "$500K+ ACR",
+     "t": "Corp ECIF and ACO (Frontier workloads)",
+     "d": "Post-sales projects over $500K ACR where at least 60% of first-year ACR comes from Frontier workloads: Databases, Fabric, Foundry and GitHub. Below that mix, local Field ECIF.",
+     "ref": "Frontier Accelerate for Azure"
+    },
+    {
+     "k": "field",
+     "v": "All sizes",
+     "t": "Field ECIF and ACO",
+     "d": "Pre-sales for every Azure workload and size; post-sales for the other workloads over $500K ACR. Conditional, service-specific and time-based ACO (CACO, SS-CACO, TACO) accelerate MCA-E consumption.",
+     "ref": "Frontier Accelerate for Azure"
+    },
+    {
+     "k": "partner",
+     "v": "$5K to $500K",
+     "t": "Partner-nominated",
+     "d": "Below the large-deal threshold: pre-sales about $50K to $500K, post-sales $5K to $500K (a smaller ceiling for SMB).",
+     "ref": "Frontier Accelerate for Azure"
+    },
+    {
+     "k": "migr",
+     "v": "Up to $500K",
+     "t": "Migration ECIF",
+     "d": "ECIF up to $500K at 5:1 ROI for P to F, Synapse to Fabric and ADF to Fabric (FY27 recap, Oct 2026).",
+     "ref": "ECIF"
+    },
+    {
+     "k": "factory",
+     "v": "No cost",
+     "t": "Cloud Accelerate Factory and Migration Factory",
+     "d": "Microsoft-funded delivery for committed, deployment-ready projects. Nominate P to F to Migration Factory at aka.ms/cmf in MCEM stages 1 to 3; engage Factory before the ECIF request where a dedicated pool migrates.",
+     "ref": "aka.ms/cmf"
+    },
+    {
+     "k": "f50",
+     "v": "50% or less",
+     "t": "Fabric 50% Challenge (pilot)",
+     "d": "Up to 20 nominated customers: MCA or MCA-E with a MACC, $1M+ ACR and F64 or larger. Targets the tools moved to Fabric at 50% or less of today’s cost, with migration and dual run co-funded. Approval first.",
+     "ref": "Fabric 50 program"
+    }
+   ],
+   "process": [
+    "Qualify the Fabric opportunity in MSX: modernization, P to F, a competitive conversion, Fabric IQ or Real-Time Intelligence, or OneLake surround.",
+    "Pick the investment path: Corp ECIF and ACO for large Frontier projects, Field ECIF and ACO for mixed workloads, partner-nominated below the large-deal threshold.",
+    "Bring in the Factory when deployment capacity is the constraint.",
+    "Nominate through the Sales Agent experience, or the Frontier Accelerate for Azure Tool through H1 (aka.ms/FrontierAccelerateForAzure-Tool); P to F through Migration Factory (aka.ms/cmf).",
+    "Fabric 50 is approval-led: never a generic concession."
+   ],
+   "flexNote": "Fabric F SKU capacity and reservations do not draw down AI Flex Plan: Fabric IQ paid through Fabric capacity stays on Fabric capacity. A Fabric IQ experience paid through Copilot Credits can draw the plan down. The same usage is never charged twice.",
+   "avoid": [
+    "Telling every Fabric Go Big account it gets 50% off: that is the Fabric 50 pilot only.",
+    "Positioning against Azure Databricks: OneLake surrounds and connects the estate.",
+    "Quoting Fabric reservation pricing without checking the commercial system first."
+   ],
+   "rule": "Fabric Go Big on this page: on the Fabric Go Big program list (OU pages), or a fit: Fabric $100K or more over the last 12 months, or Power BI high with Fabric or Databricks at $50K or more."
+  },
+  "flex": {
+   "what": "One dollar commitment for 1 or 3 years, paid monthly or upfront, drawn down by eligible Microsoft AI usage across the portfolio. GA Nov 17, 2026 on MCA-E only: not EA, and CSP comes later.",
+   "scope": [
+    "Microsoft Foundry: first-party models and agent services (models bought through Marketplace are excluded)",
+    "Microsoft Copilot Credits: usage-based Copilot, Cowork, Copilot Studio, Fabric, Dynamics 365, Windows 365 for Agents and Contact Center Intelligence",
+    "GitHub AI Credits",
+    "Microsoft Security Copilot and Project Perception (Security Compute Units beyond those in ME5 and ME7)",
+    "Microsoft IQ: Work IQ, Web IQ, Foundry IQ and Fabric IQ (Fabric IQ billed through Copilot Credits)"
+   ],
+   "notInScope": "Per-user licenses (Microsoft 365 Copilot seats, ME7) stay on the agreement; Fabric capacity and other Azure consumption stay on the MACC; Sentinel and Defender for Cloud go to the separate Security Flex Plan.",
+   "how": [
+    {
+     "t": "Commit",
+     "d": "A dollar amount for 1 or 3 years; minimum $3K a year. The full amount is usable from day one."
+    },
+    {
+     "t": "Draw down",
+     "d": "Eligible AI usage burns it down. A steady monthly minimum; usage ahead of it is caught up on a later bill; charges never exceed the commitment. Unused value rolls over month to month and is forfeit at term end."
+    },
+    {
+     "t": "Inside the MACC",
+     "d": "Decrements the MACC and inherits the ACD. Up to 15% field empowerment where needed, recommended at $100K+ a year. No MACC or ME7 required."
+    },
+    {
+     "t": "MCA-E only",
+     "d": "Not EA or CSP at launch. Azure credits (ACO, sponsorship, access credits) cannot pay it down."
+    },
+    {
+     "t": "Quota follows usage",
+     "d": "Usage, not signature, retires quota, in the matching bucket: Foundry, Foundry IQ and Web IQ to ACR Foundry; Copilot Credits and Work IQ to ACR Copilot Studio; GitHub to ACR GitHub Copilot; Security Copilot and Perception to ACR Sentinel; Fabric IQ to ACR Fabric."
+    }
+   ],
+   "position": "Position flexibility, not a discount: one commitment across Foundry, Copilot, GitHub and Security AI, the freedom to shift the mix as priorities change, simpler purchasing and FinOps for AI. It does not necessarily beat MACC or PAYGO pricing.",
+   "say": [
+    "One commitment across Foundry, Copilot, GitHub and Security AI.",
+    "Shift the mix as priorities change, inside one plan.",
+    "The full amount is usable across the term, unlike monthly use-it-or-lose-it packs.",
+    "It sits inside the MACC, decrements it and inherits the ACD.",
+    "A three-year commitment is a three-year window to use it."
+   ],
+   "avoid": [
+    "Selling it as cheaper: it does not necessarily beat MACC or PAYGO pricing.",
+    "Stalling in-flight deals to wait for AI Flex Plan.",
+    "Converting healthy PAYGO just because an account is targeted.",
+    "Speculating on CSP timing: MCA-E only at launch.",
+    "Closing without a credible owner and a plan for deployment, adoption and consumption."
+   ],
+   "objections": [
+    {
+     "hear": "My ACD is already high.",
+     "say": "Land the value of one flexible plan; there is no incremental discount above a 15% ACD, and Deal Desk engages at 15% or higher."
+    },
+    {
+     "hear": "I don’t know my AI spend yet.",
+     "say": "Stay on PAYGO now and revisit when the use cases firm up; FinOps for AI forecasts it."
+    },
+    {
+     "hear": "We buy through CSP.",
+     "say": "Not available at launch; follow the customer’s buying channel."
+    },
+    {
+     "hear": "Can I fence it to Foundry?",
+     "say": "No: fluid use across eligible services is the design. A GitHub-only or security-only commitment has its own Flex Plan."
+    }
+   ],
+   "whenLead": [
+    "MCA-E supported, or will be at the MACC renewal",
+    "Meaningful AI consumption across two or more workloads",
+    "Looking for a flexible way to consume across Microsoft AI",
+    "Competition needs a comparable flexible construct"
+   ],
+   "notYet": [
+    "Blocked from MCA-E or not available in market: commit through a Pre-Purchase Plan (P3) or Credit Packs",
+    "Buys through CSP: follow the customer’s buying channel",
+    "AI spend is new or uncertain: stay on PAYGO and revisit"
+   ],
+   "paths": [
+    {
+     "k": "mcae",
+     "t": "MACC on MCA-E",
+     "say": "“I’m already on new commerce.”",
+     "d": "Add AI Flex Plan to the MCA-E footprint, inside the MACC with its ACD."
+    },
+    {
+     "k": "midterm",
+     "t": "Mid-term MACC on EA",
+     "say": "“I love my EA: help me commit to AI.”",
+     "d": "Do not disrupt the MACC: commit to AI through a Pre-Purchase Plan now, then move to MCA-E and AI Flex Plan at renewal."
+    },
+    {
+     "k": "renewal",
+     "t": "Renewing MACC",
+     "say": "“Put consumption all in one place.”",
+     "d": "Renew the MACC on MCA-E and add AI Flex Plan at the renewal; with incremental AI spend it may qualify as a Frontier MACC. Renewal is the preferred transition point."
+    },
+    {
+     "k": "nomacc",
+     "t": "No MACC",
+     "say": "“We have never committed to Azure.”",
+     "d": "Introduce AI Flex Plan on MCA-E as the first commitment vehicle: the cleanest entry and an on-ramp to MACC."
+    },
+    {
+     "k": "blocked",
+     "t": "Blocked from MCA-E",
+     "say": "“MCA-E can’t carry all I want to buy.”",
+     "d": "Commit to AI through a Pre-Purchase Plan as the long-term fallback."
+    }
+   ],
+   "levers": {
+    "discounting": [
+     {
+      "t": "New or renewing MACC",
+      "d": "AI Flex Plan with incremental spend can qualify as a Frontier MACC. Growing AI and non-AI: increase the overall MACC ACD. Growing AI only: discount the plan beyond the ACD, within field empowerment."
+     },
+     {
+      "t": "Mid-term MACC",
+      "d": "The plan inherits the existing ACD; reserve additional discount for incremental commitments."
+     },
+     {
+      "t": "No MACC",
+      "d": "Discount the plan up to 15% depending on the size of the commitment (recommended at $100K+ a year)."
+     },
+     {
+      "t": "Every scenario",
+      "d": "SKU-level discounts still apply; the customer gets the best applicable rate. Discounts never stack."
+     }
+    ],
+    "offers": [
+     {
+      "t": "Cloud and AI Platforms",
+      "d": "Up to 33% Service Specific Conditional Credits for Foundry and GitHub growth; up to 25% empowerment on select Azure OpenAI models (Go Big)."
+     },
+     {
+      "t": "AI Business Solutions",
+      "d": "Copilot Credit trial and usage offer; 25% empowerment on Contact Center Intelligence; best deal on Copilot or ME7 licenses combined with consumption."
+     },
+     {
+      "t": "Security",
+      "d": "Project Perception trial offer; best deal on ME7 combined with consumption."
+     }
+    ]
+   },
+   "vehicles": [
+    {
+     "v": "PAYGO",
+     "how": "No commitment; billed on actual use",
+     "scope": "Any eligible service",
+     "unused": "Nothing to forfeit",
+     "disc": "ACD and empowerment; Azure OpenAI up to 25% (Go Big)",
+     "when": "Spend is new or uncertain"
+    },
+    {
+     "v": "Capacity Pack",
+     "how": "Subscription with monthly Copilot Credits",
+     "scope": "Copilot Credits only",
+     "unused": "Expires at month end",
+     "disc": "None from Jan 1, 2027; $250 per pack",
+     "when": "PubSec customers that cannot use Flex or P3"
+    },
+    {
+     "v": "P3 (Pre-Purchase Plan)",
+     "how": "Upfront paid commitment",
+     "scope": "Confined AI scope",
+     "unused": "Forfeit if not used",
+     "disc": "Commitment based; tiers end Jan 1, 2027",
+     "when": "EA mid-term, or blocked from MCA-E"
+    },
+    {
+     "v": "PTU reservation",
+     "how": "Monthly or annual model throughput",
+     "scope": "Foundry models; PTUs are fungible",
+     "unused": "Reserved for the term",
+     "disc": "Up to 10% (1 month), 5% (12 months)",
+     "when": "Steady, latency-sensitive volume"
+    },
+    {
+     "v": "AI Flex Plan",
+     "how": "$ commitment, 1 or 3 years; monthly or upfront",
+     "scope": "Foundry, Copilot Credits, GitHub AI, Security, IQ",
+     "unused": "Rolls over monthly; forfeit at term end",
+     "disc": "Inherits ACD; up to 15%; SKU discounts",
+     "when": "AI use spans workloads"
+    }
+   ],
+   "drawdown": [
+    "Copilot Credit Capacity Packs",
+    "PTU reservations",
+    "P3 (Pre-Purchase Plans)",
+    "AI Flex Plan",
+    "then PAYGO"
+   ],
+   "jan1": [
+    "P3 moves to EA and CSP only, with a commitment-based negotiated discount instead of tiers (Copilot Credit P3 Tier 1 list goes from $2,850 to $3,000 for 300,000 credits).",
+    "Copilot Credit Capacity Packs go from $200 to $250 and are for PubSec customers only.",
+    "New MCA-E commitments go to AI Flex Plan; existing P3 and packs are used until they expire."
+   ],
+   "sizing": [
+    "Establish the consumption baseline across Copilot, Foundry, GitHub Copilot and Security Copilot.",
+    "Find multi-workload customers in the X-CSA LXP AI consumption targeting dashboard (aka.ms/ConsumptionIQ).",
+    "Account for usage from in-flight opportunities (deployment, adoption, usage intensity).",
+    "Adjust for growth across the baseline and new workloads.",
+    "Recommend the commitment from real consumption and credible success plans: unused commitment is forfeit at term end."
+   ],
+   "landingCall": [
+    "Not a separate sales motion: consider AI Flex Plan in every agentic conversation, starting where customers already consume or deals are in flight.",
+    "Size from real consumption and credible success plans; do not close without a credible owner and a plan for deployment, adoption and consumption.",
+    "Engage Deal Desk at an ACD of 15% or higher, and bring in the CE early.",
+    "FinOps for AI is for every customer: spend by service, model and agent, task-based value and ROI, spending and model policies across Cowork, GitHub and Foundry, forecasting and optimization recommendations."
+   ],
+   "standalone": [
+    {
+     "t": "GitHub Flex Plan",
+     "d": "GitHub-led customers wanting one commitment across GitHub seats and usage. Where scopes overlap, GitHub Flex is consumed first, then AI Flex."
+    },
+    {
+     "t": "Security Flex Plan",
+     "d": "A separate, non-AI commitment for Sentinel, Defender for Cloud and Defender iSOC. Security Copilot and Perception stay in AI Flex Plan."
+    },
+    {
+     "t": "Contact Center Intelligence Flex Plan",
+     "d": "Customers that only need Copilot Credits for contact center agents."
+    }
+   ]
+  },
+  "combine": [
+   {
+    "t": "Best rate wins",
+    "d": "Discounts never stack. Inside the plan, the best of the Flex discount, the ACD or the Azure OpenAI SKU discount applies."
+   },
+   {
+    "t": "Credits ride alongside",
+    "d": "Agent Build credits combine with empowerment, but Azure credits (ACO, sponsorship) cannot pay down an AI Flex Plan."
+   },
+   {
+    "t": "Discounts change the burn rate",
+    "d": "A discount changes how fast the commitment burns down, never the commitment amount."
+   },
+   {
+    "t": "Quota follows usage",
+    "d": "Only usage of eligible services retires quota, in its matching bucket: Foundry, Foundry IQ and Web IQ to ACR Foundry; Copilot Credits and Work IQ to ACR Copilot Studio; GitHub to ACR GitHub Copilot; Fabric IQ to ACR Fabric."
+   },
+   {
+    "t": "Fabric stays on Fabric",
+    "d": "Fabric F SKU capacity and reservations sit on the MACC, not on AI Flex Plan; Fabric IQ through Copilot Credits can draw the plan down."
+   },
+   {
+    "t": "One investment engine",
+    "d": "Frontier Accelerate for Azure funds both Go Big motions: Corp ECIF where 60% of first-year ACR is Frontier workloads (Databases, Fabric, Foundry, GitHub)."
+   }
+  ],
+  "journey": [
+   {
+    "k": "Land",
+    "fgb": "Qualify the data motion (P to F, Synapse, OneLake surround); Field ECIF or partner-nominated assessment",
+    "gb": "Global Standard and Data Zone capacity; PAYGO empowerment up to 25%",
+    "flex": "Baseline AI consumption starts to build",
+    "iq": "Envision with the IQ Experience Builder; talk to your data on"
+   },
+   {
+    "k": "Build",
+    "fgb": "Migration ECIF (up to $500K at 5:1) and Migration Factory; Fabric IQ on the semantic models",
+    "gb": "Agent Build credits (33%, up to $500K); Factory or Agents EDE",
+    "flex": "The specialist sizes the workloads and tells the AE when they commit",
+    "iq": "First agent on Foundry IQ and Fabric IQ; the IQ Accelerator makes it real"
+   },
+   {
+    "k": "Scale",
+    "fgb": "Corp ECIF for Frontier projects over $500K; Fabric data agents and the ontology (preview)",
+    "gb": "Move steady volume to PTU (up to 10%)",
+    "flex": "Copilot, GitHub and Security usage join the baseline",
+    "iq": "Reuse the same knowledge bases and models in every agent"
+   },
+   {
+    "k": "Commit",
+    "fgb": "Fabric capacity stays on the MACC (F SKU reservations)",
+    "gb": "The Azure OpenAI SKU discount still applies; best rate wins",
+    "flex": "One AI Flex Plan inside the MACC; the CE builds it",
+    "iq": "IQ usage draws down through Foundry and Copilot Credits"
+   },
+   {
+    "k": "Grow",
+    "fgb": "The next data estate onto OneLake",
+    "gb": "Repeat the play for the next workload",
+    "flex": "A second plan at exhaustion: a bigger commitment can carry a deeper discount",
+    "iq": "The next process as a business plugin; the next agent on the same IQ"
+   }
+  ],
+  "motionRules": [
+   {
+    "if": "Is on the Fabric Go Big list, or runs Power BI at scale with Fabric or Databricks",
+    "lead": "Fabric Go Big: land OneLake and Fabric, turn on talk to your data, then put Fabric IQ under every agent",
+    "p": "Fabric Go Big",
+    "k": "fgb"
+   },
+   {
+    "if": "Runs Power BI Premium P SKUs or Synapse and ADF",
+    "lead": "P to F or Synapse to Fabric with Migration ECIF (up to $500K at 5:1) and Migration Factory (aka.ms/cmf)",
+    "p": "Fabric Go Big",
+    "k": "migr"
+   },
+   {
+    "if": "Has a business process ready for an agent",
+    "lead": "Agent Build credits (33%, up to $500K) plus Factory or Agents EDE, with Foundry IQ grounding built in",
+    "p": "Foundry Go Big",
+    "k": "agent"
+   },
+   {
+    "if": "Runs GPT models on PAYGO today",
+    "lead": "Move to GPT-6 with Go Big capacity; PAYGO empowerment up to 25% to win compete",
+    "p": "Foundry Go Big",
+    "k": "paygo"
+   },
+   {
+    "if": "Has steady, latency-sensitive model volume",
+    "lead": "PTU reservation: 10% on 1 month, 5% on 12 months; it draws down before AI Flex Plan",
+    "p": "Foundry Go Big",
+    "k": "ptu"
+   },
+   {
+    "if": "Has developers on GitHub Copilot and the business on Copilot and Power BI",
+    "lead": "Bring the IQs into GitHub through MCP; GitHub AI usage joins the AI Flex Plan baseline; SS-CACO covers GitHub growth",
+    "p": "AI Flex Plan",
+    "k": "github"
+   },
+   {
+    "if": "Runs two or more AI workloads on MCA-E",
+    "lead": "One AI Flex Plan across Foundry, Copilot Credits, GitHub, Security and Microsoft IQ, inside the MACC with its ACD",
+    "p": "AI Flex Plan",
+    "k": "flex"
+   },
+   {
+    "if": "Is on EA mid-term with a MACC",
+    "lead": "Keep in-flight deals moving; land on EA via P3, then move to MCA-E and AI Flex Plan at the MACC renewal",
+    "p": "AI Flex Plan",
+    "k": "midterm"
+   },
+   {
+    "if": "Shows signals but no motion yet",
+    "lead": "Frontier Accelerate: Technical Workshop, Cloud Accelerate Factory and the IQ Experience Builder to land the first scenario",
+    "p": "Frontier Accelerate",
+    "k": "fa"
+   }
+  ],
+  "frontier": {
+   "what": "Frontier Accelerate (new in FY27 H2): help customers build agents and set up Microsoft IQ with the right expertise, investments and skills. Microsoft Agent Factory is now part of Frontier Accelerate.",
+   "groups": [
+    {
+     "k": "expertise",
+     "t": "Trusted expertise",
+     "d": "One front door to the right delivery route: Microsoft, Microsoft and a partner, or partner-led.",
+     "items": [
+      {
+       "t": "Cloud Accelerate Factory (CAF)",
+       "d": "Hands-on-keyboard delivery for pre-defined agent scenarios: Microsoft-invested deployment assistance at no additional cost.",
+       "who": "Subject to eligibility; supported workloads only",
+       "how": "Nominate in Sales Agent or the FAFA tool"
+      },
+      {
+       "t": "Specialized partners",
+       "d": "Process mapping, agent and IQ build, and evaluations: capacity that CAF and Unified do not add.",
+       "who": "Specialized partners; ECIF only where available and approved",
+       "how": "Field nominate in Sales Agent or FAFA, or partner nominate through MCI"
+      }
+     ]
+    },
+    {
+     "k": "savings",
+     "t": "Savings and investments",
+     "d": "One commercial package that lowers the cost of building and scaling agents.",
+     "items": [
+      {
+       "t": "AI Flex Plan (replaces Agent P3)",
+       "d": "Commit a dollar amount once and use it across eligible Microsoft AI services, Microsoft IQ included. Pay monthly or upfront. No MACC needed, but it decrements a MACC and inherits the ACD.",
+       "who": "MCA-E customers (from 17 Nov 2026)",
+       "how": "Empowerment lever, no nomination: aka.ms/AIFlexPlan"
+      },
+      {
+       "t": "Agent credits (Service-Specific CACO)",
+       "d": "33% Azure credits on incremental eligible agent spend (Foundry Models excluding Anthropic, Foundry Tools, GitHub), up to $500K.",
+       "who": "Direct MCA-E transactions; MACC and non-MACC",
+       "how": "Nominate in Sales Agent or the FAFA tool"
+      }
+     ]
+    },
+    {
+     "k": "skills",
+     "t": "Skilled teams",
+     "d": "One skilling path to agent-ready teams. Every customer gets AI Skills Navigator; qualifying customers add premium skilling.",
+     "items": [
+      {
+       "t": "Executive immersion",
+       "d": "A private 90-minute, in-person session on leaders’ real work.",
+       "who": "Purchased Forward Deployed Engineer, or AI Flex Plan with a Commercial Skilling Manager",
+       "how": "Nominate skilling benefits in OneAsk"
+      },
+      {
+       "t": "IT Pro and end-user skilling",
+       "d": "Instructor-led training to build and run agentic solutions.",
+       "who": "As above",
+       "how": "Nominate skilling benefits in OneAsk"
+      },
+      {
+       "t": "Certifications",
+       "d": "50% off Microsoft certification exams.",
+       "who": "As above",
+       "how": "Nominate skilling benefits in OneAsk"
+      }
+     ]
+    }
+   ],
+   "complementary": [
+    {
+     "t": "Microsoft Frontier Company (FDE, ISD)",
+     "d": "Industry and AI experts co-build the customer’s IQ and agents, tied to business outcomes. Customer- or Microsoft-funded.",
+     "who": "Requires an Industry Advisor assessment",
+     "how": "Connect with your Industry Advisor"
+    },
+    {
+     "t": "Unified Agents EDE",
+     "d": "Paid experts embed agents in core business processes and take them securely into production. 18% single-year or 25% multi-year empowerment.",
+     "who": "Unified customers; customer-paid",
+     "how": "Engage the Services AE and CSAM"
+    }
+   ],
+   "complementaryNote": "Complementary resources are bought separately and are not part of Frontier Accelerate.",
+   "footnote": "Deployment assistance, credits and skilling are subject to eligibility, approval and availability. Microsoft Agent P3 is deprecated in Jan 2027 (EA: field empowerment only, no programmatic discount)."
+  },
+  "frontierAzure": {
+   "n": "Frontier Accelerate for Azure",
+   "what": "The FY27 investment and delivery engine behind both Go Big motions (it replaced the Azure Accelerate branding): assessments, Field and Corp ECIF, ACO (CACO, SS-CACO, TACO), the Cloud Accelerate Factory and partners, nominated through the Sales Agent experience.",
+   "links": [
+    {
+     "t": "Frontier Accelerate for Azure",
+     "u": "https://aka.ms/Frontier-Accelerate-Azure"
+    },
+    {
+     "t": "Nomination tool (through H1)",
+     "u": "https://aka.ms/FrontierAccelerateForAzure-Tool"
+    },
+    {
+     "t": "Migration Factory",
+     "u": "https://aka.ms/cmf"
+    }
+   ]
+  },
+  "plays": [
+   {
+    "k": "workshop",
+    "t": "Technical Workshop",
+    "when": "Every archetype from Compound IQ to Emerging",
+    "d": "End to end, or the module that matches the entry IQ: work context, business context or knowledge integration."
+   },
+   {
+    "k": "caf",
+    "t": "Cloud Accelerate Factory",
+    "when": "A pre-defined agent scenario is ready (IQ-ready, Work IQ-led, Fabric IQ-led, Foundry IQ-led)",
+    "d": "Zero-cost deployment assistance to reach production faster. Nominate in Sales Agent or FAFA."
+   },
+   {
+    "k": "credits",
+    "t": "Agent credits (33%, up to $500K)",
+    "when": "Pro developers build on Foundry ($50K+ of Foundry builder ACR) or Foundry pipeline of $50K+",
+    "d": "Credits on incremental eligible agent spend: Foundry Models (excluding Anthropic), Foundry Tools and GitHub."
+   },
+   {
+    "k": "fde",
+    "t": "Microsoft Frontier Company",
+    "when": "Compound IQ: a complex, high-value build of the customer’s own IQ",
+    "d": "Industry and AI experts co-build the IQ and agents. Industry Advisor assessment first; bought separately."
+   },
+   {
+    "k": "flex",
+    "t": "AI Flex Plan",
+    "when": "Two or more eligible AI workloads run (Foundry, Copilot Credits, GitHub)",
+    "d": "One commitment across Foundry, Copilot Credits, GitHub AI, Security and Microsoft IQ; path set by the MACC."
+   },
+   {
+    "k": "frontier",
+    "t": "Frontier Public nomination",
+    "when": "Compound IQ and IQ-ready accounts with a clear scenario, sponsors and governance readiness",
+    "d": "Open-enrollment early access to selected pre-release capabilities. Never imply admission before it is confirmed."
+   }
+  ],
+  "dates": [
+   {
+    "d": "2026-10-26",
+    "t": "Corp ECIF and ACO routing changes effective (existing commitments honored)"
+   },
+   {
+    "d": "2026-11-17",
+    "t": "AI Flex Plan GA at Ignite on MCA-E; disclosed to customers"
+   },
+   {
+    "d": "2026-11-30",
+    "t": "Foundry IQ Serverless plan GA (full region availability)"
+   },
+   {
+    "d": "2026-12-31",
+    "t": "Foundry Go Big PAYGO empowerment ends (EmpGuide 3509); the Frontier Accelerate for Azure Tool is used through H1"
+   },
+   {
+    "d": "2027-01",
+    "t": "Microsoft Agent P3 deprecated (Jan 2027)"
+   },
+   {
+    "d": "2027-01-01",
+    "t": "P3 moves to EA and CSP only; Copilot Credit Capacity Packs to $250 and PubSec only"
+   },
+   {
+    "d": "2027-07-31",
+    "t": "PTU reservation empowerment ends (EmpGuide 3261)"
+   }
+  ],
+  "sources": [
+   {
+    "t": "Frontier Accelerate: Build agents and set up Microsoft IQ, seller execution guidance (FY27 H2, Nov 2026)",
+    "u": ""
+   },
+   {
+    "t": "Microsoft IQ Field FAQ: licensing, pricing and commercialization (Nov 2026)",
+    "u": "https://aka.ms/MicrosoftIQ"
+   },
+   {
+    "t": "Amplify Your Intelligence L200 Discussion Guide: AI Flex Plan and Frontier Accelerate slides",
+    "u": ""
+   },
+   {
+    "t": "AI Flex Plan Seller Execution Guidance",
+    "u": "https://aka.ms/AIFlexPlan"
+   },
+   {
+    "t": "AI Flex Plan Field FAQ (Nov 2, 2026)",
+    "u": "https://aka.ms/AIFlexPlanFacts"
+   },
+   {
+    "t": "AI Flex Plan Field Landing Call recap (Nov 9, 2026)",
+    "u": "https://aka.ms/AIFlexPlanAssets"
+   },
+   {
+    "t": "Foundry Propensity view, US OGE, Trusted Runtime (13 Nov 2026): Go Big levers, journey and motion rules",
+    "u": ""
+   },
+   {
+    "t": "FY27 Fabric Playbook and Preload Guidance; FY27 Program Launch: Frontier Accelerate for Azure (15 Jul 2026) and its FAQ; FY27 Programs Requirements and Field Details; Fabric 50% Challenge one-slider; SDP CAIP RevOps FY27 recap (19 Oct 2026) (internal, read through Work IQ on 30 Nov 2026)",
+    "u": ""
+   },
+   {
+    "t": "Microsoft Ignite is here: what it means for CAIP; Foundry Go Big deck; Foundry Go Big and AI Flex Plan specialist decks and run of show; AI Flex Plan FAQ (internal, read through Work IQ on 30 Nov 2026)",
+    "u": "https://aka.ms/FoundryGoBig"
+   }
+  ],
+  "links": [
+   {
+    "t": "Microsoft IQ",
+    "use": "Learn more and get started",
+    "u": "https://aka.ms/MicrosoftIQ"
+   },
+   {
+    "t": "Frontier Discovery (Seismic)",
+    "use": "Find agentic use cases",
+    "u": "https://microsoft.seismic.com/Link/Content/DC8pQM9HhPjVHGWBX2mhHVJRCpPP"
+   },
+   {
+    "t": "Cloud Accelerate Factory (Seismic)",
+    "use": "Invested delivery",
+    "u": "https://microsoft.seismic.com/Link/Content/DCG9dXTG4bT3q8qQbfdTWCHHdBmP"
+   },
+   {
+    "t": "AI Flex Plan seller guidance",
+    "use": "Seller execution guidance",
+    "u": "https://aka.ms/AIFlexPlan"
+   },
+   {
+    "t": "AI Flex Plan Field FAQ",
+    "use": "Mechanics and deals",
+    "u": "https://aka.ms/AIFlexPlanFacts"
+   },
+   {
+    "t": "AI Flex Plan customer pitch (NDA, after GA)",
+    "use": "Customer deck",
+    "u": "https://aka.ms/AIFlexPlanPitch"
+   },
+   {
+    "t": "AI Flex Plan assets (Seismic)",
+    "use": "Recordings, deck, FAQ",
+    "u": "https://aka.ms/AIFlexPlanAssets"
+   },
+   {
+    "t": "AI Flex Plan learning path",
+    "use": "Complete by Nov 30",
+    "u": "https://aka.ms/AIFSP"
+   },
+   {
+    "t": "X-CSA AI consumption targeting (LXP)",
+    "use": "Multi-workload targeting",
+    "u": "https://aka.ms/ConsumptionIQ"
+   },
+   {
+    "t": "Deal Desk",
+    "use": "Exceptions and compete escalations",
+    "u": "https://aka.ms/askdealdesk"
+   },
+   {
+    "t": "Foundry Go Big",
+    "use": "Levers, decks and FAQ",
+    "u": "https://aka.ms/FoundryGoBig"
+   },
+   {
+    "t": "Azure OpenAI empowerment",
+    "use": "Eligible SKUs",
+    "u": "https://aka.ms/AOAIEmpowerment"
+   },
+   {
+    "t": "Frontier Accelerate for Azure",
+    "use": "ECIF, ACO, Factory",
+    "u": "https://aka.ms/Frontier-Accelerate-Azure"
+   },
+   {
+    "t": "Frontier Accelerate for Azure Tool",
+    "use": "Nominate (through H1)",
+    "u": "https://aka.ms/FrontierAccelerateForAzure-Tool"
+   },
+   {
+    "t": "Migration Factory",
+    "use": "P to F and Synapse to Fabric",
+    "u": "https://aka.ms/cmf"
+   },
+   {
+    "t": "Azure and Fabric propensity",
+    "use": "Fabric targeting",
+    "u": "https://aka.ms/azuresuite"
+   },
+   {
+    "t": "FY27 incentive programs",
+    "use": "Programs and business rules",
+    "u": "https://aka.ms/FY27IncentivePrograms"
+   },
+   {
+    "t": "Foundry Adoption Dashboard",
+    "use": "Pillars and agent tokens",
+    "u": "https://aka.ms/FoundryAdoptionDashboard"
+   },
+   {
+    "t": "IQ Experience Hub",
+    "use": "Envision the use case",
+    "u": "https://aka.ms/IQExperienceHub"
+   }
+  ],
+  "contact": "AI Flex Plan questions: AIFlexPlan@microsoft.com. Foundry Go Big: aka.ms/FoundryGoBig. Fabric Go Big and Frontier Accelerate for Azure: your Fabric and Azure specialists. Microsoft IQ questions: your Microsoft IQ Global Black Belt."
+ },
+ "iqMap": {
+  "note": "How a CAIP milestone workload maps to an IQ layer. Rules are regular expressions matched case-insensitively against the MilestoneWorkload name; the first layer in 'order' that matches wins. Review after each live run: the Method tab lists every workload that matched, and the build summary lists the workloads that did not.",
+  "asOf": "2026-11-29",
+  "order": [
+   "work",
+   "web",
+   "foundry",
+   "fabric"
+  ],
+  "rules": {
+   "work": "\\bwork ?iq\\b",
+   "web": "\\bweb ?iq\\b|grounding with bing|\\bbing\\b",
+   "foundry": "\\bfoundry ?iq\\b|\\bai search\\b|cognitive search|\\bsearch\\b|knowledge (base|retrieval)",
+   "fabric": "\\bfabric ?iq\\b|ontolog|semantic model|\\bdata agents?\\b"
+  }
+ },
+ "programs": {
+  "note": "The MSX sales programs that put an account on a Microsoft IQ program (scripts/miq_programs_local.py). Each is checked by id and name at every run: a renamed, inactive or ended program is reported, and active programs with a Microsoft IQ name that are not listed here come back as candidates. Review when a new program appears.",
+  "asOf": "2026-11-29",
+  "programs": [
+   {
+    "id": "858f384c-c269-f111-a826-0022482a9b11",
+    "name": "Microsoft IQ",
+    "use": "Microsoft IQ layer engagements, tagged at the milestone level"
+   },
+   {
+    "id": "21c75377-71cd-f111-a05c-002248329400",
+    "name": "Build IQs - FY27",
+    "use": "Opportunities and milestones driven by the Build IQs field motion"
+   },
+   {
+    "id": "fa554895-91b8-f111-aaac-000d3a8ce758",
+    "name": "IQ GBB",
+    "use": "Strategic IQ engagements where the IQ Global Black Belt team is or should be involved"
+   },
+   {
+    "id": "85f95f63-4ab2-f111-aaac-002248329771",
+    "name": "AI Apps GBB | Microsoft IQ Accelerator",
+    "use": "Deployments of the Microsoft IQ accelerator"
+   }
+  ]
+ },
+ "_provenance": {
+  "source": "microsoft-iq-propensity-builder (the propensity view skill), assets folder, as attached 30 Nov 2026",
+  "exported": "2026-12-01",
+  "files": {
+   "miq_kit.js": "be04ed01771889d02b6d889fee0c20ea57df9e48ab0adfd18e656437739447f3",
+   "miq_guide.js": "231b1e408163c8c4c4f4a803765200064d913f22e2eac1c1c5e3547c1400d4d8",
+   "app.js": "d7ca55f41e438fa6a96c2e4b2823c752518e21aa8e946c7a03561a3cc2ba9814",
+   "commercials.json": "f7096bcf40f73ef8046294729eb9ae538c86ec094396735973d36e29aacf63b7",
+   "iq_map.json": "43272cb1703e054c381737b424ad7e5d713984bf3f70e504d17ad900d9c0b5b0",
+   "programs.json": "64824742ff777332f203a657b5b6b6ed2dee42598711807c129612d7b6548cb0"
+  },
+  "note": "Data objects verbatim, except the edits below; functions dropped (ported to scripts/account.py). Re-export when the propensity skill updates its content.",
+  "edits": {
+   "why": "The brief states no Web IQ access or release state and no Web IQ performance figure: these places give the access check instead (IQS.web.access holds it), and IQS.web.proof is empty.",
+   "paths": [
+    "IQS.web.ga",
+    "IQS.web.pv",
+    "IQS.web.access",
+    "IQS.web.proof",
+    "OVERLAY.web.d",
+    "PATTERNS[k=market].status",
+    "OUTSIDE[k=mcp].status"
+   ]
+  }
+ }
+}

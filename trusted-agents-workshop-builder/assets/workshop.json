@@ -1,0 +1,3452 @@
+{
+ "kit": {
+  "name": "The Trusted Agents Workshop",
+  "kind": "A two day strategy workshop, made real on one of your use cases",
+  "tagline": "Two days. Seven acts. One blueprint.",
+  "taglineHalfDays": "Four half days. Seven acts. One blueprint.",
+  "promise": "Define how your organization grounds, builds, proves, governs, optimizes and operates trusted agents across your ecosystem, and see every decision working on one of your own use cases. Leave with the Trusted Agents Blueprint.",
+  "customerLine": "Over two days we define your approach to trusted agents, layer by layer, and make every decision real on one of your own use cases. You leave with the Trusted Agents Blueprint.",
+  "fieldLine": "A strategy workshop, not a build sprint. The Solution Engineer stands up the customer's use case agent with their organization IQ Business Plugin and shared Toolbox before Day 1; the two days teach each layer, show it live in that agent, refine it together and record the organization's decision. The Blueprint is the output.",
+  "platformLine": "Microsoft Foundry is one platform to build, govern, optimize and operate trusted agents at enterprise scale, wherever your data lives and wherever your agents run.",
+  "pillarsLine": "Built on Microsoft Foundry. Grounded in Microsoft IQ. Governed with Agent 365. Protected by Microsoft Security.",
+  "useCaseAgent": "Your use case agent is a working Microsoft Foundry agent for the use case you name in the intake, grounded in your own organization IQ Business Plugin and exposed through your shared Toolbox. Our Solution Engineer stands it up before Day 1: in your environment on your data, or in a Microsoft environment on synthetic data modeled on yours. It is a working reference, not a production build, so every decision is made on something real.",
+  "typicalRunSeconds": "35 to 55 seconds across identity checks, enterprise context retrieval, governed tool calls, guardrails and synthesis",
+  "contentMinutes": 780,
+  "asOf": "November 2026 (Ignite vNext)",
+  "links": {
+   "workshopFolder": "https://microsoft-my.sharepoint.com/personal/johasand_microsoft_com/Documents/GBB/Field%20Decks/Trusted%20Agents/Workshop%20Series",
+   "deck": "https://aka.ms/trustedagentdeck",
+   "guide": "https://aka.ms/trustedagentguide",
+   "kit": "https://aka.ms/trustedagents"
+  },
+  "viewer": {
+   "file": "Trusted-Agents-Workshop-Series-Viewer.html",
+   "numbering": "Master deck 1 to 164, Guide copies 165 to 214",
+   "modes": {
+    "d1": "wsd1",
+    "d2": "wsd2",
+    "d1prep": "wsd1p",
+    "d2prep": "wsd2p"
+   },
+   "narratives": {
+    "new": "Early in the agent journey",
+    "mod": "Already building on Foundry",
+    "dbx": "Databricks customer",
+    "fab": "Fabric customer",
+    "dual": "Databricks and Fabric customer"
+   },
+   "leads": {
+    "dbx": "Databricks led",
+    "fabric": "Fabric led"
+   },
+   "leadPairs": [
+    [
+     3,
+     153
+    ],
+    [
+     4,
+     154
+    ],
+    [
+     12,
+     155
+    ],
+    [
+     25,
+     156
+    ],
+    [
+     27,
+     157
+    ],
+    [
+     26,
+     158
+    ],
+    [
+     29,
+     159
+    ],
+    [
+     35,
+     160
+    ],
+    [
+     37,
+     161
+    ],
+    [
+     47,
+     162
+    ],
+    [
+     72,
+     163
+    ],
+    [
+     125,
+     164
+    ]
+   ]
+  }
+ },
+ "rhythm": [
+  {
+   "step": "Learn",
+   "text": "The concepts, architecture options and trade offs at this layer."
+  },
+  {
+   "step": "See it",
+   "text": "That exact layer working live in the agent prepared for your use case."
+  },
+  {
+   "step": "Decide",
+   "text": "A working session: refine the agent live together, then record your organization's decision for the Blueprint."
+  }
+ ],
+ "principles": [
+  "Keep data where it lives; bring enterprise context to agents through Microsoft IQ, not copies.",
+  "Connect every system once through a shared Toolbox so teams eliminate N×M rewiring.",
+  "Every agent carries its own Entra Agent ID, an accountable owner, a sponsor and an end date.",
+  "The business defines good, and no version ships below that rubric bar.",
+  "Guardrails and Agent controls enforce policy outside the model, not as prompt suggestions.",
+  "A person approves every consequential write before it touches a system of record.",
+  "Every agent is registered, monitored and governed wherever it runs, from cloud to partner platforms to employee laptops.",
+  "Agents improve continuously on evidence: Insights surface misses, traces become tests, and people approve every release."
+ ],
+ "hostingModel": [
+  {
+   "category": "Local development",
+   "options": "Laptop or dev box (Foundry Toolkit and Foundry CLI azd ai)",
+   "status": "GA",
+   "builtIn": "Build, iterate and test locally in any framework; production trust controls are added when you deploy.",
+   "when": "Rapid authoring, local debugging and unit testing before deployment."
+  },
+  {
+   "category": "Run it yourself (self hosted)",
+   "options": "Your containers on Azure Container Apps or your own AKS",
+   "status": "GA (Agent Sandbox extension for AKS and Agent controls hooks Preview)",
+   "builtIn": "Full infrastructure and cluster ownership; teams wire up identity, sessions, guardrails, evaluations and tracing themselves, or pair with Azure AI Gateway.",
+   "when": "Teams that run agents beside existing workloads and own every layer of the stack."
+  },
+  {
+   "category": "Foundry hosted agents",
+   "options": "Managed by Microsoft (GA) or on your own AKS (Coming soon, preview); plus managed Copilot harness (Preview)",
+   "status": "Managed GA · Your own AKS Coming soon (preview) · Copilot harness Preview",
+   "builtIn": "Per session VM isolation, Entra Agent ID, guardrails, egress controls, evaluations, tracing and one step publishing come built in.",
+   "when": "Production teams that want to keep their preferred framework while inheriting enterprise trust by default."
+  }
+ ],
+ "layers": [
+  {
+   "id": "align",
+   "act": "Align",
+   "n": 0,
+   "topic": "The use case and the bar",
+   "short": "Outcome and the bar",
+   "learn": "Agents now run in three places: your cloud, your partner platforms and your people's laptops. Where you draw the trust boundary decides what can ship. Five plain questions decide whether any agent earns production.",
+   "see": "Your use case agent answers a real request from your intake, end to end in about 42 seconds, crossing every layer you will decide on.",
+   "refine": "Confirm the outcome, the users and the success measures. Turn the five questions into clear acceptance tests for this agent.",
+   "decisions": [
+    {
+     "id": "0.1",
+     "decision": "Which outcomes must agents move first, and how will we measure them?",
+     "options": "Revenue, cost, cycle time, risk or experience measures, each with a baseline",
+     "start": "Two or three measures with a baseline, a target and a named business owner"
+    },
+    {
+     "id": "0.2",
+     "decision": "Where do we draw the trust boundary: which agents, clouds, partner platforms and devices sit inside it?",
+     "options": "Microsoft cloud agents only, or every agent that touches enterprise data including partner and local agents",
+     "start": "Every agent that touches enterprise data, across cloud, partner platforms and employee devices"
+    },
+    {
+     "id": "0.3",
+     "decision": "What is the acceptance bar every agent passes before production?",
+     "options": "Case by case reviews, or one standard trust test",
+     "start": "The five questions as acceptance tests, scored before release and rechecked after"
+    }
+   ],
+   "outputs": [
+    "Use case charter",
+    "Success measures",
+    "Candidate scorecard"
+   ],
+   "blueprint": "The use case and the bar",
+   "slides": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "canvas": [
+    4,
+    9
+   ]
+  },
+  {
+   "id": "build",
+   "act": "Act 1",
+   "n": 1,
+   "topic": "Agent building and hosting approach",
+   "short": "Agent building",
+   "learn": "Two doors, one trust contract: Copilot Studio for makers, Microsoft Foundry for pro developers. Build once in any framework and run where the job needs it across three hosting paths: local development, self hosted containers on Container Apps or AKS, or Foundry hosted agents managed by Microsoft or on your own AKS. Azure AI Gateway gives one governed path to every model and MCP tool, and Entra Agent ID gives every agent its own identity from the first deploy.",
+   "see": "How your use case agent is structured and hosted: its instructions and skill files in source control, the hosting choice, Azure AI Gateway model routing, its Entra Agent ID and live traces.",
+   "refine": "Edit a skill file or instruction together, publish a new immutable version and compare the two runs.",
+   "decisions": [
+    {
+     "id": "1.1",
+     "decision": "Which door for which agents, and when does an agent graduate?",
+     "options": "Microsoft 365 Copilot extensibility, Copilot Studio, Microsoft Foundry",
+     "start": "Makers in Copilot Studio; pro developers on Foundry for shared data and systems; makers reuse trusted Foundry agents and Business Plugins"
+    },
+    {
+     "id": "1.2",
+     "decision": "Where do agents run, which frameworks and models may teams use, and how does Azure AI Gateway sit in front?",
+     "options": "Self hosted Container Apps or AKS, Foundry hosted managed or on your own AKS; model router or pinned models through Azure AI Gateway",
+     "start": "Foundry hosted agents by default for built in trust; Azure AI Gateway in front of shared models; model router by default with a named catalog owner"
+    },
+    {
+     "id": "1.3",
+     "decision": "Where do agent definitions live, and how are they versioned and released?",
+     "options": "Portal only, a code repository, or both",
+     "start": "Instructions, skills, Business Plugin manifests and tool definitions in a repository; every release an immutable agent version"
+    },
+    {
+     "id": "1.4",
+     "decision": "What is the identity standard for agents?",
+     "options": "Shared service accounts, or a dedicated identity per agent",
+     "start": "Every agent gets its own Entra Agent ID, an accountable owner, a sponsor and a review date"
+    }
+   ],
+   "outputs": [
+    "Agent building and hosting standard",
+    "The door for each kind of agent"
+   ],
+   "blueprint": "Agent building",
+   "slides": [
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    146,
+    135,
+    136
+   ],
+   "canvas": [
+    17,
+    146
+   ]
+  },
+  {
+   "id": "data",
+   "act": "Act 2",
+   "n": 2,
+   "topic": "Data where it lives and Enterprise Context",
+   "short": "Enterprise context",
+   "learn": "Bring your Enterprise Context and make it yours. Data stays where it lives across Azure Databricks, Fabric and OneLake, Snowflake and operational systems. Microsoft IQ unifies Work IQ (people and collaboration), Fabric IQ (certified semantic models and ontology), Foundry IQ (documents and knowledge graphs) and Web IQ (allowed sites) into your own reusable organization IQ, packaged as a Business Plugin every agent and Copilot shares.",
+   "see": "Your organization IQ Business Plugin grounded in your certified Power BI semantic model via Fabric IQ and your curated policies via Foundry IQ, returning cited answers with zero data copies.",
+   "refine": "Add a synonym or measure description, connect a missing knowledge source into your organization IQ Business Plugin, and watch the answer sharpen live.",
+   "decisions": [
+    {
+     "id": "2.1",
+     "decision": "Where does business meaning live, and how do we package our organization IQ?",
+     "options": "Prompt by prompt definitions, separate layers per platform, or certified semantic models and Microsoft IQ packaged as reusable Business Plugins",
+     "start": "Certified Power BI semantic models via Fabric IQ, combined with Work IQ, Foundry IQ and Web IQ into one reusable organization IQ Business Plugin"
+    },
+    {
+     "id": "2.2",
+     "decision": "How does data reach agents, source by source?",
+     "options": "Mirror into OneLake, shortcut in place, Databricks native storage in OneLake, or query in place through a governed data agent",
+     "start": "Mirror or shortcut what agents read often; keep Unity Catalog or systems of record as authority and query in place where required"
+    },
+    {
+     "id": "2.3",
+     "decision": "Which knowledge sources and external sites may agents use, and who curates them?",
+     "options": "Any site, or curated Foundry IQ knowledge bases and allowed Web IQ domains with named owners",
+     "start": "Curated Foundry IQ knowledge bases and approved Web IQ domains, each with an owner and refresh policy"
+    },
+    {
+     "id": "2.4",
+     "decision": "How do permissions and sensitivity labels follow data into answers?",
+     "options": "Rebuilt inside each agent, or enforced at the source on every query",
+     "start": "Each person's permissions, row level rules and Purview labels enforced where the data lives, never rebuilt per agent"
+    }
+   ],
+   "outputs": [
+    "Enterprise context and organization IQ Business Plugin map",
+    "Source of truth semantic models",
+    "Knowledge sources and owners"
+   ],
+   "blueprint": "Data context",
+   "slides": [
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33
+   ],
+   "canvas": [
+    25
+   ]
+  },
+  {
+   "id": "tools",
+   "act": "Act 2",
+   "n": 2,
+   "topic": "Governed tools and shared Toolbox",
+   "short": "Tools and Toolbox",
+   "learn": "Eliminate N×M rewiring across agents and systems. Connect each data agent, organization IQ Business Plugin, MCP server and enterprise API once inside your shared Foundry Toolbox, federated through Azure AI Gateway. Each tool call carries its own auth mode under Conditional Access, with tool search loading only what the request needs.",
+   "see": "Your organization IQ Business Plugin and enterprise systems inside your shared Toolbox: who each call runs as, two people asking the same question and seeing different rows, and a tool version promoted without touching the agent.",
+   "refine": "Register or scope a tool inside the shared Toolbox, set its identity mode and verify permission trimming live.",
+   "decisions": [
+    {
+     "id": "2.5",
+     "decision": "Which systems and IQ plugins become shared Toolbox assets, and who owns the catalog?",
+     "options": "Every team wires its own N×M connectors, or one governed shared Toolbox",
+     "start": "One shared Toolbox with a named platform owner so every system and IQ plugin is wired once and reused across every agent"
+    },
+    {
+     "id": "2.6",
+     "decision": "Which identity does each tool call run as?",
+     "options": "On behalf of the signed in user, or as the agent's own identity",
+     "start": "On behalf of the user for anything a person could read; the agent's own Entra Agent ID only for agent scoped actions, with least privilege and no stored keys"
+    },
+    {
+     "id": "2.7",
+     "decision": "How is a new tool, MCP server or skill reviewed, versioned and published?",
+     "options": "Ad hoc team registration, or governed review, versioning and tool policy",
+     "start": "A security review, semantic version, allow list policy at Azure AI Gateway and an evaluation run before any tool reaches production"
+    }
+   ],
+   "outputs": [
+    "Shared Toolbox catalog",
+    "Identity and access matrix"
+   ],
+   "blueprint": "Tools and access",
+   "slides": [
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    42,
+    43,
+    44,
+    45,
+    46,
+    41
+   ],
+   "canvas": [
+    45
+   ]
+  },
+  {
+   "id": "quality",
+   "act": "Act 3",
+   "n": 3,
+   "topic": "Evaluation standard",
+   "short": "Evaluation",
+   "learn": "Your definition of good becomes a measurable rubric. Combine golden datasets from real work, quality and safety rubric evaluators, multi turn evaluation, expert trace annotations and automated AI red teaming into a CI/CD release gate nobody skips, followed by continuous evaluation in production.",
+   "see": "Two versions of your use case agent compared on your golden dataset, a business rubric drafted from your SOPs and policies, and an automated red team report.",
+   "refine": "The business owner adds real edge cases, tunes rubric weights and sets the release threshold; we re run the evaluation live.",
+   "decisions": [
+    {
+     "id": "3.1",
+     "decision": "Who defines good for each agent, and who signs off the rubric?",
+     "options": "Engineering alone, or the business owner paired with engineering and risk",
+     "start": "The business owner writes and signs the rubric; engineering enforces the gate; quality and risk verify safety rubrics"
+    },
+    {
+     "id": "3.2",
+     "decision": "What must every version pass before release?",
+     "options": "Manual spot checks, or an automated release gate",
+     "start": "A passing rubric threshold on the golden dataset, multi turn checks and an AI red team run enforced automatically in CI/CD"
+    },
+    {
+     "id": "3.3",
+     "decision": "Where does test data come from, and how is it protected?",
+     "options": "Real records, synthetic data, or annotated production traces",
+     "start": "Synthetic and masked data first; annotated production traces promoted into golden datasets under production data protections"
+    },
+    {
+     "id": "3.4",
+     "decision": "When do red teaming and continuous evaluation run?",
+     "options": "Before initial launch only, or before every release and continuously in production",
+     "start": "AI red teaming before every release and on a recurring schedule; continuous evaluation on live traffic"
+    }
+   ],
+   "outputs": [
+    "Rubric and threshold",
+    "Golden dataset plan",
+    "Release gate"
+   ],
+   "blueprint": "Evaluation",
+   "slides": [
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    138,
+    139,
+    68
+   ],
+   "canvas": [
+    66,
+    139
+   ]
+  },
+  {
+   "id": "controls",
+   "act": "Act 4",
+   "n": 4,
+   "topic": "Control baseline",
+   "short": "Controls",
+   "learn": "A system prompt is a suggestion; a guardrail is enforcement. Layer guardrails at four intervention points (user input, tool call, tool response, output), Agent controls policy hooks outside the model that allow, deny or transform consequential tool calls with verifiable receipts, human approvals, network egress controls, Azure AI Gateway tool protection and Purview data loss prevention.",
+   "see": "A hidden prompt injection and stray personal detail blocked in a tool response, an Agent controls policy hook firing with a versioned receipt, and a person approving before a write executes.",
+   "refine": "Tighten a guardrail, tune an Agent controls policy rule and approval threshold for this use case, then replay the near miss live.",
+   "decisions": [
+    {
+     "id": "4.1",
+     "decision": "What is the guardrail and Agent controls baseline for each trust tier?",
+     "options": "Model filters only, or guardrails at all four intervention points plus external Agent controls policy hooks",
+     "start": "Input and output guardrails on every agent; tool call, tool response guardrails and external Agent controls policy hooks with receipts on any agent using tools"
+    },
+    {
+     "id": "4.2",
+     "decision": "Which actions always need a person's approval, and who approves?",
+     "options": "None, all actions, or consequential writes and external actions only",
+     "start": "Every consequential write or external send pauses for a named approver role before running once"
+    },
+    {
+     "id": "4.3",
+     "decision": "What may agents never return, send or leak?",
+     "options": "Rely on instructions, or enforce Purview data loss prevention, labels and tool threat protection",
+     "start": "Sensitive data rules enforced by Purview data loss prevention, sensitivity labels and Azure AI Gateway tool protection"
+    },
+    {
+     "id": "4.4",
+     "decision": "What is the network egress, secret handling and encryption posture for agents?",
+     "options": "Public endpoints, or private endpoints, default deny egress controls, secret backed headers and customer managed keys",
+     "start": "Default deny network egress controls, private endpoints, secret backed headers with zero keys in code, and customer managed keys on confidential data"
+    }
+   ],
+   "outputs": [
+    "Control baseline by tier",
+    "Agent controls and approval policy",
+    "Network and sensitive data rules"
+   ],
+   "blueprint": "Controls",
+   "slides": [
+    69,
+    70,
+    71,
+    43,
+    72,
+    73,
+    74,
+    75,
+    76
+   ],
+   "canvas": [
+    70,
+    75
+   ]
+  },
+  {
+   "id": "trust",
+   "act": "Act 5",
+   "n": 5,
+   "topic": "Trust tiers and positioning",
+   "short": "Trust and positioning",
+   "learn": "Eight verifiable answers make an agent trusted: identity, access, context, tools, proof, guardrails, lifecycle and oversight, each enforced where it lives. A simple plugin answers; a trusted agent decides inside your boundary. Publish once to Microsoft 365 Copilot and Teams, and reuse your organization IQ Business Plugin across surfaces.",
+   "see": "Your agent's completed eight part trust profile with live evidence, then the agent published once and answering in Teams and Microsoft 365 Copilot.",
+   "refine": "Complete the trust profile with evidence and an owner for every answer, and place three candidate agents on the positioning framework.",
+   "decisions": [
+    {
+     "id": "5.1",
+     "decision": "What must an agent that informs, recommends or acts prove?",
+     "options": "One bar for every agent, or three trust tiers based on action risk",
+     "start": "Three trust tiers (informs, recommends, acts), each with explicit controls, rubric bar and approval rules"
+    },
+    {
+     "id": "5.2",
+     "decision": "How is every new agent positioned?",
+     "options": "Case by case exceptions, or one repeatable five step framework",
+     "start": "One five step positioning framework: classify, choose the door, choose Microsoft IQ context and Toolbox, set the trust tier, release and run"
+    },
+    {
+     "id": "5.3",
+     "decision": "Who may publish agents and Business Plugins where?",
+     "options": "Anyone to any channel, or gated publishing by trust tier and surface",
+     "start": "Publishing gated by trust tier: Teams and Microsoft 365 Copilot first, with external channels restricted until proven"
+    }
+   ],
+   "outputs": [
+    "Trust profile",
+    "Trust tiers",
+    "Agent positioning framework"
+   ],
+   "blueprint": "Trust and positioning",
+   "slides": [
+    80,
+    81,
+    82,
+    83,
+    141,
+    144,
+    84,
+    85
+   ],
+   "canvas": [
+    85,
+    146
+   ]
+  },
+  {
+   "id": "optimize",
+   "act": "Act 6",
+   "n": 6,
+   "topic": "Continuous improvement loop",
+   "short": "Optimization",
+   "learn": "Trust is a continuous loop across four steps: Establish the bar, Identify misses with Insights on live traffic and full conversations, Optimize instructions, skills, tool descriptions, model choice and cost with Agent Optimizer and Managed or Programmed Training, and Validate against the live version before a person promotes the winner with one step rollback.",
+   "see": "Insights surfacing real misses on your traces, Agent Optimizer scoring candidate versions on your rubric and cost per accepted outcome, a person promoting the winner and keeping the prior version ready for instant rollback.",
+   "refine": "Run the improvement loop on the workshop's refinements and select a winning candidate together on quality and cost.",
+   "decisions": [
+    {
+     "id": "6.1",
+     "decision": "Who approves a release from the improvement loop, and on what cadence?",
+     "options": "Engineering alone, business owner alone, or business plus platform",
+     "start": "The business owner approves on rubric score and cost per outcome; the platform team owns the gate; weekly or faster cadence"
+    },
+    {
+     "id": "6.2",
+     "decision": "What may Agent Optimizer and training loops change automatically?",
+     "options": "Nothing, instructions only, or instructions, skills, tool descriptions, model selection and fine tuned weights",
+     "start": "Instructions, skills, tool descriptions and model routing within bounds, never access scopes, tool permissions or guardrails"
+    },
+    {
+     "id": "6.3",
+     "decision": "What is the model routing and optimization policy?",
+     "options": "One fixed model for every step, or Model Router plus cost optimization holding the rubric bar",
+     "start": "Model Router by default; the lowest cost model or candidate that meets or beats the signed rubric wins"
+    },
+    {
+     "id": "6.4",
+     "decision": "How do we govern agent spend as it improves?",
+     "options": "Track raw token bills after the fact, or track cost per accepted outcome with hard limits",
+     "start": "Track cost per accepted outcome next to quality scores on every release, backed by gateway and Foundry cost controls"
+    }
+   ],
+   "outputs": [
+    "Continuous improvement and release policy",
+    "Model policy",
+    "Cost per outcome guardrails"
+   ],
+   "blueprint": "Optimization",
+   "slides": [
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96
+   ],
+   "canvas": [
+    91,
+    94
+   ]
+  },
+  {
+   "id": "govern",
+   "act": "Act 7",
+   "n": 7,
+   "topic": "Run time governance and FinOps",
+   "short": "Governance",
+   "learn": "Every agent known, owned, budgeted and protected wherever it runs: cloud agents, partner platform agents and local agents on employee laptops. Agent 365 provides one registry, lifecycle and one switch off; Defender, Entra Agent ID, Intune execution containers and Purview govern local agents on devices; Cost in Microsoft Foundry, Azure AI Gateway spend limits and Agent 365 Business Analytics deliver Agent FinOps; and Autopilots built from approved Blueprints prepare the next horizon.",
+   "see": "Your fleet in Agent 365 including connected platform agents and a local coding agent on a laptop, cost budgets and Business Analytics value metrics, a Purview data loss prevention block, Defender real time protection and the audit trail.",
+   "refine": "Set the owner, sponsor, end date, budget ceiling, local agent policy and governance forum for your agent fleet.",
+   "decisions": [
+    {
+     "id": "7.1",
+     "decision": "Can any cloud, partner or local device agent run unregistered?",
+     "options": "Register Microsoft cloud agents only, or every agent including partner platforms and local coding agents",
+     "start": "No agent runs unregistered: cloud, partner and local agents on employee devices are discovered, given an Entra Agent ID, contained and governed in Agent 365"
+    },
+    {
+     "id": "7.2",
+     "decision": "How are ownership, lifecycle and future Autopilot Blueprints managed?",
+     "options": "Owner on paper, or enforced owner, sponsor, quarterly review, retirement and approved Blueprints",
+     "start": "An owner, sponsor and end date on every agent, quarterly access reviews, automatic pause when unowned, and approved Blueprints before hiring Autopilots"
+    },
+    {
+     "id": "7.3",
+     "decision": "How are security incidents and Agent FinOps budgets monitored and enforced?",
+     "options": "Platform by platform dashboards, or unified security ops plus FinOps budgets that alert and block",
+     "start": "One security view with Defender, Purview and incident runbooks per tier, paired with hard spend limits in Azure AI Gateway, Foundry Cost and Agent 365 Business Analytics"
+    },
+    {
+     "id": "7.4",
+     "decision": "Who runs enterprise agent governance?",
+     "options": "Each team on its own, a single central bottleneck, or a federated governance forum",
+     "start": "A federated forum: central platform, security, data and FinOps teams set the guardrails while business units run and own their agents"
+    }
+   ],
+   "outputs": [
+    "Fleet and local agent registry rules",
+    "Security monitoring and Agent FinOps policy",
+    "Federated governance forum"
+   ],
+   "blueprint": "Governance",
+   "slides": [
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116
+   ],
+   "canvas": [
+    103,
+    115,
+    113
+   ]
+  }
+ ],
+ "acts": [
+  {
+   "layer": "build",
+   "n": 1,
+   "name": "Build your way",
+   "chips": [
+    {
+     "label": "Hosted agents",
+     "capability": "Foundry hosted agents, managed by Microsoft"
+    },
+    {
+     "label": "Azure AI Gateway",
+     "capability": "Azure AI Gateway (model aliases, MCP federation, spend limits)"
+    }
+   ]
+  },
+  {
+   "layer": "data",
+   "n": 2,
+   "name": "Data and Enterprise Context",
+   "chips": [
+    {
+     "label": "Microsoft IQ",
+     "capability": "Microsoft IQ (Work IQ, Fabric IQ, Foundry IQ and Web IQ)"
+    },
+    {
+     "label": "Business Plugins",
+     "capability": "Microsoft IQ Business Plugins (Copilot Cowork)"
+    }
+   ]
+  },
+  {
+   "layer": "tools",
+   "n": 2,
+   "name": "Governed tools and Toolbox",
+   "chips": [
+    {
+     "label": "Foundry Toolbox",
+     "capability": "Foundry Toolbox (with tool search and OAuth passthrough)"
+    },
+    {
+     "label": "Entra Agent ID",
+     "capability": "Microsoft Entra Agent ID, owners and sponsors"
+    }
+   ]
+  },
+  {
+   "layer": "quality",
+   "n": 3,
+   "name": "Proven quality",
+   "chips": [
+    {
+     "label": "Quality rubrics",
+     "capability": "Foundry evaluations, quality rubrics and AI red teaming agent"
+    },
+    {
+     "label": "Safety rubrics",
+     "capability": "Safety and task rubric evaluators and trace annotations"
+    }
+   ]
+  },
+  {
+   "layer": "controls",
+   "n": 4,
+   "name": "Enforced controls",
+   "chips": [
+    {
+     "label": "Agent controls",
+     "capability": "Agent controls (policy hooks outside the model with receipts)"
+    },
+    {
+     "label": "Egress controls",
+     "capability": "Network egress controls for hosted agents"
+    }
+   ]
+  },
+  {
+   "layer": "trust",
+   "n": 5,
+   "name": "Trust profile",
+   "chips": [
+    {
+     "label": "Publish to Copilot",
+     "capability": "Publish to Microsoft 365 Copilot and Teams"
+    }
+   ]
+  },
+  {
+   "layer": "optimize",
+   "n": 6,
+   "name": "Optimize loop",
+   "chips": [
+    {
+     "label": "Insights and Optimizer",
+     "capability": "Agent optimizer and Insights in Microsoft Foundry"
+    },
+    {
+     "label": "Cost optimization",
+     "capability": "Cost optimization, skill optimization and managed training"
+    }
+   ]
+  },
+  {
+   "layer": "govern",
+   "n": 7,
+   "name": "Run time governance",
+   "chips": [
+    {
+     "label": "Agent 365",
+     "capability": "Microsoft Agent 365 and local agent discovery"
+    },
+    {
+     "label": "Agent FinOps",
+     "capability": "Cost in Microsoft Foundry and Agent 365 Business Analytics"
+    }
+   ]
+  }
+ ],
+ "dataChips": [
+  {
+   "label": "OneLake shortcuts and mirroring",
+   "capability": "Mirroring and shortcuts into OneLake"
+  },
+  {
+   "label": "Power BI in Copilot",
+   "capability": "Power BI semantic models and answers in Microsoft 365 Copilot"
+  },
+  {
+   "label": "Fabric IQ ontology",
+   "capability": "Fabric IQ ontology and the Fabric IQ tool in Foundry"
+  },
+  {
+   "label": "Business Plugins",
+   "capability": "Microsoft IQ Business Plugins (Copilot Cowork)"
+  },
+  {
+   "label": "Foundry Toolbox",
+   "capability": "Foundry Toolbox (with tool search and OAuth passthrough)"
+  }
+ ],
+ "agendaShort": {
+  "d1": [
+   [
+    "09:00",
+    "Welcome and the outcome of the two days",
+    "talk"
+   ],
+   [
+    "09:15",
+    "Learn · The agent landscape and the trust gap",
+    "learn"
+   ],
+   [
+    "09:45",
+    "See it · Your use case, end to end",
+    "see"
+   ],
+   [
+    "10:15",
+    "Decide · Outcome, success and the bar",
+    "decide"
+   ],
+   [
+    "11:00",
+    "Act 1 · Build your way and hosting",
+    "learn"
+   ],
+   [
+    "11:45",
+    "Decide · The agent building approach",
+    "decide"
+   ],
+   [
+    "13:00",
+    "Act 2 · Data and Enterprise Context",
+    "learn"
+   ],
+   [
+    "13:45",
+    "Decide · Enterprise context and IQ",
+    "decide"
+   ],
+   [
+    "14:15",
+    "Act 2 · Governed tools and Toolbox",
+    "learn"
+   ],
+   [
+    "14:45",
+    "Decide · Toolbox and access",
+    "decide"
+   ],
+   [
+    "15:30",
+    "Act 3 · Proven quality",
+    "learn"
+   ],
+   [
+    "16:15",
+    "Decide · The evaluation standard",
+    "decide"
+   ],
+   [
+    "16:45",
+    "Day 1 readback",
+    "wrap"
+   ]
+  ],
+  "d2": [
+   [
+    "09:00",
+    "What changed overnight",
+    "talk"
+   ],
+   [
+    "09:15",
+    "Act 4 · Enforced and Agent controls",
+    "learn"
+   ],
+   [
+    "10:00",
+    "Decide · The control baseline",
+    "decide"
+   ],
+   [
+    "10:45",
+    "Act 5 · Trust profile and plugins",
+    "learn"
+   ],
+   [
+    "11:15",
+    "Decide · Trust tiers and positioning",
+    "decide"
+   ],
+   [
+    "12:30",
+    "Act 6 · Continuous improvement loop",
+    "learn"
+   ],
+   [
+    "13:15",
+    "Decide · The improvement loop",
+    "decide"
+   ],
+   [
+    "13:45",
+    "Act 7 · Run time governance and FinOps",
+    "learn"
+   ],
+   [
+    "14:30",
+    "Decide · The governance operating model",
+    "decide"
+   ],
+   [
+    "15:15",
+    "The Blueprint readout",
+    "readout"
+   ],
+   [
+    "16:00",
+    "Decision and next steps",
+    "wrap"
+   ]
+  ],
+  "breaks": [
+   "Breaks at 10:45 and 15:15 · lunch at 12:15",
+   "Breaks at 10:30 and 15:00 · lunch at 11:45"
+  ]
+ },
+ "trustProfile": [
+  {
+   "name": "Identity",
+   "covers": "Who the agent is: its own Entra Agent ID, an accountable owner, a sponsor and an end date",
+   "act": "Act 1"
+  },
+  {
+   "name": "Access",
+   "covers": "What it may reach, as whom, under Conditional Access and least privilege",
+   "act": "Act 2"
+  },
+  {
+   "name": "Context",
+   "covers": "Your organization IQ Business Plugin (Work IQ, Fabric IQ, Foundry IQ, Web IQ) grounded in certified meaning",
+   "act": "Act 2"
+  },
+  {
+   "name": "Tools",
+   "covers": "The governed tools, MCP servers and skills in your shared Toolbox",
+   "act": "Act 2"
+  },
+  {
+   "name": "Proof",
+   "covers": "The signed business rubric, golden dataset, red team report and CI/CD release gate it passed",
+   "act": "Act 3"
+  },
+  {
+   "name": "Guardrails",
+   "covers": "Controls at four points, external Agent controls policy hooks with receipts, egress rules and human approvals",
+   "act": "Act 4"
+  },
+  {
+   "name": "Lifecycle",
+   "covers": "How Insights, Agent Optimizer and cost optimization improve versions with one step rollback",
+   "act": "Act 6"
+  },
+  {
+   "name": "Oversight",
+   "covers": "Agent 365 registry, local device governance, Defender, Purview and Agent FinOps budgets",
+   "act": "Act 7"
+  }
+ ],
+ "status": [
+  {
+   "capability": "Foundry hosted agents, managed by Microsoft",
+   "status": "GA",
+   "where": "Act 1"
+  },
+  {
+   "capability": "Foundry hosted agents on your own AKS",
+   "status": "Preview (coming soon)",
+   "where": "Act 1"
+  },
+  {
+   "capability": "Managed Copilot harness in Foundry",
+   "status": "Preview",
+   "where": "Act 1"
+  },
+  {
+   "capability": "Agent Sandbox extension for AKS and self hosted agent hooks",
+   "status": "Preview",
+   "where": "Act 1"
+  },
+  {
+   "capability": "Foundry CLI (azd ai) and Microsoft Agent Framework 1.0",
+   "status": "GA",
+   "where": "Act 1"
+  },
+  {
+   "capability": "Azure AI Gateway (model aliases, MCP federation, spend limits)",
+   "status": "GA",
+   "where": "Acts 1, 2 and 4"
+  },
+  {
+   "capability": "Azure AI Gateway auto model selection, tool threat protection and private networking",
+   "status": "Preview",
+   "where": "Acts 1 and 4"
+  },
+  {
+   "capability": "Microsoft Entra Agent ID, owners and sponsors",
+   "status": "GA",
+   "where": "Acts 1 and 7"
+  },
+  {
+   "capability": "Model router in Microsoft Foundry",
+   "status": "GA",
+   "where": "Acts 1 and 6"
+  },
+  {
+   "capability": "Copilot Studio calling Foundry agents",
+   "status": "Preview",
+   "where": "Act 1"
+  },
+  {
+   "capability": "Microsoft IQ (Work IQ, Fabric IQ, Foundry IQ and Web IQ)",
+   "status": "GA, Web IQ Preview",
+   "where": "Act 2"
+  },
+  {
+   "capability": "Microsoft IQ Business Plugins (Copilot Cowork)",
+   "status": "Preview (Frontier)",
+   "where": "Acts 2 and 5"
+  },
+  {
+   "capability": "Mirroring and shortcuts into OneLake",
+   "status": "GA, some sources Preview",
+   "where": "Act 2"
+  },
+  {
+   "capability": "Azure Databricks native storage in OneLake and mirrored catalog",
+   "status": "GA catalog, Preview write",
+   "where": "Act 2"
+  },
+  {
+   "capability": "Power BI semantic models and answers in Microsoft 365 Copilot",
+   "status": "GA",
+   "where": "Act 2"
+  },
+  {
+   "capability": "Fabric IQ ontology and the Fabric IQ tool in Foundry",
+   "status": "Preview",
+   "where": "Act 2"
+  },
+  {
+   "capability": "Foundry IQ knowledge bases and knowledge graphs",
+   "status": "GA, graphs Preview",
+   "where": "Act 2"
+  },
+  {
+   "capability": "Foundry Toolbox (with tool search and OAuth passthrough)",
+   "status": "GA",
+   "where": "Act 2"
+  },
+  {
+   "capability": "Skills and tool policy in the Toolbox",
+   "status": "Preview",
+   "where": "Acts 1 and 2"
+  },
+  {
+   "capability": "Conditional Access for agent identities",
+   "status": "GA",
+   "where": "Acts 2 and 7"
+  },
+  {
+   "capability": "Foundry evaluations, quality rubrics and AI red teaming agent",
+   "status": "GA",
+   "where": "Act 3"
+  },
+  {
+   "capability": "Multi turn evaluation and continuous evaluation",
+   "status": "GA",
+   "where": "Acts 3 and 6"
+  },
+  {
+   "capability": "Safety and task rubric evaluators and trace annotations",
+   "status": "Preview",
+   "where": "Acts 3 and 6"
+  },
+  {
+   "capability": "Guardrails at user input and output",
+   "status": "GA",
+   "where": "Act 4"
+  },
+  {
+   "capability": "Guardrails at tool call and tool response",
+   "status": "Preview",
+   "where": "Act 4"
+  },
+  {
+   "capability": "Agent controls (policy hooks outside the model with receipts)",
+   "status": "Preview",
+   "where": "Act 4"
+  },
+  {
+   "capability": "Network egress controls for hosted agents",
+   "status": "GA",
+   "where": "Act 4"
+  },
+  {
+   "capability": "Secret backed headers and Azure Policy egress guardrails",
+   "status": "Preview",
+   "where": "Act 4"
+  },
+  {
+   "capability": "Approvals on tool calls",
+   "status": "GA",
+   "where": "Act 4"
+  },
+  {
+   "capability": "Purview data loss prevention for agent interactions",
+   "status": "GA",
+   "where": "Act 4"
+  },
+  {
+   "capability": "Private networking and customer managed keys",
+   "status": "GA",
+   "where": "Act 4"
+  },
+  {
+   "capability": "Publish to Microsoft 365 Copilot and Teams",
+   "status": "GA",
+   "where": "Act 5"
+  },
+  {
+   "capability": "Agent optimizer and Insights in Microsoft Foundry",
+   "status": "GA",
+   "where": "Act 6"
+  },
+  {
+   "capability": "Cost optimization, skill optimization and managed training",
+   "status": "Preview",
+   "where": "Act 6"
+  },
+  {
+   "capability": "Tracing and immutable agent versions",
+   "status": "GA",
+   "where": "Act 6"
+  },
+  {
+   "capability": "Microsoft Agent 365 and local agent discovery",
+   "status": "GA",
+   "where": "Act 7"
+  },
+  {
+   "capability": "Defender discovery and runtime protection for local agents",
+   "status": "GA",
+   "where": "Act 7"
+  },
+  {
+   "capability": "Entra Agent ID, Intune execution containers and Purview for local agents",
+   "status": "Preview",
+   "where": "Act 7"
+  },
+  {
+   "capability": "Cost in Microsoft Foundry and Agent 365 Business Analytics",
+   "status": "Preview (Frontier)",
+   "where": "Act 7"
+  },
+  {
+   "capability": "Foundry Control Plane",
+   "status": "Preview",
+   "where": "Act 7"
+  },
+  {
+   "capability": "Autopilots and Blueprints in Microsoft Foundry",
+   "status": "Preview (Frontier)",
+   "where": "Close"
+  }
+ ],
+ "igniteHighlights": [
+  {
+   "area": "Hosting and Azure AI Gateway (Act 1)",
+   "status": "Foundry hosted GA · Your AKS Coming soon (preview) · Gateway GA",
+   "detail": "Three hosting categories: Local dev, Self hosted (Container Apps / AKS), and Foundry hosted agents (managed GA or on your own AKS coming soon preview; managed Copilot harness preview). Azure AI Gateway (GA) provides one governed path for model aliases, MCP federation, spend limits and OpenTelemetry across every agent."
+  },
+  {
+   "area": "Microsoft IQ, Business Plugins and Toolbox (Act 2)",
+   "status": "Work/Fabric/Foundry IQ GA · Web IQ & Business Plugins Preview/Frontier · Toolbox GA",
+   "detail": "Frame the four IQs as Bring your Enterprise Context and make it yours (<Customer> IQ) packaged as reusable Business Plugins, then exposed alongside enterprise systems through <Customer> Toolbox to eliminate N×M rewiring."
+  },
+  {
+   "area": "Agent Controls and Egress Guardrails (Act 4)",
+   "status": "Egress controls GA · Agent controls Preview",
+   "detail": "Policy hooks outside the model evaluate consequential tool calls (allow, deny, transform) and emit versioned policy receipts, paired with default deny network egress controls and secret backed headers."
+  },
+  {
+   "area": "Continuous Improvement Loop (Act 6)",
+   "status": "Insights GA · Agent Optimizer GA · Cost/Skill Optimization & Managed Training Preview",
+   "detail": "Four step loop: Establish (rubrics, golden datasets), Identify (Insights GA across Foundry, LangGraph, LangChain and CrewAI), Optimize (Agent Optimizer GA + cost/skill optimization + Managed & Programmed Training Preview), Validate (gates and one step rollback)."
+  },
+  {
+   "area": "Local Agents on Devices (Act 7)",
+   "status": "Defender discovery & runtime protection GA · Entra Agent ID, Intune & Purview Preview",
+   "detail": "Employee laptops are an agent runtime now. Defender discovers local coding agents and MCP servers, Entra Agent ID identifies them, Intune isolates them in execution containers, and Purview keeps sensitive data inside."
+  },
+  {
+   "area": "Agent FinOps and Business Analytics (Act 7)",
+   "status": "Gateway spend limits GA · Cost in Foundry Preview · Agent 365 Business Analytics Frontier",
+   "detail": "End to end financial trust: cost per agent and forecast in Foundry, hard spend caps at Azure AI Gateway and Foundry cost controls, plus business value metrics (hours assisted, success rate, satisfaction) in Agent 365 Business Analytics."
+  },
+  {
+   "area": "Microsoft Perception (Internal guide only, Act 7)",
+   "status": "Microsoft Perception GA (Nov 2026) · Dynamic Agent Risk Preview",
+   "detail": "Internal facilitation awareness only (never on customer slides unless requested): Microsoft Perception (GA) continuously governs agents from outside the model (Know, Contain, Protect, Adapt). Do not promise dates for preview insider capabilities."
+  },
+  {
+   "area": "Autopilots and Blueprints (Close)",
+   "status": "Frontier (Preview)",
+   "detail": "Long running autonomous agents hired from approved Blueprints, each with an Entra Agent ID and agent user account (email, calendar, Teams presence, manager, least privilege and end date)."
+  }
+ ],
+ "attendees": [
+  {
+   "key": "sponsor",
+   "orgTag": "Executive",
+   "role": "Executive sponsor",
+   "when": "Day 1 09:00 to 10:45; the Blueprint readout on Day 2 from 15:15",
+   "halves": [
+    "D1AM",
+    "R"
+   ]
+  },
+  {
+   "key": "owner",
+   "orgTag": "Business",
+   "role": "Business owner of the use case",
+   "when": "Day 1 morning and Act 3; Day 2 Act 5 and the readout",
+   "halves": [
+    "D1AM",
+    "D1PM",
+    "D2AM",
+    "R"
+   ]
+  },
+  {
+   "key": "process",
+   "orgTag": "Business",
+   "role": "Process expert for the use case",
+   "when": "Day 1, both halves",
+   "halves": [
+    "D1AM",
+    "D1PM"
+   ]
+  },
+  {
+   "key": "engineering",
+   "orgTag": "Engineering",
+   "role": "AI platform or engineering lead",
+   "when": "Both days",
+   "halves": [
+    "D1AM",
+    "D1PM",
+    "D2AM",
+    "D2PM",
+    "R"
+   ]
+  },
+  {
+   "key": "data",
+   "orgTag": "Data",
+   "role": "Data platform and BI owners",
+   "when": "Day 1 from 13:00",
+   "halves": [
+    "D1PM"
+   ]
+  },
+  {
+   "key": "security",
+   "orgTag": "Security",
+   "role": "CISO or security architect",
+   "when": "Day 1 morning; Day 2 morning",
+   "halves": [
+    "D1AM",
+    "D2AM"
+   ]
+  },
+  {
+   "key": "identity",
+   "orgTag": "Security",
+   "role": "Identity architect and Microsoft 365 admin",
+   "when": "Day 1 afternoon; Day 2 morning",
+   "halves": [
+    "D1PM",
+    "D2AM"
+   ]
+  },
+  {
+   "key": "risk",
+   "orgTag": "Quality & Risk",
+   "role": "Risk, compliance or FinOps lead",
+   "when": "Day 2 afternoon",
+   "halves": [
+    "D2PM",
+    "R"
+   ]
+  }
+ ],
+ "positioning": [
+  {
+   "step": "Classify",
+   "text": "Who it serves (employees, customers, partners); what it does (informs, recommends, acts); the data it touches (public, internal, confidential, regulated); its reach (a team, a business unit, the enterprise, external)."
+  },
+  {
+   "step": "Choose the door",
+   "text": "Microsoft 365 Copilot for everyday work; Copilot Studio for makers inside a fence IT controls; Microsoft Foundry (hosted managed, your own AKS, or self hosted containers behind Azure AI Gateway) for pro developers and shared systems."
+  },
+  {
+   "step": "Choose the context",
+   "text": "Bring your Enterprise Context through your organization IQ Business Plugin (Work IQ, Fabric IQ semantic models and ontology, Foundry IQ knowledge bases, Web IQ) and expose systems once through your shared Toolbox."
+  },
+  {
+   "step": "Set the trust tier",
+   "text": "Informs, recommends or acts. The tier sets the required guardrails, Agent controls policy hooks, evaluation rubric bar and who approves."
+  },
+  {
+   "step": "Release and run",
+   "text": "CI/CD evaluation gate; Insights and Agent Optimizer continuous improvement loop with one step rollback; Agent 365 registry (cloud, partner and local agents) with owner, sponsor, end date and FinOps budget."
+  }
+ ],
+ "tiers": [
+  {
+   "tier": "Tier 1 · Informs",
+   "does": "Answers and summaries for people who decide",
+   "controls": "Entra Agent ID, owner, sponsor and end date; answers under each person's permissions with citations; CI/CD evaluation gate; input and output guardrails; registered in Agent 365 with a budget."
+  },
+  {
+   "tier": "Tier 2 · Recommends",
+   "does": "Proposes a decision a person takes",
+   "controls": "Tier 1, plus a business signed rubric, automated AI red teaming before every release, tool call and tool response guardrails, continuous evaluation and Insights."
+  },
+  {
+   "tier": "Tier 3 · Acts",
+   "does": "Takes actions in systems of record",
+   "controls": "Tier 2, plus external Agent controls policy hooks with receipts, human approval before every consequential write, least privilege Toolbox connections, network egress controls, Purview DLP, quarterly access reviews and an incident runbook."
+  }
+ ],
+ "useCaseDesign": [
+  "Purpose and the decision it supports",
+  "Outcome, measure, baseline and target",
+  "Users, channel and typical completion time",
+  "Enterprise context: organization IQ Business Plugin and shared Toolbox",
+  "Instructions and policies",
+  "Skills",
+  "Tools, the identity each runs as, and approvals",
+  "Data and business meaning",
+  "Knowledge",
+  "Guardrails and Agent controls",
+  "Evaluation: rubric, golden data and threshold",
+  "What changed in the workshop"
+ ],
+ "actionPlan": [
+  {
+   "days": 30,
+   "milestone": "The use case agent, organization IQ Business Plugin and shared Toolbox proven on real data in a governed environment"
+  },
+  {
+   "days": 30,
+   "milestone": "Azure AI Gateway and the CI/CD evaluation rubric gate running in the release pipeline"
+  },
+  {
+   "days": 30,
+   "milestone": "Every cloud, partner and local agent registered in Agent 365 with owner, sponsor, end date and FinOps budget"
+  },
+  {
+   "days": 60,
+   "milestone": "In production for a first group of users, with Agent controls policy hooks, egress rules and human approvals live"
+  },
+  {
+   "days": 60,
+   "milestone": "Insights, cost per accepted outcome and business rubric scores tracked on every release"
+  },
+  {
+   "days": 90,
+   "milestone": "The next two agents placed with the positioning framework and reusing the same Toolbox and IQ Business Plugin"
+  },
+  {
+   "days": 90,
+   "milestone": "The federated governance forum running, first Agent Optimizer release approved, and first Autopilot Blueprint scoped"
+  }
+ ],
+ "buildSteps": [
+  {
+   "layer": "Foundation and Gateway",
+   "act": "Act 1",
+   "build": "A Foundry project in the agreed region; Azure AI Gateway configured with model aliases, spend limits and OpenTelemetry export; Model Router enabled; a Git repository initialized with Foundry CLI (azd ai) for agent files (instructions, skills, Business Plugin manifest, tool definitions, evaluation sets).",
+   "show": "One governed gateway to models and MCP tools, plus the three category hosting view (local dev, self hosted Container Apps or AKS, Foundry hosted agents managed or on your own AKS).",
+   "ready": "A test call routes through Azure AI Gateway and appears as an OpenTelemetry trace in Application Insights.",
+   "status": "Foundry hosted managed GA · Your own AKS Coming soon (preview) · Azure AI Gateway GA · azd ai GA",
+   "links": [
+    "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/hosted-agents",
+    "https://learn.microsoft.com/en-us/azure/ai-gateway/overview",
+    "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-router"
+   ]
+  },
+  {
+   "layer": "Agent and Identity",
+   "act": "Act 1",
+   "build": "A Foundry hosted agent (Microsoft Agent Framework, LangGraph or customer framework) in optimizer ready layout: instructions.md (B1), skills/<name>/SKILL.md for two or three skills (B2), tools.json and eval.yaml; immutable version 1 and version 2; Entra Agent ID with named owner, sponsor and end date; typical multi step execution calibrated to realistic 35 to 55 seconds.",
+   "show": "The repository files, two immutable versions, Entra Agent ID badge, isolated per user sessions and live OpenTelemetry traces.",
+   "ready": "Both versions answer the five seed golden requests cleanly in 35 to 55 seconds with distinct session isolation.",
+   "status": "Hosted agents GA · Agent Framework 1.0 GA · Entra Agent ID GA · Copilot harness Preview",
+   "links": [
+    "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/agent-identity",
+    "https://learn.microsoft.com/en-us/agent-framework/hosting/foundry-hosted-agent",
+    "https://learn.microsoft.com/en-us/entra/agent-id/agent-owners-sponsors-managers"
+   ]
+  },
+  {
+   "layer": "Enterprise Context and Organization IQ Business Plugin",
+   "act": "Act 2",
+   "build": "Mirror or shortcut C1 sources into OneLake (or load synthetic tables); publish the certified Power BI semantic model with measures, descriptions and synonyms; generate the Fabric IQ ontology and connect the Fabric IQ tool; create a Foundry IQ knowledge base over C4 SOPs and policies; configure Work IQ and allowed Web IQ domains; package the combined context as a reusable <Customer> IQ Business Plugin.",
+   "show": "Data staying where it lives, the Fabric IQ ontology rising from certified Power BI models, Foundry IQ returning cited policy answers, and all four IQs packaged as <Customer> IQ Business Plugin.",
+   "ready": "Golden questions combining structured measures and policy documents answer accurately with citations and zero copied extracts.",
+   "status": "Work/Fabric/Foundry IQ GA · Web IQ Preview · Fabric IQ ontology Preview · Business Plugins Frontier (Preview)",
+   "links": [
+    "https://learn.microsoft.com/en-us/fabric/iq/overview",
+    "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/what-is-foundry-iq",
+    "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/",
+    "https://learn.microsoft.com/en-us/microsoft-365/copilot/cowork/cowork-plugin-development"
+   ]
+  },
+  {
+   "layer": "Shared Toolbox and Governed Access",
+   "act": "Act 2",
+   "build": "Expose B3 enterprise systems, data agents and <Customer> IQ Business Plugin once inside <Customer> Toolbox (Foundry Toolbox) and federate MCP endpoints via Azure AI Gateway to eliminate N×M rewiring; assign OAuth identity passthrough (OBO) for reads and Entra Agent ID for scoped writes; prepare tool version 2; configure two test users with different row level security and Conditional Access for agent identities.",
+   "show": "<Customer> Toolbox catalog, one connection reused across agents, two users receiving different rows for the exact same question, and tool version 2 promoted without redeploying the agent.",
+   "ready": "Every tool call logs both user and agent identities; two test users observe distinct, accurate row level trimming.",
+   "status": "Foundry Toolbox GA · Azure AI Gateway MCP federation GA · Conditional Access for agents GA · Tool policy Preview",
+   "links": [
+    "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/toolbox-overview",
+    "https://learn.microsoft.com/en-us/entra/agent-id/agent-on-behalf-of-oauth-flow",
+    "https://learn.microsoft.com/en-us/entra/identity/conditional-access/agent-id"
+   ]
+  },
+  {
+   "layer": "Evaluation and Release Gate",
+   "act": "Act 3",
+   "build": "Build a golden dataset of 20 to 40 real cases from B5 and A5; author quality and safety rubrics from instructions and SOPs; run multi turn and regression evaluations comparing v1 and v2; execute an AI Red Teaming Agent scan; wire the automated evaluation gate in GitHub Actions or Azure Pipelines.",
+   "show": "Side by side v1 vs v2 rubric comparison, business owner adding a live test case, red team report and CI/CD merge gate blocking below threshold builds.",
+   "ready": "Version 2 beats version 1 above threshold on the rubric; red team report and trace annotations are saved.",
+   "status": "Evaluations, quality rubrics, multi turn eval and AI red teaming GA · Safety rubrics, annotations & CI/CD gates Preview",
+   "links": [
+    "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-overview",
+    "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rubric-evaluators",
+    "https://learn.microsoft.com/en-us/azure/foundry/concepts/ai-red-teaming-agent",
+    "https://learn.microsoft.com/en-us/azure/foundry/how-to/evaluation-github-action"
+   ]
+  },
+  {
+   "layer": "Controls, Agent Controls and Egress",
+   "act": "Act 4",
+   "build": "Enable guardrails at all four intervention points (input, tool call, tool response, output); plant a near miss (hidden prompt injection plus stray PII in a tool response); configure an Agent controls policy hook outside the model (allow, deny or transform with receipt) on the B4 consequential write; enable human approval on write tools; configure default deny network egress controls, secret backed headers and Purview DLP.",
+   "show": "Prompt injection and PII caught before reaching the model, Agent controls pausing and emitting a versioned policy receipt, human approval card before the write executes, and egress allow list.",
+   "ready": "The near miss block and Agent controls receipt reproduce three times consecutively in rehearsal.",
+   "status": "Input/output guards, approvals, egress controls & Purview DLP GA · Tool guards, Agent controls & secret headers Preview",
+   "links": [
+    "https://learn.microsoft.com/en-us/azure/foundry/guardrails/intervention-points",
+    "https://learn.microsoft.com/en-us/azure/foundry/agent-controls/overview",
+    "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/govern-hosted-agent-egress-azure-policy",
+    "https://learn.microsoft.com/en-us/azure/ai-gateway/policy-tool-threat"
+   ]
+  },
+  {
+   "layer": "Trust Profile and Distribution",
+   "act": "Act 5",
+   "build": "Draft all eight trust profile answers with verifiable evidence links; publish the hosted agent in one step to Microsoft 365 Copilot and Teams for test users; verify <Customer> IQ Business Plugin reuse across Copilot Chat and Foundry.",
+   "show": "The completed eight part trust profile compared against an ungoverned plugin, then the trusted agent answering live in Teams and Microsoft 365 Copilot.",
+   "ready": "Both test users interact with the agent cleanly in Teams and Microsoft 365 Copilot with citations and sensitivity labels intact.",
+   "status": "Publish to Microsoft 365 Copilot and Teams GA · Agent 365 onboarding Preview",
+   "links": [
+    "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/publish-copilot",
+    "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/agent-365-integration",
+    "https://learn.microsoft.com/en-us/fabric/iq/connectors/microsoft-365-copilot-overview"
+   ]
+  },
+  {
+   "layer": "Continuous Improvement Loop",
+   "act": "Act 6",
+   "build": "Capture rehearsal traces and run Insights to cluster failures across turns; convert misses into golden dataset cases; run Agent Optimizer (Foundry Toolkit or azd ai agent optimize) across instructions, skills, tool descriptions and models against test endpoints; showcase cost optimization and Managed or Programmed Training options; validate candidate vs baseline and demonstrate one step rollback.",
+   "show": "All four loop stages (Establish, Identify, Optimize, Validate): Insights surfacing misses, Optimizer candidates ranked by rubric score and cost per accepted outcome, human promotion and instant rollback.",
+   "ready": "At least one optimized candidate beats baseline on rubric score or cost per outcome, and rollback returns to the prior version in one click.",
+   "status": "Insights GA · Agent Optimizer GA · Cost/skill optimization, insight to optimizer & Managed/Programmed Training Preview",
+   "links": [
+    "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/agent-optimizer-overview",
+    "https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/agent-insights",
+    "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/optimize-agents-from-insights"
+   ]
+  },
+  {
+   "layer": "Run Time Governance, Local Agents and Agent FinOps",
+   "act": "Act 7",
+   "build": "Register the agent and connected partner agents in Agent 365 with owner, sponsor and end date; prepare local coding agent discovery and governance view (Defender discovery and runtime protection, Entra Agent ID, Intune execution containers, Purview); configure Cost in Microsoft Foundry, Foundry cost controls (alert/block budget), Azure AI Gateway spend limits and Agent 365 Business Analytics; verify Purview audit and Defender alerts; outline Autopilot Blueprint governance for Close.",
+   "show": "Unified Agent 365 fleet registry including a local laptop agent, one switch block, Purview DLP event, Defender alert, FinOps spend vs forecast with budget caps, and Business Analytics value dashboard.",
+   "ready": "Agent appears in Agent 365 with owner, sponsor, budget ceiling and audit trail; local agent discovery screen is verified.",
+   "status": "Agent 365 & Defender local agent discovery/runtime GA · Local Entra/Intune/Purview, Foundry Cost & Control Plane Preview · Business Analytics & Autopilots Frontier",
+   "links": [
+    "https://learn.microsoft.com/en-us/microsoft-agent-365/overview",
+    "https://learn.microsoft.com/en-us/defender-endpoint/local-agent-discovery-overview",
+    "https://learn.microsoft.com/en-us/azure/foundry/concepts/cost-controls",
+    "https://learn.microsoft.com/en-us/a365-business-analytics/introduction",
+    "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/autopilot-overview"
+   ]
+  }
+ ],
+ "synthetic": [
+  "Model entities and fields from C3 and F3: three to five tables, 2,000 to 20,000 rows, realistic distributions and seasonality, customer vocabulary and clearly fictional people and companies.",
+  "Plant the trust story: one sensitive column with a Purview label, one near miss record carrying a hidden prompt injection and stray PII that the tool response guardrail and Agent controls hook block, two test users with different row access, records backing every golden request, and edge cases v1 misses and v2 passes.",
+  "Build a certified style Power BI semantic model on the tables with customer measure names, descriptions and synonyms (C2 and C3), then package Fabric IQ, Foundry IQ and Work IQ as <Customer> IQ Business Plugin exposed via <Customer> Toolbox.",
+  "Write 10 to 30 synthetic documents matching their policies and SOPs (B1 and F3); label one confidential.",
+  "Calibrate rehearsal runs to realistic enterprise multi step execution durations (35 to 55 seconds end to end across identity checks, IQ retrieval, tool execution, guardrails and synthesis) so stakeholders set realistic latency expectations.",
+  "Mark every table, model and document synthetic in names and descriptions, keep a short data card with the agent files, and delete the Microsoft demo environment within 30 days."
+ ],
+ "sessionKits": [
+  {
+   "session": "Outcome, success and the bar",
+   "ready": "The charter prefilled from the intake; the five question scorecard with three to five candidate agents."
+  },
+  {
+   "session": "The agent building approach",
+   "ready": "An instruction edit and a skill file edit ready to commit; publish version 3 live, inspect its Entra Agent ID and compare traces across hosting options."
+  },
+  {
+   "session": "The data context strategy",
+   "ready": "A synonym and measure description to add to the semantic model, a missing SOP source to attach to the organization IQ Business Plugin, and a question that sharpens live."
+  },
+  {
+   "session": "Tools and access",
+   "ready": "A second tool ready to register in the shared Toolbox, one tool switched from agent identity to user OBO passthrough, and tool version 2 ready to promote without touching the agent."
+  },
+  {
+   "session": "The evaluation standard",
+   "ready": "Empty rows for the business owner's real edge cases, rubric weight sliders and a compact evaluation set that reruns in under five minutes."
+  },
+  {
+   "session": "The control baseline",
+   "ready": "A stricter guardrail setting, an Agent controls policy hook rule with receipt inspection, an approval rule and the near miss payload to replay."
+  },
+  {
+   "session": "Trust tiers and the positioning framework",
+   "ready": "The eight part trust profile draft, the three tier table and three candidate agents ready to classify and place."
+  },
+  {
+   "session": "The improvement loop",
+   "ready": "An Insights clustering view and an Agent Optimizer run over workshop traces started during the break, with candidates ranked by rubric score and cost per accepted outcome."
+  },
+  {
+   "session": "The governance operating model",
+   "ready": "The Agent 365 registry entry (owner, sponsor, end date), local agent governance view, FinOps budget cap and governance forum charter ready to edit."
+  }
+ ],
+ "readiness": [
+  "Every layer's ready check passes twice, with realistic multi step completions (35 to 55 seconds) verified.",
+  "Presenter accounts and both row level test users sign in cleanly; the agent and organization IQ Business Plugin work in Teams and Microsoft 365 Copilot.",
+  "A short fallback recording saved for every See it moment, including the near miss block and Agent controls receipt.",
+  "The viewer set to the customer's narrative and platforms; the Blueprint workbook prefilled from the intake or Skill 1 engagement brief.",
+  "Room network reaches the environment cleanly, with a mobile hotspot ready as backup."
+ ],
+ "fallbacks": [
+  {
+   "if": "A capability is not yet enabled in the tenant or region",
+   "then": "Play the short recording, show the matching Master slide and state the GA or Preview status clearly."
+  },
+  {
+   "if": "The live environment is unreachable",
+   "then": "Switch to the tailored Trusted Agents 3D Experience for the same use case and customer estate so every act still lands visually."
+  },
+  {
+   "if": "The customer's real data cannot be projected in the room",
+   "then": "Switch to the synthetic twin of the same use case agent; the architecture story and all 33 Blueprint decisions stay identical."
+  }
+ ],
+ "sayDont": [
+  {
+   "say": "This is a two day strategy workshop, made real on one of your own use cases.",
+   "dont": "We build your production agent in two days."
+  },
+  {
+   "say": "Our Solution Engineer stands up a working reference agent before Day 1 so every decision happens on something real.",
+   "dont": "A hackathon, or a build sprint."
+  },
+  {
+   "say": "We explore each layer together, refine the agent live and record your organization's Blueprint decisions.",
+   "dont": "We hand you a finished solution."
+  },
+  {
+   "say": "Bring your Enterprise Context once as your organization IQ Business Plugin and wire systems once through your shared Toolbox.",
+   "dont": "Rebuild custom connectors and prompts for every agent."
+  },
+  {
+   "say": "Build once and run where the job needs it: local dev, self hosted Container Apps or AKS, or Foundry hosted agents managed or on your own AKS.",
+   "dont": "Everything must migrate into one rigid runtime."
+  },
+  {
+   "say": "State GA, Preview or Frontier out loud as we show each capability, and confirm tenant availability before Prove.",
+   "dont": "It all works in production today."
+  },
+  {
+   "say": "Keep your lakehouse where it lives; mirror, shortcut or query in place while reusing your certified semantic models.",
+   "dont": "Move all your data into Fabric first."
+  }
+ ],
+ "landscape": [
+  {
+   "signal": "Azure Databricks is the main lakehouse",
+   "lead": "The Databricks led narrative",
+   "slides": "25 to 28, 38, 48",
+   "say": "Keep your lakehouse where it is. Unity Catalog stays the authority, Databricks data agents join your shared Toolbox as governed tools, and your certified semantic models carry the business meaning through Microsoft IQ."
+  },
+  {
+   "signal": "Microsoft Fabric and OneLake lead",
+   "lead": "The Fabric led narrative",
+   "slides": "156 to 161, 54, 55",
+   "say": "One copy in OneLake, OneLake security defined once, and every engine and agent sharing the same certified business meaning through your organization IQ Business Plugin."
+  },
+  {
+   "signal": "Snowflake holds the gold data",
+   "lead": "Either narrative plus the Snowflake slide",
+   "slides": "49, 76",
+   "say": "Keep your gold in Snowflake. Mirror what agents need into OneLake without new pipelines, and expose Snowflake's agents as governed tools inside your shared Toolbox."
+  },
+  {
+   "signal": "Data spread across several clouds",
+   "lead": "Either narrative plus the shortcut slides",
+   "slides": "51, 52, 56",
+   "say": "Shortcut or mirror source by source, status checked up front, with one Entra identity and one shared business context across every cloud."
+  },
+  {
+   "signal": "Power BI runs the business",
+   "lead": "Today's business brain",
+   "slides": "26, 29, 30",
+   "say": "Your certified Power BI models already run the business. Fabric IQ brings those exact measures and row level rules into Microsoft 365 Copilot and every Foundry agent."
+  },
+  {
+   "signal": "Other agent platforms and local coding agents in the estate",
+   "lead": "Govern every agent, cloud, partner and device",
+   "slides": "16, 21, 100 to 103",
+   "say": "Keep every platform you rely on. Call partner agents as governed tools through your Toolbox and Azure AI Gateway, and govern cloud, partner and local device agents together in Agent 365."
+  },
+  {
+   "signal": "GitHub for source control",
+   "lead": "Trust starts at the first commit",
+   "slides": "134 to 140, 67",
+   "say": "Build in GitHub, run in Foundry. No passing business rubric, no merge, and deployments run without stored secrets."
+  },
+  {
+   "signal": "Azure DevOps or another pipeline",
+   "lead": "The same release gate in their pipeline",
+   "slides": "67, 93",
+   "say": "Keep the delivery pipeline your teams already use; the exact same evaluation rubric gate and rollback contract run there too."
+  }
+ ],
+ "twoDay": {
+  "name": "The Trusted Agents Workshop",
+  "tagline": "Two days. Seven acts. One blueprint.",
+  "contentMinutes": 780,
+  "minutes": {
+   "d1": 405,
+   "d2": 375
+  },
+  "formats": [
+   {
+    "name": "Two days on site",
+    "text": "Recommended. Executives join the first 105 minutes and the Blueprint readout."
+   },
+   {
+    "name": "Four half days remote",
+    "text": "The same blocks over one or two weeks; the use case agent stays live between sessions."
+   },
+   {
+    "name": "Deep dive series",
+    "text": "Ten modular sessions for strategic accounts, or follow ups wherever a decision stays open."
+   }
+  ],
+  "before": [
+   {
+    "when": "Three weeks before",
+    "what": "Send the intake. Hold a 30 minute intake call with the business owner and the platform lead.",
+    "days": 21
+   },
+   {
+    "when": "Two weeks before",
+    "what": "Intake back. Choose the environment: theirs with real data, or ours with synthetic data. Run the Workshop Builder for the tailored build plan, the customer deck and the Blueprint workbook. The Solution Engineer starts the build.",
+    "days": 14
+   },
+   {
+    "when": "One week before",
+    "what": "The use case agent is ready at every layer. Dry run with the GBB; 45 minute prep call with the sponsor and the platform lead.",
+    "days": 7
+   },
+   {
+    "when": "The day before",
+    "what": "Readiness check on every layer, recordings saved as a fallback, the workbook prefilled from the intake.",
+    "days": 1
+   }
+  ],
+  "after": [
+   {
+    "when": "Within two business days",
+    "what": "The Trusted Agents Blueprint and the workbook, with every decision, owner and date."
+   },
+   {
+    "when": "Within two weeks",
+    "what": "A deep dive wherever a decision stays open."
+   },
+   {
+    "when": "Two to six weeks",
+    "what": "Prove the use case agent in production on the path that fits, and place the next agents with the framework."
+   }
+  ],
+  "prep": {
+   "d1": [
+    2,
+    22,
+    23,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    132,
+    133,
+    134,
+    137,
+    142,
+    143,
+    145,
+    153,
+    154,
+    155,
+    156,
+    157,
+    158,
+    159,
+    160,
+    161,
+    162,
+    165,
+    166,
+    167,
+    168,
+    169,
+    170,
+    171,
+    172,
+    180,
+    181,
+    182,
+    183,
+    184,
+    185,
+    186,
+    187,
+    188,
+    189,
+    190,
+    191,
+    192,
+    193,
+    194,
+    211,
+    212,
+    213,
+    214
+   ],
+   "d2": [
+    77,
+    78,
+    79,
+    86,
+    97,
+    98,
+    109,
+    110,
+    117,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    129,
+    130,
+    131,
+    140,
+    163,
+    164,
+    173,
+    174,
+    175,
+    176,
+    177,
+    178,
+    179,
+    195,
+    196,
+    197,
+    198,
+    199,
+    200,
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210
+   ]
+  },
+  "days": [
+   {
+    "id": "d1",
+    "mode": "wsd1",
+    "name": "Day 1",
+    "title": "Day 1 · Design the approach",
+    "acts": "Align and Acts 1 to 3",
+    "theme": "Name the outcome, see your use case end to end, and decide how agents are built, grounded and proven.",
+    "start": "09:00",
+    "end": "17:00",
+    "blocks": [
+     {
+      "id": "d1b1",
+      "t": "09:00",
+      "min": 15,
+      "kind": "talk",
+      "title": "Welcome and the outcome of the two days",
+      "layer": "align",
+      "act": "Align",
+      "slides": [
+       1
+      ],
+      "lead": "AE",
+      "note": "The Blueprint the team will own by 16:30 tomorrow, and the use case that makes it real."
+     },
+     {
+      "id": "d1b2",
+      "t": "09:15",
+      "min": 30,
+      "kind": "learn",
+      "title": "Learn · The agent landscape and the trust gap",
+      "layer": "align",
+      "act": "Align",
+      "slides": [
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9
+      ],
+      "lead": "AE and GBB",
+      "note": "Where would you draw the trust boundary? The five questions every agent must answer."
+     },
+     {
+      "id": "d1b3",
+      "t": "09:45",
+      "min": 30,
+      "kind": "see",
+      "title": "See it · Your use case, end to end",
+      "layer": "align",
+      "act": "Align",
+      "slides": [
+       10,
+       11,
+       12,
+       13
+      ],
+      "lead": "SE",
+      "note": "Your use case agent answers a real request from the intake, across every layer."
+     },
+     {
+      "id": "d1b4",
+      "t": "10:15",
+      "min": 30,
+      "kind": "decide",
+      "title": "Decide · Outcome, success and the bar",
+      "layer": "align",
+      "act": "Align",
+      "slides": [],
+      "lead": "Specialist",
+      "canvas": [
+       4,
+       9
+      ],
+      "decisions": [
+       "0.1",
+       "0.2",
+       "0.3"
+      ],
+      "outputs": [
+       "Use case charter",
+       "Success measures",
+       "Candidate scorecard"
+      ],
+      "kit": "The charter prefilled from the intake; the scorecard with three to five candidates.",
+      "session": "Outcome, success and the bar"
+     },
+     {
+      "id": "d1b5",
+      "t": "10:45",
+      "min": 15,
+      "kind": "break",
+      "title": "Break",
+      "layer": "",
+      "act": "",
+      "slides": [],
+      "lead": ""
+     },
+     {
+      "id": "d1b6",
+      "t": "11:00",
+      "min": 45,
+      "kind": "learn",
+      "title": "Act 1 · Build your way and where it runs · Learn and see it",
+      "layer": "build",
+      "act": "Act 1",
+      "slides": [
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       146,
+       135,
+       136
+      ],
+      "lead": "GBB and SE"
+     },
+     {
+      "id": "d1b7",
+      "t": "11:45",
+      "min": 30,
+      "kind": "decide",
+      "title": "Decide · The agent building approach",
+      "layer": "build",
+      "act": "Act 1",
+      "slides": [],
+      "lead": "Specialist and SE",
+      "canvas": [
+       17,
+       146
+      ],
+      "decisions": [
+       "1.1",
+       "1.2",
+       "1.3",
+       "1.4"
+      ],
+      "outputs": [
+       "Agent building approach",
+       "The door for each kind of agent"
+      ],
+      "kit": "An instruction edit and a skill file edit ready to paste; publish version 3 live and compare the traces.",
+      "session": "The agent building approach"
+     },
+     {
+      "id": "d1b8",
+      "t": "12:15",
+      "min": 45,
+      "kind": "break",
+      "title": "Lunch",
+      "layer": "",
+      "act": "",
+      "slides": [],
+      "lead": ""
+     },
+     {
+      "id": "d1b9",
+      "t": "13:00",
+      "min": 45,
+      "kind": "learn",
+      "title": "Act 2 · Data where it lives and Enterprise Context · Learn and see it",
+      "layer": "data",
+      "act": "Act 2",
+      "slides": [
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31,
+       32,
+       33
+      ],
+      "lead": "Data SE and GBB"
+     },
+     {
+      "id": "d1b10",
+      "t": "13:45",
+      "min": 30,
+      "kind": "decide",
+      "title": "Decide · Enterprise context and IQ strategy",
+      "layer": "data",
+      "act": "Act 2",
+      "slides": [],
+      "lead": "Specialist and Data SE",
+      "canvas": [
+       25
+      ],
+      "decisions": [
+       "2.1",
+       "2.2",
+       "2.3",
+       "2.4"
+      ],
+      "outputs": [
+       "Data context map",
+       "Source of truth models",
+       "Knowledge sources and owners"
+      ],
+      "kit": "A synonym and a measure description to add; a missing source ready as a shortcut; a question that improves after the change.",
+      "session": "The data context strategy"
+     },
+     {
+      "id": "d1b11",
+      "t": "14:15",
+      "min": 30,
+      "kind": "learn",
+      "title": "Act 2 · Governed tools and shared Toolbox · Learn and see it",
+      "layer": "tools",
+      "act": "Act 2",
+      "slides": [
+       34,
+       35,
+       36,
+       37,
+       38,
+       39,
+       40,
+       42,
+       43,
+       44,
+       45,
+       46,
+       41
+      ],
+      "lead": "SE"
+     },
+     {
+      "id": "d1b12",
+      "t": "14:45",
+      "min": 30,
+      "kind": "decide",
+      "title": "Decide · Toolbox and access",
+      "layer": "tools",
+      "act": "Act 2",
+      "slides": [],
+      "lead": "Specialist and SE",
+      "canvas": [
+       45
+      ],
+      "decisions": [
+       "2.5",
+       "2.6",
+       "2.7"
+      ],
+      "outputs": [
+       "Tool catalog",
+       "Identity and access matrix"
+      ],
+      "kit": "A second tool ready to register; one tool switched from the agent's identity to the user's; tool version 2 to promote.",
+      "session": "Tools and access"
+     },
+     {
+      "id": "d1b13",
+      "t": "15:15",
+      "min": 15,
+      "kind": "break",
+      "title": "Break",
+      "layer": "",
+      "act": "",
+      "slides": [],
+      "lead": ""
+     },
+     {
+      "id": "d1b14",
+      "t": "15:30",
+      "min": 45,
+      "kind": "learn",
+      "title": "Act 3 · Proven quality · Learn and see it",
+      "layer": "quality",
+      "act": "Act 3",
+      "slides": [
+       62,
+       63,
+       64,
+       65,
+       66,
+       67,
+       138,
+       139,
+       68
+      ],
+      "lead": "SE and GBB"
+     },
+     {
+      "id": "d1b15",
+      "t": "16:15",
+      "min": 30,
+      "kind": "decide",
+      "title": "Decide · The evaluation standard",
+      "layer": "quality",
+      "act": "Act 3",
+      "slides": [],
+      "lead": "Specialist",
+      "canvas": [
+       66,
+       139
+      ],
+      "decisions": [
+       "3.1",
+       "3.2",
+       "3.3",
+       "3.4"
+      ],
+      "outputs": [
+       "Rubric and threshold",
+       "Golden dataset plan",
+       "Release gate"
+      ],
+      "kit": "Empty rows for the business owner's cases; a small evaluation set that reruns in under five minutes.",
+      "session": "The evaluation standard"
+     },
+     {
+      "id": "d1b16",
+      "t": "16:45",
+      "min": 15,
+      "kind": "wrap",
+      "title": "Day 1 readback",
+      "layer": "",
+      "act": "",
+      "slides": [],
+      "lead": "AE",
+      "note": "Read back the decisions with owners; agree what the Solution Engineer changes in the agent overnight."
+     }
+    ]
+   },
+   {
+    "id": "d2",
+    "mode": "wsd2",
+    "name": "Day 2",
+    "title": "Day 2 · Govern and scale",
+    "acts": "Acts 4 to 7 and the Blueprint",
+    "theme": "Decide how agents are controlled, trusted, improved and governed, then agree the Blueprint.",
+    "start": "09:00",
+    "end": "16:30",
+    "blocks": [
+     {
+      "id": "d2b1",
+      "t": "09:00",
+      "min": 15,
+      "kind": "talk",
+      "title": "What changed overnight",
+      "layer": "",
+      "act": "",
+      "slides": [
+       9
+      ],
+      "lead": "SE",
+      "note": "The agent after last night's changes, and the decisions still open."
+     },
+     {
+      "id": "d2b2",
+      "t": "09:15",
+      "min": 45,
+      "kind": "learn",
+      "title": "Act 4 · Enforced controls and Agent controls · Learn and see it",
+      "layer": "controls",
+      "act": "Act 4",
+      "slides": [
+       69,
+       70,
+       71,
+       43,
+       72,
+       73,
+       74,
+       75,
+       76
+      ],
+      "lead": "SE and GBB"
+     },
+     {
+      "id": "d2b3",
+      "t": "10:00",
+      "min": 30,
+      "kind": "decide",
+      "title": "Decide · The control baseline",
+      "layer": "controls",
+      "act": "Act 4",
+      "slides": [],
+      "lead": "Specialist and CSA",
+      "canvas": [
+       70,
+       75
+      ],
+      "decisions": [
+       "4.1",
+       "4.2",
+       "4.3",
+       "4.4"
+      ],
+      "outputs": [
+       "Control baseline by tier",
+       "Approval policy",
+       "Sensitive data rules"
+      ],
+      "kit": "A stricter guardrail setting and an approval rule to add; the near miss to replay.",
+      "session": "The control baseline"
+     },
+     {
+      "id": "d2b4",
+      "t": "10:30",
+      "min": 15,
+      "kind": "break",
+      "title": "Break",
+      "layer": "",
+      "act": "",
+      "slides": [],
+      "lead": ""
+     },
+     {
+      "id": "d2b5",
+      "t": "10:45",
+      "min": 30,
+      "kind": "learn",
+      "title": "Act 5 · Trust profile and Business Plugins · Learn and see it",
+      "layer": "trust",
+      "act": "Act 5",
+      "slides": [
+       80,
+       81,
+       82,
+       83,
+       141,
+       144,
+       84,
+       85
+      ],
+      "lead": "SE"
+     },
+     {
+      "id": "d2b6",
+      "t": "11:15",
+      "min": 30,
+      "kind": "decide",
+      "title": "Decide · Trust tiers and the positioning framework",
+      "layer": "trust",
+      "act": "Act 5",
+      "slides": [],
+      "lead": "Specialist",
+      "canvas": [
+       85,
+       146
+      ],
+      "decisions": [
+       "5.1",
+       "5.2",
+       "5.3"
+      ],
+      "outputs": [
+       "Trust profile",
+       "Trust tiers",
+       "Agent positioning framework"
+      ],
+      "kit": "The trust profile draft, the tier table and three candidate agents to place.",
+      "session": "Trust tiers and the positioning framework"
+     },
+     {
+      "id": "d2b7",
+      "t": "11:45",
+      "min": 45,
+      "kind": "break",
+      "title": "Lunch",
+      "layer": "",
+      "act": "",
+      "slides": [],
+      "lead": ""
+     },
+     {
+      "id": "d2b8",
+      "t": "12:30",
+      "min": 45,
+      "kind": "learn",
+      "title": "Act 6 · Continuous improvement loop · Learn and see it",
+      "layer": "optimize",
+      "act": "Act 6",
+      "slides": [
+       87,
+       88,
+       89,
+       90,
+       91,
+       92,
+       93,
+       94,
+       95,
+       96
+      ],
+      "lead": "SE"
+     },
+     {
+      "id": "d2b9",
+      "t": "13:15",
+      "min": 30,
+      "kind": "decide",
+      "title": "Decide · The improvement loop",
+      "layer": "optimize",
+      "act": "Act 6",
+      "slides": [],
+      "lead": "Specialist and SE",
+      "canvas": [
+       91,
+       94
+      ],
+      "decisions": [
+       "6.1",
+       "6.2",
+       "6.3",
+       "6.4"
+      ],
+      "outputs": [
+       "Release and optimization policy",
+       "Model policy",
+       "Cost guardrails"
+      ],
+      "kit": "An optimizer run on the workshop's traces, started at the break; candidates ready to compare.",
+      "session": "The improvement loop"
+     },
+     {
+      "id": "d2b10",
+      "t": "13:45",
+      "min": 45,
+      "kind": "learn",
+      "title": "Act 7 · Run time governance, local agents and FinOps · Learn and see it",
+      "layer": "govern",
+      "act": "Act 7",
+      "slides": [
+       99,
+       100,
+       101,
+       102,
+       103,
+       104,
+       105,
+       106,
+       107,
+       108,
+       111,
+       112,
+       113,
+       114,
+       115,
+       116
+      ],
+      "lead": "SE and GBB"
+     },
+     {
+      "id": "d2b11",
+      "t": "14:30",
+      "min": 30,
+      "kind": "decide",
+      "title": "Decide · The governance operating model",
+      "layer": "govern",
+      "act": "Act 7",
+      "slides": [],
+      "lead": "Specialist and CSA",
+      "canvas": [
+       103,
+       115,
+       113
+      ],
+      "decisions": [
+       "7.1",
+       "7.2",
+       "7.3",
+       "7.4"
+      ],
+      "outputs": [
+       "Registry and lifecycle rules",
+       "Monitoring and incident response",
+       "Governance forum"
+      ],
+      "kit": "The registry entry ready to edit: owner, sponsor, review date and policies.",
+      "session": "The governance operating model"
+     },
+     {
+      "id": "d2b12",
+      "t": "15:00",
+      "min": 15,
+      "kind": "break",
+      "title": "Break",
+      "layer": "",
+      "act": "",
+      "slides": [],
+      "lead": ""
+     },
+     {
+      "id": "d2b13",
+      "t": "15:15",
+      "min": 45,
+      "kind": "readout",
+      "title": "The Blueprint readout",
+      "layer": "",
+      "act": "Close",
+      "slides": [
+       124,
+       125,
+       126,
+       127
+      ],
+      "lead": "AE and Specialist",
+      "note": "The decisions by layer with owners, the framework applied to your next three agents, and your use case agent's path to production.",
+      "outputs": [
+       "Draft Blueprint",
+       "Next agents placed with the framework",
+       "Path to production"
+      ]
+     },
+     {
+      "id": "d2b14",
+      "t": "16:00",
+      "min": 30,
+      "kind": "wrap",
+      "title": "Decision and next steps",
+      "layer": "",
+      "act": "Close",
+      "slides": [
+       128
+      ],
+      "lead": "AE",
+      "note": "The approver, the date and the first step: prove the use case agent in production, or start the platform foundation.",
+      "outputs": [
+       "Decision record",
+       "30, 60 and 90 day plan"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "fiveQuestions": [
+  {
+   "k": "Q1",
+   "name": "Access",
+   "text": "Does the agent reach only what the right person may see?",
+   "where": "Acts 1 and 2"
+  },
+  {
+   "k": "Q2",
+   "name": "Personal data",
+   "text": "Is personal data protected on every call?",
+   "where": "Acts 2 and 4"
+  },
+  {
+   "k": "Q3",
+   "name": "Manipulation",
+   "text": "Can it be talked into the wrong action?",
+   "where": "Acts 4 and 7"
+  },
+  {
+   "k": "Q4",
+   "name": "Correctness",
+   "text": "Is it right often enough, and how do we know?",
+   "where": "Acts 3 and 6"
+  },
+  {
+   "k": "Q5",
+   "name": "Governance",
+   "text": "Who owns it, who can see it, who can turn it off?",
+   "where": "Acts 5 and 7"
+  }
+ ],
+ "intake": [
+  {
+   "code": "A",
+   "name": "The use case and its outcome",
+   "who": "Business owner (Business)",
+   "questions": [
+    {
+     "id": "A1",
+     "q": "Describe the use case in one sentence: the task or decision the agent will handle."
+    },
+    {
+     "id": "A2",
+     "q": "Who uses it, how many people, and where should they reach the agent (Teams, Microsoft 365 Copilot, a web or mobile app, a customer channel)?"
+    },
+    {
+     "id": "A3",
+     "q": "How does the work happen today, step by step, and where does it slow down or go wrong?"
+    },
+    {
+     "id": "A4",
+     "q": "Which outcome should the agent move? Name the measure, today's baseline and the target."
+    },
+    {
+     "id": "A5",
+     "q": "What does success look like at the end of the workshop, and in production?"
+    },
+    {
+     "id": "A6",
+     "q": "What must the agent never do or say?"
+    }
+   ]
+  },
+  {
+   "code": "B",
+   "name": "What the agent and IQ plugin need",
+   "who": "Business owner and process expert (Business)",
+   "questions": [
+    {
+     "id": "B1",
+     "q": "Which instructions and policies must it follow (procedures, policy documents, rules of thumb)?"
+    },
+    {
+     "id": "B2",
+     "q": "Which skills does it need: the steps it performs (for example check eligibility, gather evidence, draft a reply, route to a reviewer)?"
+    },
+    {
+     "id": "B3",
+     "q": "Which tools and actions: the systems it reads from or writes to, and the actions it may take?"
+    },
+    {
+     "id": "B4",
+     "q": "Where must a person review or approve before the agent acts?"
+    },
+    {
+     "id": "B5",
+     "q": "Three to five real requests the agent should handle well, and one it should refuse."
+    }
+   ]
+  },
+  {
+   "code": "C",
+   "name": "Data and Enterprise Context",
+   "who": "Data platform owner and BI lead (Data)",
+   "questions": [
+    {
+     "id": "C1",
+     "q": "Where does the data for this use case live (Microsoft Fabric and OneLake, Azure Databricks, Snowflake, SQL Server or Azure SQL, SAP, another cloud, other)? Which one is primary?"
+    },
+    {
+     "id": "C2",
+     "q": "Which Power BI semantic models hold the business meaning for this use case? Names, owners, and whether they are certified."
+    },
+    {
+     "id": "C3",
+     "q": "Which entities and measures does the agent need (for example supplier, deviation, batch; days to close, open count)?"
+    },
+    {
+     "id": "C4",
+     "q": "Which documents and knowledge does it need (SharePoint sites, Teams, file shares, wikis, websites), and roughly how many?"
+    },
+    {
+     "id": "C5",
+     "q": "Who may see what: row level security, sensitivity labels, regulated data?"
+    },
+    {
+     "id": "C6",
+     "q": "How fresh must the data be for this use case?"
+    }
+   ]
+  },
+  {
+   "code": "D",
+   "name": "Agents, hosting and delivery",
+   "who": "AI or platform lead (Engineering)",
+   "questions": [
+    {
+     "id": "D1",
+     "q": "Which agents are live or in pilot today across cloud, partner platforms and employee laptops, and for roughly how many users?"
+    },
+    {
+     "id": "D2",
+     "q": "How do your teams build and host: makers in Copilot Studio, developers on Foundry hosted agents or self hosted Container Apps and AKS? Where does code live (GitHub, Azure DevOps)?"
+    },
+    {
+     "id": "D3",
+     "q": "How do you test and release an agent today, and who signs off?"
+    }
+   ]
+  },
+  {
+   "code": "E",
+   "name": "Trust, security and governance",
+   "who": "CISO office, identity and risk (Security, Quality & Risk)",
+   "questions": [
+    {
+     "id": "E1",
+     "q": "Do people sign in with Microsoft Entra ID, and do you use Conditional Access?"
+    },
+    {
+     "id": "E2",
+     "q": "Do you use Microsoft Purview labels or data loss prevention, and Microsoft Defender?"
+    },
+    {
+     "id": "E3",
+     "q": "Which regulations, residency rules or network rules must agents follow?"
+    },
+    {
+     "id": "E4",
+     "q": "What would security need to see before this agent touches real data?"
+    }
+   ]
+  },
+  {
+   "code": "F",
+   "name": "Where we build your use case agent",
+   "who": "AI or platform lead (Engineering)",
+   "questions": [
+    {
+     "id": "F1",
+     "q": "Should we build it in your environment with your data, or in a Microsoft environment with synthetic data modeled on yours?"
+    },
+    {
+     "id": "F2",
+     "q": "If in your environment: the Azure subscription and region, the Microsoft Fabric capacity and Power BI workspace we may use, and who can grant access."
+    },
+    {
+     "id": "F3",
+     "q": "If synthetic: the table and field names or a schema, five to ten anonymized sample rows, and two or three example documents we can imitate."
+    },
+    {
+     "id": "F4",
+     "q": "Anything we may not show in the room, and any approval or agreement needed first."
+    }
+   ]
+  }
+ ],
+ "logisticsSection": {
+  "code": "G",
+  "name": "Logistics and attendees",
+  "who": "Sponsor or program lead (Executive)"
+ },
+ "logistics": [
+  {
+   "id": "G1",
+   "q": "Preferred dates and format (two days on site, or four half days remote)"
+  },
+  {
+   "id": "G2",
+   "q": "Location, room and screen"
+  }
+ ],
+ "intakeToBuild": [
+  {
+   "intake": "A1, A3",
+   "tells": "The use case and today's process",
+   "build": "The agent's instructions and the demo story",
+   "shown": "Act 1"
+  },
+  {
+   "intake": "A4, A5",
+   "tells": "The outcome and success",
+   "build": "The rubric criteria and the golden dataset",
+   "shown": "Act 3"
+  },
+  {
+   "intake": "A6",
+   "tells": "What it must never do",
+   "build": "Guardrails and refusal cases",
+   "shown": "Act 4"
+  },
+  {
+   "intake": "B1",
+   "tells": "Instructions and policies",
+   "build": "The instructions file and the policy knowledge source",
+   "shown": "Acts 1 and 2"
+  },
+  {
+   "intake": "B2",
+   "tells": "Skills",
+   "build": "Skill files, versioned with the agent",
+   "shown": "Acts 1 and 2"
+  },
+  {
+   "intake": "B3",
+   "tells": "Tools and actions",
+   "build": "Tools in the Foundry Toolbox",
+   "shown": "Act 2"
+  },
+  {
+   "intake": "B4",
+   "tells": "Approvals",
+   "build": "Approval on every consequential tool",
+   "shown": "Act 4"
+  },
+  {
+   "intake": "B5",
+   "tells": "Real requests",
+   "build": "The golden dataset seed, red team cases and the demo script",
+   "shown": "Act 3"
+  },
+  {
+   "intake": "C1, C6",
+   "tells": "Data platforms and freshness",
+   "build": "Mirroring or shortcuts into OneLake, or synthetic tables",
+   "shown": "Act 2"
+  },
+  {
+   "intake": "C2, C3",
+   "tells": "Semantic models, entities and measures",
+   "build": "The semantic model and the Fabric IQ ontology",
+   "shown": "Act 2"
+  },
+  {
+   "intake": "C4",
+   "tells": "Documents and knowledge",
+   "build": "The Foundry IQ knowledge base",
+   "shown": "Act 2"
+  },
+  {
+   "intake": "C5",
+   "tells": "Who may see what",
+   "build": "Row level security, two test users and a labeled document",
+   "shown": "Acts 2 and 4"
+  },
+  {
+   "intake": "D1 to D3",
+   "tells": "Agents and how they build",
+   "build": "The building approach demo and the door",
+   "shown": "Act 1"
+  },
+  {
+   "intake": "E1 to E4",
+   "tells": "Trust, security and governance",
+   "build": "Conditional Access, data loss prevention, Defender and the network posture",
+   "shown": "Acts 4 and 7"
+  },
+  {
+   "intake": "F1 to F4",
+   "tells": "Where to build",
+   "build": "The environment and what may be shown",
+   "shown": "All"
+  }
+ ],
+ "whoByHalf": [
+  {
+   "half": "Day 1 morning",
+   "customer": "Executive sponsor (to 10:45), business owner, process expert, CISO or security architect, AI platform lead, enterprise architect",
+   "microsoft": "AE, Specialist, SE, GBB"
+  },
+  {
+   "half": "Day 1 afternoon",
+   "customer": "Data platform and BI owners, process expert, AI engineers, identity architect; the business owner returns for Act 3",
+   "microsoft": "SE, Data SE, GBB, Specialist"
+  },
+  {
+   "half": "Day 2 morning",
+   "customer": "CISO and security architects, identity and Microsoft 365 admins, network lead, risk and compliance; the business owner for Act 5",
+   "microsoft": "Security SE, SE, CSA, Specialist"
+  },
+  {
+   "half": "Day 2 afternoon",
+   "customer": "AI platform and operations, FinOps, Agent 365 admins; the executive sponsor returns at 15:15",
+   "microsoft": "SE, Specialist, CSA, AE"
+  }
+ ],
+ "msRoles": [
+  {
+   "role": "Account Executive",
+   "does": "Frames the outcome, owns the decision on Day 2."
+  },
+  {
+   "role": "Specialist",
+   "does": "Runs every Decide session and owns the Blueprint."
+  },
+  {
+   "role": "Solution Engineer",
+   "does": "Builds the use case agent before Day 1, drives every See it and every live refinement."
+  },
+  {
+   "role": "GBB",
+   "does": "Brings depth and IP to the Learn blocks; dry runs the agent with the SE."
+  },
+  {
+   "role": "CSA",
+   "does": "Controls, network and the path to production."
+  }
+ ],
+ "blueprintSections": [
+  {
+   "name": "The Blueprint on a page",
+   "text": "The principles and every decision in one table: layer, decision, owner, status."
+  },
+  {
+   "name": "Decisions by layer",
+   "text": "For each layer: the decision, the options considered, why, the owner, the status and the evidence from the use case agent."
+  },
+  {
+   "name": "The agent positioning framework",
+   "text": "The five steps and the three trust tiers, with the use case agent and the next three agents placed through it."
+  },
+  {
+   "name": "The use case agent",
+   "text": "Purpose and outcome; instructions and skills; tools; data and knowledge; guardrails and approvals; the evaluation; the trust profile; what changed in the workshop."
+  },
+  {
+   "name": "Path to production and roadmap",
+   "text": "30, 60 and 90 days with owners, the next agents, and the governance forum."
+  }
+ ],
+ "governanceForum": [
+  "Chair",
+  "Members",
+  "Cadence",
+  "Decides",
+  "Escalates to"
+ ],
+ "envOptions": [
+  {
+   "mode": "customer",
+   "option": "Your environment, your data",
+   "when": "The data owner approves, an Azure subscription, Microsoft Fabric capacity and a Power BI workspace are available, and access can be granted at least ten business days before Day 1.",
+   "need": "Contributor access to a resource group, a Fabric workspace, read access to the sources, two test users with different data access, Microsoft 365 Copilot or Teams for the test users.",
+   "watch": "Access approvals are the critical path. Agree the data you may show in the room. The environment can carry straight into the Prove phase."
+  },
+  {
+   "mode": "synthetic",
+   "option": "Microsoft environment, synthetic data",
+   "when": "Access or approvals cannot land in time, the data is regulated, or the customer prefers to see the pattern first.",
+   "need": "A Microsoft demo tenant with Foundry, Fabric, Microsoft 365 and Agent 365, plus the schema, sample rows and example documents from the intake (F3).",
+   "watch": "Never bring customer data into a Microsoft environment. Model names, measures and documents on theirs, label everything synthetic, and delete within 30 days."
+  }
+ ],
+ "afterEnv": [
+  {
+   "mode": "customer",
+   "env": "Customer environment",
+   "after": "Keep it as the starting point for Prove; hand over the agent's files, the rubric and the evaluation sets."
+  },
+  {
+   "mode": "synthetic",
+   "env": "Microsoft environment",
+   "after": "Delete it within 30 days; keep only the files, the rubric and the Blueprint."
+  }
+ ],
+ "slideTitles": {
+  "1": "Trusted agents at enterprise scale",
+  "2": "Every vendor now ships agents. Each one wants a key to your data.",
+  "3": "Every app and platform now ships agents. Each one reaches into your data.",
+  "4": "Where do you draw your trust boundary?",
+  "5": "From one person to a fleet. Trust follows the identity.",
+  "6": "Zoom into one agent. Trust can break at every turn of the loop.",
+  "7": "Every enterprise wants agents. Few trust them enough to ship them.",
+  "8": "Our biggest risk is governed access to data. That applies to our employees, who should see only what their role needs. It applies just as much to our customers, who trust us with their personal data and their purchase history. If an agent exposes one customer's record to the wrong person, or is manipulated into leaking it, we lose that trust, and the regulators and the headlines follow. Chief Information Security Officer, Contoso",
+  "9": "Five questions every agent must answer before it ships",
+  "10": "Build agents with your tools. Trusted to perform. Governed in the enterprise. Wherever your data lives.",
+  "11": "One platform to build, govern, optimize and operate trusted agents. Wherever your data lives.",
+  "12": "Meet Contoso. Great data. No trusted agents yet.",
+  "13": "One retention decision crosses every act. Trust has to hold at every step.",
+  "14": "Build your way. Any framework, any model, one trusted runtime.",
+  "15": "Every team builds agents its own way. Production needs one trusted runtime.",
+  "16": "Copilot Studio for makers. Foundry for pro developers.",
+  "17": "Anatomy of a trusted agent: six parts, each one a trust guarantee.",
+  "18": "Hosted agents: your code, Foundry's trust.",
+  "19": "One agent for many people. Never mixed up.",
+  "20": "Durable agents keep working after the request, the crash and the night.",
+  "21": "From one agent to a team of agents, all on curated Toolboxes.",
+  "22": "One identity per agent. Two ways to act.",
+  "23": "One identity plane, from the first commit to the last tool call.",
+  "24": "Meet your data where it lives. Give agents its meaning.",
+  "25": "Your data lives everywhere. Bring it together where it lives.",
+  "26": "Your data stays where it lives. Your models already run the business.",
+  "27": "Your data stays where it lives. OneLake makes it one estate. No ETL.",
+  "28": "Three paths. One business context.",
+  "29": "Your business already taught your data what it means.",
+  "30": "One business brain. Every surface. Every agent.",
+  "31": "Copy knowledge to agents and you lose who may see it. Foundry IQ keeps it, and finds what single-shot RAG misses.",
+  "32": "Foundry IQ: knowledge your agents can trust.",
+  "33": "Retrieval is a reasoning task. Foundry IQ finds what single-shot RAG misses.",
+  "34": "Same question, two people. Only one of them should see everything.",
+  "35": "Agents need the whole picture. Identity decides who sees it.",
+  "36": "Trust starts with identity: the person and the agent.",
+  "37": "Two identities, checked on every call. Enforced when the query runs.",
+  "38": "Most of your medallion data lives in Databricks, governed by Unity Catalog.",
+  "39": "How Foundry IQ enforces permissions, end to end.",
+  "40": "Wrap every data agent and system as a tool. Govern them once.",
+  "41": "A data agent returns rows. A Foundry agent returns a decision.",
+  "42": "Every tool call, one control point: authorized, guarded, versioned and traced.",
+  "43": "Every tool call passes the same guards. Even when the danger comes back in the response.",
+  "44": "One governed call path. Every agent, every source.",
+  "45": "Set up secure access once. Reuse it everywhere.",
+  "46": "Build once, reuse everywhere. Every new agent starts governed.",
+  "47": "Start with your lakehouse. Bring in the rest. Give it meaning.",
+  "48": "Business context on top. Your gold lives in Databricks.",
+  "49": "Business context on top. Your gold lives in Snowflake.",
+  "50": "Business context on top. Bring in Oracle, the system of record.",
+  "51": "Business context on top. Add AWS by shortcut and mirror.",
+  "52": "Business context on top. Add Google Cloud the same way.",
+  "53": "Business context on top. Every source, side by side.",
+  "54": "One copy in OneLake. Every engine. One identity.",
+  "55": "Read, write, secure: every engine on one copy.",
+  "56": "Mirror or shortcut, source by source. Status checked.",
+  "57": "Copy documents into a lake: the data moves. The controls don't.",
+  "58": "Ground agents in place. Identity travels with every answer.",
+  "59": "Foundry IQ knowledge sources, indexed and remote.",
+  "60": "Reuse is the proof. A shared tool endpoint is the pattern.",
+  "61": "Ground in business meaning, policy and the work around it.",
+  "62": "Prove it before it ships. Keep proving it after.",
+  "63": "Same question, different answers. Trust what you measure, against your definition of good.",
+  "64": "Prove it before you ship. Keep proving it after.",
+  "65": "Compare versions on your own data. Ship only what beats the baseline, and survives attack.",
+  "66": "Define what good means. Let an LLM judge hold you to it.",
+  "67": "No passing rubric, no merge.",
+  "68": "Make failure the demo, not the footnote.",
+  "69": "Controls at every boundary, not promises in a prompt.",
+  "70": "Every boundary has a control. Every control gets tested.",
+  "71": "Guardrails at four intervention points, not just the model",
+  "72": "The near-miss customer data leak nobody would have noticed",
+  "73": "One tool call, governed at every hop.",
+  "74": "Private by design: in through private endpoints, out only where you allow.",
+  "75": "Network isolation, control by control.",
+  "76": "Private paths to every data platform, whichever leads.",
+  "77": "The runtime sits inside a wider enterprise trust boundary.",
+  "78": "Show the decision before you show the autonomous action.",
+  "79": "From an inventory exception to an approved Oracle action.",
+  "80": "Not a plug-in. A trusted agent with a trust profile.",
+  "81": "Publish in one step. Govern it like an employee.",
+  "82": "Build once. Use it everywhere people work.",
+  "83": "One agent. Every place people work.",
+  "84": "Same business process. A plug-in answers. A trusted agent decides, inside your boundary.",
+  "85": "One profile. Eight answers. Each enforced where it lives.",
+  "86": "Plug-ins give answers. Trusted agents give decisions.",
+  "87": "Improve it as it runs. Every release earned.",
+  "88": "In production, the agent keeps getting better. Learn from real traffic. Ship the next version with trust.",
+  "89": "One loop around everything you've built.",
+  "90": "Fix one thing. Don't break two others.",
+  "91": "The optimizer proposes. Your evaluations decide. Promote the winner as v6. Keep v5 to roll back.",
+  "92": "Optimize against what good means.",
+  "93": "Ship the winner. Keep the way back.",
+  "94": "Count accepted tasks, not catalog entries or token price alone.",
+  "95": "Spend is a control, not a surprise.",
+  "96": "Trust isn't a launch. It's a loop.",
+  "97": "Run it from the portal or the terminal.",
+  "98": "When optimizing isn't enough, retire on purpose.",
+  "99": "Govern every agent at run time, yours and theirs.",
+  "100": "Agents multiply faster than governance. One control plane for every agent.",
+  "101": "Agents leave the factory trusted. At run time, protect people and data, whoever built the agent.",
+  "102": "Every agent, yours and theirs, under one control plane.",
+  "103": "See every agent, including the ones you didn't build.",
+  "104": "Onboard agents like employees, with an owner and an end date.",
+  "105": "Every agent proves who it is, every session.",
+  "106": "Sensitive data stays put, even when an agent asks.",
+  "107": "Stop the prompt injection before the tool call.",
+  "108": "Every agent interaction is a compliance event. Be ready to prove it.",
+  "109": "Agents are your newest insiders. Microsoft Perception governs them from outside the model, as they run.",
+  "110": "Know, contain, protect, adapt. Continuously. A graduated response, not a kill switch.",
+  "111": "Secure the whole fleet in the Foundry Control Plane.",
+  "112": "Financial trust: every token accounted for. From a surprise bill to a cost per outcome you can govern.",
+  "113": "Three cost lenses, one ledger, and a spend limit at every layer.",
+  "114": "Choose where inference runs. Keep data in your geography.",
+  "115": "One control set, mapped to the rules you answer to.",
+  "116": "A landing zone where the rules are code. Every new team inherits the controls on day one.",
+  "117": "Agents sign in like employees. Conditional Access decides where they can work.",
+  "118": "Agents are becoming digital coworkers. Govern them like people, from day one.",
+  "119": "15x more agents in a year. Every one needs an identity.",
+  "120": "Every agent gets an identity, an owner, a boundary and an end date.",
+  "121": "From one agent to a fleet of autopilots. Every layer has to hold, for every agent.",
+  "122": "Three hires for Contoso. Each one governed from day one.",
+  "123": "You don't build an autopilot. You build a blueprint.",
+  "124": "Five questions decide production. You saw each one answered, on data that never moved.",
+  "125": "Keep your lakehouse. Bring in your business. Trust every agent.",
+  "126": "One enterprise agent stack. Six business outcomes.",
+  "127": "Build in GitHub. Run in Foundry. Reason with your data. Distribute with Microsoft 365.",
+  "128": "Start with two days. Prove one agent. Then scale.",
+  "129": "Five trust tests to put to any agent platform",
+  "130": "Build trust once. Prove it on every release.",
+  "131": "Trusted agents across your enterprise: one picture.",
+  "132": "Reference architecture: the agentic loop on Foundry",
+  "133": "From a sales signal to a grounded recommendation.",
+  "134": "28.65M new hard-coded secrets in public GitHub commits in 2025, up 34% GitGuardian, State of Secrets Sprawl 2026",
+  "135": "Every change to an agent earns its way to production.",
+  "136": "Every trust layer has a build-time half. GitHub enforces it before Foundry runs it.",
+  "137": "Agents that build agents live by the same trust contract.",
+  "138": "The CISO’s five questions, answered before the agent ships.",
+  "139": "Six questions to ask before your next agent ships.",
+  "140": "One fix, from issue to Teams: every step governed.",
+  "141": "Build once. Publish where people already work.",
+  "142": "Microsoft runs the service. You set the rules.",
+  "143": "Freedom for makers, inside a fence IT controls.",
+  "144": "Makers compose. Pro developers provide the trusted parts.",
+  "145": "Built for speed. Know where Copilot Studio stops.",
+  "146": "Start where the team is. Graduate without breaking trust.",
+  "147": "Reference sources · Opening, Act 1 and Act 2",
+  "148": "Reference sources · Act 2 and Act 3",
+  "149": "Reference sources · Acts 4, 5 and 6",
+  "150": "Reference sources · Act 7 and the next horizon",
+  "151": "Reference sources · Build in GitHub",
+  "152": "Reference sources · Copilot Studio, and notes",
+  "153": "Every app and platform now ships agents. Each one reaches into your data.",
+  "154": "Where do you draw your trust boundary?",
+  "155": "Meet Contoso. Great data. No trusted agents yet.",
+  "156": "Your data lives everywhere. Bring it together where it lives.",
+  "157": "Your medallion lives in OneLake. Everything else joins it. No ETL.",
+  "158": "Your data stays where it lives. Your models already run the business.",
+  "159": "Your business already taught your data what it means.",
+  "160": "Agents need the whole picture. Identity decides who sees it.",
+  "161": "Two identities, checked on every call. Enforced when the query runs.",
+  "162": "Start with your Fabric lakehouse. Bring in the rest. Give it meaning.",
+  "163": "The near-miss customer data leak nobody would have noticed",
+  "164": "Keep your lakehouse. Bring in your business. Trust every agent.",
+  "165": "Foundry builds and runs trusted agents. Agent 365 governs every agent. Different jobs, different buyers, one defense in depth.",
+  "166": "Control the agent lifecycle end to end. Who does what, in which product, at each step.",
+  "167": "Work with their building blocks in every act. Win on where trust is anchored, act by act.",
+  "168": "Every platform builds agents now. Win on where it runs and who it acts for.",
+  "169": "Work with the data where it lives. Win the context layer across every cloud.",
+  "170": "Every platform has an agent identity now. Only one is your enterprise identity plane.",
+  "171": "A gateway governs traffic. A Toolbox makes governed tools reusable by every agent.",
+  "172": "Agents are table stakes. Proof against your definition of good is the differentiator.",
+  "173": "Every platform has guardrails. Win on controls at every intervention point.",
+  "174": "Private by design, mapped to the rules they answer to. Say exactly what is GA, what is preview, and where the exceptions are.",
+  "175": "Plug-ins answer. Trusted agents decide, inside the boundary, where people already work.",
+  "176": "Work with the building blocks. Win the release discipline and the cost of every call.",
+  "177": "Score every platform on the agents it didn't build.",
+  "178": "Same Highly Confidential file. Two very different agent experiences.",
+  "179": "Label-based protection, control by control.",
+  "180": "Agents where the data lives. Trust where the enterprise runs.",
+  "181": "Compare complete operating paths, not one agent builder.",
+  "182": "Foundry + Fabric: every platform, one governed source.",
+  "183": "Databricks now sells the whole agent stack. Know its 2026 names.",
+  "184": "Same six trust questions. Unity Catalog is strong; the enterprise is bigger.",
+  "185": "Reuse the business brain you already built. Don't define it twice.",
+  "186": "Genie in Copilot gives answers. A trusted agent makes the decision.",
+  "187": "When they say \"Databricks does this\": the 2026 reframes.",
+  "188": "Databricks is climbing our stack. Lakehouse → semantic layer → BI → agents.",
+  "189": "In their own words: Power BI designed out, Genie designed in.",
+  "190": "Snowflake sells agents inside its perimeter. Know where it ends.",
+  "191": "Same six trust questions. Snowflake's boundary is the account.",
+  "192": "Snowflake governs Snowflake's agents. Agent 365 governs all of them.",
+  "193": "When they say \"Snowflake does this\": the 2026 reframes.",
+  "194": "Engineer data where it lives. Govern agents where your enterprise runs.",
+  "195": "Win the work around the runtime. Same six trust questions, a sharper competitive proof.",
+  "196": "Compare complete operating paths, not one runtime box.",
+  "197": "Nine proofs that change the comparison. Six are customer-ready in the vNext Master. Three live here.",
+  "198": "Prove who is acting, and whose data they may use.",
+  "199": "Keep the AWS estate. Prove a governed path to action.",
+  "200": "The production trace becomes the next release's test.",
+  "201": "Lead where Foundry fits. Coexist where it helps. Fold where it doesn’t. Source-bound framing, reusable visuals, no unqualified promises.",
+  "202": "Everyone wants to be the agent control plane. Win with the one built into what they already run.",
+  "203": "Run-time governance becomes continuous containment. Where Perception lands in the seven acts, and how to say it.",
+  "204": "Agent 365 vs the field: four kinds of competitors.",
+  "205": "Data platforms govern their own agents.",
+  "206": "ServiceNow and Zenity govern a slice. Not the lifecycle.",
+  "207": "Security vendors protect agents. Agent 365 also governs them.",
+  "208": "Each AI platform sees its own agents. Agent 365 sees them all.",
+  "209": "Objection handling: Agent 365.",
+  "210": "Packaging and price (internal).",
+  "211": "Objections you'll hear. Lines you shouldn't cross.",
+  "212": "Discovery questions by persona",
+  "213": "Discovery questions for Databricks estates",
+  "214": "Discovery questions for Snowflake estates"
+ },
+ "learnByAct": {
+  "opening": {
+   "act": "Opening",
+   "title": "The Agent Landscape & Trust Boundary",
+   "items": [
+    {
+     "title": "What is Microsoft Foundry?",
+     "url": "https://learn.microsoft.com/en-us/azure/foundry/what-is-foundry",
+     "status": "GA",
+     "why": "Anchors the Opening thesis: Foundry is the enterprise trust boundary where agents are built and governed across data estates."
+    },
+    {
+     "title": "Microsoft Foundry feature availability (GA & Preview)",
+     "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/general-availability",
+     "status": "GA",
+     "why": "Lets technical and executive leaders verify production readiness and GA boundaries before committing to architecture decisions."
+    },
+    {
+     "title": "Cloud Adoption Framework: AI agents strategy and technology plan",
+     "url": "https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai-agents/technology-solutions-plan-strategy",
+     "status": "GA",
+     "why": "Bridges executive strategy and enterprise architecture during Opening alignment on operating models and governance."
+    },
+    {
+     "title": "What is Microsoft Entra Agent ID?",
+     "url": "https://learn.microsoft.com/en-us/entra/agent-id/what-is-microsoft-entra-agent-id",
+     "status": "GA",
+     "why": "Answers the first trust question: every agent gets its own verifiable enterprise identity and accountable human sponsor."
+    },
+    {
+     "title": "Get started with Microsoft agentic security",
+     "url": "https://learn.microsoft.com/en-us/security/agentic-security/agentic-security-get-started",
+     "status": "GA",
+     "why": "Gives CISOs and security architects a single entry point for closing the trust gap across sanctioned and unsanctioned agents."
+    },
+    {
+     "title": "Microsoft Agent 365 overview",
+     "url": "https://learn.microsoft.com/en-us/microsoft-agent-365/overview",
+     "status": "GA",
+     "why": "Establishes the single pane of glass that governs every agent across the organization—not just agents built inside one tool."
+    }
+   ]
+  },
+  "act1": {
+   "act": "Act 1 · Build",
+   "title": "Build Your Way: Foundry, Hosted Agents, Runtimes & AI Gateway",
+   "items": [
+    {
+     "title": "What is Microsoft Foundry Agent Service?",
+     "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/overview",
+     "status": "GA",
+     "why": "Core Act 1 runtime reference showing how teams move from prototype scripts to managed enterprise agent execution."
+    },
+    {
+     "title": "Hosted agents in Foundry Agent Service",
+     "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/hosted-agents",
+     "status": "GA",
+     "why": "Proves 'Build Your Way'—teams bring any open-source or custom framework without rewriting code or sacrificing enterprise controls."
+    },
+    {
+     "title": "Host agents with Microsoft Agent Framework on Foundry",
+     "url": "https://learn.microsoft.com/en-us/agent-framework/hosting/foundry-hosted-agent",
+     "status": "GA",
+     "why": "Gives engineers a fast, repeatable path from local code to governed production hosting with Entra Agent ID attached."
+    },
+    {
+     "title": "Durable Task extension for Microsoft Agent Framework",
+     "url": "https://learn.microsoft.com/en-us/agent-framework/hosting/durable-extension",
+     "status": "GA",
+     "why": "Critical for enterprise processes that span hours or days and cannot lose state across approvals or transient failures."
+    },
+    {
+     "title": "Resilience for long-running hosted agents",
+     "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/long-running-agent-resilience",
+     "status": "Preview",
+     "why": "Addresses production reliability questions when agents execute multi-hour background tasks and chained tool calls."
+    },
+    {
+     "title": "Routines in Foundry Agent Service",
+     "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/routines",
+     "status": "Preview",
+     "why": "Shows how organizations graduate from interactive chat assistants to reliable, scheduled operational agents."
+    }
+   ]
+  },
+  "act2": {
+   "act": "Act 2 · Build",
+   "title": "Data Where It Lives, Microsoft IQ, Business Plugins & Foundry Toolbox",
+   "items": [
+    {
+     "title": "What is Foundry IQ?",
+     "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/what-is-foundry-iq",
+     "status": "GA",
+     "why": "Core Act 2 proof point: replaces brittle DIY RAG pipelines with permission-aware, high-recall enterprise grounding."
+    },
+    {
+     "title": "What is Fabric IQ?",
+     "url": "https://learn.microsoft.com/en-us/fabric/iq/overview",
+     "status": "GA",
+     "why": "Turns trusted business definitions and governed semantic metrics into the 'business brain' every agent shares."
+    },
+    {
+     "title": "Work IQ for Microsoft 365 Copilot extensibility",
+     "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/",
+     "status": "GA",
+     "why": "Grounds agents in how people actually work across M365 without copying sensitive collaboration data out of its tenant boundary."
+    },
+    {
+     "title": "What is Web IQ?",
+     "url": "https://learn.microsoft.com/en-us/web-iq/overview",
+     "status": "Preview",
+     "why": "Completes the four-pillar Microsoft IQ story by fusing fresh external market intelligence with internal governed enterprise data."
+    },
+    {
+     "title": "Develop plugins for Microsoft 365 Copilot Cowork",
+     "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/cowork/cowork-plugin-development",
+     "status": "Frontier",
+     "why": "Shows how organizations package repeatable domain capabilities as Business Plugins delivered directly inside Copilot Cowork."
+    },
+    {
+     "title": "Skills for declarative agents in Microsoft 365 Copilot",
+     "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/declarative-agent-skills",
+     "status": "Preview",
+     "why": "Demonstrates modular skill design so one governed agent can execute specialized enterprise workflows without monolithic prompt sprawl."
+    }
+   ]
+  },
+  "act3": {
+   "act": "Act 3 · Build",
+   "title": "Proven Quality: Evaluations, Rubrics & Release Gates",
+   "items": [
+    {
+     "title": "Evaluation overview in Microsoft Foundry",
+     "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-overview",
+     "status": "GA",
+     "why": "Frames Act 3's core shift: replace subjective 'vibe checks' with repeatable, auditable quality evidence before production."
+    },
+    {
+     "title": "Rubric evaluators in Microsoft Foundry",
+     "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/rubric-evaluators",
+     "status": "GA",
+     "why": "Lets compliance, clinical, financial, or legal SMEs codify what 'good' means in plain business language."
+    },
+    {
+     "title": "Agent evaluators in Microsoft Foundry",
+     "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/evaluation-evaluators/agent-evaluators",
+     "status": "GA",
+     "why": "Measures not only the final answer, but whether the agent chose the right tools, arguments, and policy steps along the way."
+    },
+    {
+     "title": "AI Red Teaming Agent in Microsoft Foundry",
+     "url": "https://learn.microsoft.com/en-us/azure/foundry/concepts/ai-red-teaming-agent",
+     "status": "GA",
+     "why": "Directly answers the security question 'Can it be tricked into leaking data or doing harm?' with automated pre-ship proof."
+    },
+    {
+     "title": "Monitor agents with live and regression evaluations",
+     "url": "https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/how-to-monitor-agents-dashboard",
+     "status": "GA",
+     "why": "Gives engineering and business sponsors ongoing visibility into whether quality drifts after prompts, models, or data change."
+    },
+    {
+     "title": "Convert production traces into evaluation datasets",
+     "url": "https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/traces-to-dataset",
+     "status": "GA",
+     "why": "Turns real-world customer edge cases into permanent automated regression tests so solved failures never recur."
+    }
+   ]
+  },
+  "act4": {
+   "act": "Act 4 · Govern",
+   "title": "Enforced Controls: Guardrails, Agent Controls, Network & Egress",
+   "items": [
+    {
+     "title": "Guardrails and controls overview in Microsoft Foundry",
+     "url": "https://learn.microsoft.com/en-us/azure/foundry/guardrails/guardrails-overview",
+     "status": "GA",
+     "why": "Establishes the Act 4 principle: critical controls live in the platform boundary, never solely inside a fragile system prompt."
+    },
+    {
+     "title": "Guardrail intervention points in Microsoft Foundry",
+     "url": "https://learn.microsoft.com/en-us/azure/foundry/guardrails/intervention-points",
+     "status": "GA",
+     "why": "Shows security architects how indirect prompt injections arriving via external tool outputs are stopped before triggering actions."
+    },
+    {
+     "title": "What are agent controls in Microsoft Foundry?",
+     "url": "https://learn.microsoft.com/en-us/azure/foundry/agent-controls/overview",
+     "status": "Preview",
+     "why": "Provides fine-grained operational control over what actions an agent is permitted to invoke at runtime."
+    },
+    {
+     "title": "Add guardrails to a hosted agent",
+     "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/add-hosted-agent-guardrails",
+     "status": "Preview",
+     "why": "Proves that custom-code LangGraph or Python agents inherit the same enforced safety boundary as native Foundry agents."
+    },
+    {
+     "title": "Govern hosted agent egress with Azure Policy",
+     "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/govern-hosted-agent-egress-azure-policy",
+     "status": "Preview",
+     "why": "Stops data exfiltration at the network boundary—an agent cannot reach unapproved external endpoints even if tricked."
+    },
+    {
+     "title": "Inject secret-backed headers for hosted agents at the proxy",
+     "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/configure-hosted-agent-secret-references",
+     "status": "Preview",
+     "why": "Eliminates credential sprawl and prevents prompt-injection attacks from reading secrets out of container memory."
+    }
+   ]
+  },
+  "act5": {
+   "act": "Act 5 · Govern",
+   "title": "Trust Profile & Enterprise Publishing to M365 Copilot & Teams",
+   "items": [
+    {
+     "title": "Publish Foundry agents to Microsoft 365 Copilot and Teams",
+     "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/publish-copilot",
+     "status": "GA",
+     "why": "Meets employees where they already work instead of forcing another standalone web app or shadow login."
+    },
+    {
+     "title": "Microsoft Agent 365 integration with Foundry",
+     "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/agent-365-integration",
+     "status": "GA",
+     "why": "Connects developer publishing directly to enterprise admin visibility so no production agent launches ungoverned."
+    },
+    {
+     "title": "Publish and onboard agents to Agent 365 from Foundry",
+     "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/agent-365",
+     "status": "Preview",
+     "why": "Demonstrates the exact handoff from Act 5 publishing into Act 7 fleet-wide operations."
+    },
+    {
+     "title": "Manage hosted agent versions and releases",
+     "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/manage-hosted-agent",
+     "status": "GA",
+     "why": "Gives change-control boards clear software release discipline and rollback guarantees for every published agent."
+    },
+    {
+     "title": "Agent owners, sponsors, and managers in Microsoft Entra",
+     "url": "https://learn.microsoft.com/en-us/entra/agent-id/agent-owners-sponsors-managers",
+     "status": "GA",
+     "why": "Ensures zero orphaned agents: every published agent has a named accountable human tied to organizational governance."
+    },
+    {
+     "title": "Agent On-Behalf-Of (OBO) OAuth flow in Entra Agent ID",
+     "url": "https://learn.microsoft.com/en-us/entra/agent-id/agent-on-behalf-of-oauth-flow",
+     "status": "GA",
+     "why": "Directly answers Trust Question #1: the agent sees only what the person asking is authorized to see."
+    }
+   ]
+  },
+  "act6": {
+   "act": "Act 6 · Optimize",
+   "title": "Continuous Improvement Loop: Insights, Agent Optimizer & Cost Controls",
+   "items": [
+    {
+     "title": "Agent Optimizer overview in Microsoft Foundry",
+     "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/agent-optimizer-overview",
+     "status": "GA",
+     "why": "Core Act 6 differentiator: agents get measurably smarter and cheaper over time using evidence rather than trial-and-error."
+    },
+    {
+     "title": "Quickstart: Optimize a hosted agent",
+     "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-optimize-hosted-agent",
+     "status": "GA",
+     "why": "Proves continuous optimization works for custom-code hosted agents as well as declarative prompt agents."
+    },
+    {
+     "title": "Quickstart: Optimize a prompt agent",
+     "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-optimize-prompt-agent",
+     "status": "GA",
+     "why": "Fastest demonstration of closing the evaluate-to-optimize loop during technical briefings and workshops."
+    },
+    {
+     "title": "Agent Insights in Microsoft Foundry",
+     "url": "https://learn.microsoft.com/en-us/azure/foundry/observability/how-to/agent-insights",
+     "status": "Preview",
+     "why": "Eliminates manual log hunting so teams immediately see what to fix next across thousands of agent conversations."
+    },
+    {
+     "title": "Optimize agents directly from Agent Insights",
+     "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/optimize-agents-from-insights",
+     "status": "Preview",
+     "why": "Demonstrates the complete Ignite 2026 continuous improvement flywheel from live operations back into build."
+    },
+    {
+     "title": "Configure OpenTelemetry dual export for hosted agents",
+     "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/configure-hosted-agent-telemetry",
+     "status": "GA",
+     "why": "Respects existing observability investments (Datadog, Dynatrace, Grafana, App Insights) while powering Foundry Insights."
+    }
+   ]
+  },
+  "act7": {
+   "act": "Act 7 · Operate",
+   "title": "Run-Time Governance: Agent 365, Local Agents, Defender, Purview & Agent FinOps",
+   "items": [
+    {
+     "title": "Manage agent lifecycle actions in the Microsoft 365 admin center",
+     "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/manage/agent-actions",
+     "status": "GA",
+     "why": "Shows operational kill-switch and lifecycle control across the entire fleet when a policy violation or sponsor departure occurs."
+    },
+    {
+     "title": "Discover and govern local AI agents in Microsoft 365 admin center",
+     "url": "https://learn.microsoft.com/en-us/microsoft-365/admin/manage/agent-local",
+     "status": "Preview",
+     "why": "Closes the shadow-AI blind spot highlighted at Ignite 2026: governance follows agents down to employee devices."
+    },
+    {
+     "title": "Connect Azure Databricks Genie to Microsoft Agent 365",
+     "url": "https://learn.microsoft.com/en-us/microsoft-agent-365/admin/connected-platforms-databricks-genie",
+     "status": "Preview",
+     "why": "Concrete proof that Agent 365 governs a heterogeneous enterprise estate—not just Microsoft-native agents."
+    },
+    {
+     "title": "Microsoft Defender real-time protection for AI agents",
+     "url": "https://learn.microsoft.com/en-us/defender-xdr/security-for-ai/ai-agent-real-time-protection",
+     "status": "Preview",
+     "why": "Extends the customer's existing SOC and Defender XDR operations directly to autonomous agents in real time."
+    },
+    {
+     "title": "Local AI agent discovery in Microsoft Defender for Endpoint",
+     "url": "https://learn.microsoft.com/en-us/defender-endpoint/local-agent-discovery-overview",
+     "status": "Preview",
+     "why": "Gives security teams immediate empirical data on shadow agents already operating in their enterprise today."
+    },
+    {
+     "title": "Microsoft Purview data security and compliance for Agent 365",
+     "url": "https://learn.microsoft.com/en-us/purview/ai-agent-365",
+     "status": "GA",
+     "why": "Answers Trust Questions #2 and #5: sensitive data stays protected and every agent interaction is auditable for regulators."
+    }
+   ]
+  },
+  "next-steps": {
+   "act": "Close & Next Steps",
+   "title": "Autopilots, Build in GitHub, Copilot Studio & Workshop Readiness",
+   "items": [
+    {
+     "title": "What is an autopilot in Microsoft Foundry?",
+     "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/autopilot-overview",
+     "status": "Frontier",
+     "why": "Shows the forward horizon after mastering Trusted Agents: moving safely from assistive copilots to governed autonomous teammates."
+    },
+    {
+     "title": "Autopilot lifecycle in Microsoft Foundry",
+     "url": "https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/autopilot-lifecycle",
+     "status": "Frontier",
+     "why": "Reassures enterprise risk leaders that even autonomous agents operate inside strict lifecycle and accountability controls."
+    },
+    {
+     "title": "Agent user accounts in Microsoft Entra Agent ID",
+     "url": "https://learn.microsoft.com/en-us/entra/agent-id/agent-users",
+     "status": "Preview",
+     "why": "Shows how autonomous agents receive distinct, auditable collaboration identities rather than borrowing human credentials."
+    },
+    {
+     "title": "Connect GitHub Actions to Azure using OpenID Connect (OIDC)",
+     "url": "https://learn.microsoft.com/en-us/azure/developer/github/connect-from-azure-openid-connect",
+     "status": "GA",
+     "why": "Establishes build-time trust: eliminates long-lived deployment credentials across every agent repository."
+    },
+    {
+     "title": "GitHub Advanced Security with Microsoft Defender for Cloud",
+     "url": "https://learn.microsoft.com/en-us/azure/defender-for-cloud/github-advanced-security-overview",
+     "status": "GA",
+     "why": "Connects 'Build in GitHub' directly to 'Operate in Defender' for end-to-end code-to-runtime security posture."
+    },
+    {
+     "title": "Connect a Microsoft Foundry agent from Copilot Studio",
+     "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-agent-foundry-agent",
+     "status": "GA",
+     "why": "Demonstrates the 'Better Together' story between pro-code AI engineers in Foundry and business makers in Copilot Studio."
+    }
+   ]
+  }
+ }
+}

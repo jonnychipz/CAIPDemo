@@ -1,0 +1,239 @@
+{
+  "customer": "Contoso Health",
+  "shortName": "Contoso",
+  "slug": "contoso-health",
+  "industry": "Healthcare",
+  "vertical": "Integrated Health System",
+  "region": "US East",
+  "brandColor": "#5A2FC4",
+  "pulledOn": "2026-11-30",
+  "closedThrough": "Oct 2026",
+  "account": {
+    "name": "Contoso Health Network",
+    "segment": "Enterprise",
+    "industry": "Healthcare",
+    "vertical": "Provider & Integrated Care Delivery",
+    "region": "US East"
+  },
+  "audience": {
+    "primaryCut": "exec",
+    "rolesInRoom": [
+      "Chief Information Officer",
+      "Chief Information Security Officer",
+      "Chief Data Officer",
+      "VP of Clinical Operations",
+      "Head of AI Platform Engineering"
+    ],
+    "stakeholders": [
+      {
+        "slot": "person",
+        "name": "Maya Patel",
+        "role": "VP of Clinical Operations",
+        "orgTag": "Business"
+      },
+      {
+        "slot": "builder",
+        "name": "David Chen",
+        "role": "Head of AI Platform Engineering",
+        "orgTag": "Engineering"
+      },
+      {
+        "slot": "dataLead",
+        "name": "Elena Morales",
+        "role": "Chief Data Officer",
+        "orgTag": "Data"
+      },
+      {
+        "slot": "ciso",
+        "name": "Marcus Vance",
+        "role": "Chief Information Security Officer",
+        "orgTag": "Security"
+      },
+      {
+        "slot": "qualityLead",
+        "name": "Dr. Priya Nair",
+        "role": "Director of Clinical Quality & Risk",
+        "orgTag": "Quality & Risk"
+      },
+      {
+        "slot": "sponsor",
+        "name": "Claire Bennett",
+        "role": "Chief Information Officer",
+        "orgTag": "Executive"
+      }
+    ]
+  },
+  "platformsInPlay": [
+    "Azure Databricks",
+    "Microsoft Fabric",
+    "Power BI",
+    "Microsoft 365 Copilot",
+    "Microsoft Foundry",
+    "Epic",
+    "GitHub"
+  ],
+  "months": [
+    "2025-11",
+    "2025-12",
+    "2026-01",
+    "2026-02",
+    "2026-03",
+    "2026-04",
+    "2026-05",
+    "2026-06",
+    "2026-07",
+    "2026-08",
+    "2026-09",
+    "2026-10"
+  ],
+  "acr": {
+    "dbx": [62000, 65000, 68000, 71000, 75000, 78000, 82000, 86000, 91000, 96000, 102000, 109000],
+    "fab": [18000, 19500, 21000, 22500, 24000, 26000, 28500, 30000, 32000, 34500, 37000, 39500],
+    "fmod": [24000, 26000, 29000, 31000, 35000, 38000, 41000, 46000, 52000, 58000, 64000, 71000],
+    "fsvc": [12000, 12500, 13000, 13800, 14500, 15200, 16000, 16800, 17500, 18200, 19000, 20500]
+  },
+  "signals": {
+    "Foundry Agent": [0, 0, 0, 1200, 2800, 4100],
+    "Search": [9000, 9500, 10200, 11000, 11800, 12500],
+    "Document Intelligence": [4200, 4500, 4800, 5100, 5500, 6000]
+  },
+  "copilot": {
+    "seats": [11200, 11800, 12400, 13100, 13900, 14600],
+    "mau": [8100, 8600, 9200, 9900, 10600, 11400],
+    "eligibleIW": [16500, 16500, 16500, 16800, 16800, 17000],
+    "w2wPaid": true
+  },
+  "powerbi": {
+    "mau": [9800, 10100, 10500, 10900, 11300, 11800],
+    "models": [
+      {
+        "name": "Clinical Quality & Readmissions",
+        "sitsOn": "Azure Databricks gold tables (confirm)",
+        "owner": "Elena Morales (CDO)"
+      }
+    ]
+  },
+  "opportunities": [
+    {
+      "number": "7-CONTOSO001",
+      "name": "Contoso Health | Clinical Discharge & Care Gap Foundry Agents",
+      "stage": "03 - Solution Envisioning",
+      "foundry": 620000,
+      "fabric": 180000,
+      "databricks": 240000,
+      "total": 1040000,
+      "hostedAgents": 1,
+      "workloads": ["Foundry Models", "Hosted Agents", "Azure AI Search", "Fabric IQ"],
+      "programs": [],
+      "taTagged": false
+    },
+    {
+      "number": "7-CONTOSO002",
+      "name": "Contoso Health | Prior Auth & Payer Denial Automation",
+      "stage": "02 - Discovery",
+      "foundry": 480000,
+      "fabric": 90000,
+      "databricks": 0,
+      "total": 570000,
+      "hostedAgents": 1,
+      "workloads": ["Foundry Models", "Document Intelligence", "PTU Reservations"],
+      "programs": ["AI Apps GBB | Trusted Agents"],
+      "taTagged": true
+    },
+    {
+      "number": "7-CONTOSO003",
+      "name": "Contoso Health | FY27 MACC Renewal & Enterprise AI Expansion",
+      "stage": "02 - Discovery",
+      "foundry": 0,
+      "fabric": 0,
+      "databricks": 0,
+      "total": 14500000,
+      "hostedAgents": 0,
+      "workloads": ["MACC Renewal"],
+      "programs": [],
+      "taTagged": false
+    }
+  ],
+  "workiq": {
+    "since": "2026-09-01",
+    "terms": ["Contoso Health", "Trusted Agents", "Databricks", "Discharge", "Prior Auth", "CISO"],
+    "meetings": [
+      {
+        "title": "Contoso Health CIO & CISO AI Governance Sync",
+        "date": "2026-11-18",
+        "attendees": ["Claire Bennett (CIO)", "Marcus Vance (CISO)", "Elena Morales (CDO)"],
+        "summary": "CISO froze three departmental agent pilots because each used a shared service principal and had no PHI redaction check on tool responses. CIO wants one enterprise trust boundary that works with existing Azure Databricks Unity Catalog gold tables and Power BI executive dashboards.",
+        "relevance": "Directly anchors Acts 1, 2, 4, and 7 and CISO 5-question scorecard."
+      },
+      {
+        "title": "Clinical Operations Care-Gap & Discharge Bottleneck Review",
+        "date": "2026-11-12",
+        "attendees": ["Maya Patel (VP Clinical Ops)", "Dr. Priya Nair (Clinical Quality)"],
+        "summary": "Discharge planners spend 28 minutes per complex patient reconciling Epic discharge orders, Databricks readmission risk scores, payer formulary rules, and home-health scheduling. Leaders want a trusted agent inside Microsoft 365 Copilot and Teams that drafts a cited readiness brief and holds final sign-off for a clinician.",
+        "relevance": "High-impact flagship use case with measurable business outcome and human-in-the-loop gate."
+      }
+    ],
+    "chats": [
+      {
+        "title": "Teams Chat — David Chen (AI Platform Lead) on LangGraph & Genie",
+        "date": "2026-11-21",
+        "from": "David Chen",
+        "summary": "Engineering already built two LangGraph prototypes and a Databricks Genie space for operational analytics. David asked whether they have to rewrite LangGraph to run on Foundry and how to govern MCP servers without duplicating Unity Catalog permissions.",
+        "relevance": "Validates Build Your Way (Act 1 Hosted Agents) and Genie as a governed tool in Foundry Toolbox (Act 2)."
+      }
+    ],
+    "emails": [
+      {
+        "title": "RE: FY27 AI Budget & Token Spend Predictability",
+        "date": "2026-11-19",
+        "from": "Account Executive",
+        "summary": "Procurement flagged unpredictable token bills across GPT-5/GPT-6 pilots and asked about consolidating Foundry, M365 Copilot, and GitHub Copilot commitments ahead of the Q3 FY27 MACC renewal.",
+        "relevance": "Strong signal for Foundry Go Big (PAYGO + SS-CACO + PTU) paired with AI Flex Plan at MACC renewal."
+      }
+    ],
+    "documents": [
+      {
+        "title": "Contoso Health FY27 Digital Clinical Strategy (Shared Notes)",
+        "date": "2026-11-05",
+        "summary": "Top three board priorities: reduce 30-day avoidable readmissions by 15%, shorten prior-authorization turnaround from days to hours, and establish a single enterprise registry for every AI agent across clinical and corporate systems.",
+        "relevance": "Aligns executive sponsor metrics with candidate Trusted Agent use cases."
+      }
+    ]
+  },
+  "customerGoals": [
+    "Reduce 30-day avoidable readmissions and accelerate complex discharge readiness across 14 hospitals",
+    "Unfreeze blocked departmental agent pilots under one CISO-approved trust boundary with Entra Agent ID and PHI guardrails",
+    "Reuse existing Azure Databricks gold tables and Power BI semantic models without copying data or rewriting LangGraph code",
+    "Establish predictable AI spend and unified governance before scaling agents inside Microsoft 365 Copilot and Teams"
+  ],
+  "painPoints": [
+    "Three clinical/ops agent pilots frozen by CISO due to shared service principals and unmonitored tool responses",
+    "Clinicians spend 25–30 minutes reconciling Epic orders, Databricks risk tables, and PDF payer guidelines per patient",
+    "Shadow agents and ad-hoc MCP connectors emerging across hospital departments with no central registry or kill switch",
+    "Unpredictable model token costs and lack of automated quality gates before agent prompt/model updates"
+  ],
+  "walkthrough": {
+    "timeBudgetMinutes": 45
+  },
+  "sources": [
+    {
+      "name": "Work IQ (Teams Meetings, Chats, Mail, Shared Docs)",
+      "what": "Recent account discussions since Sep 2026",
+      "asOf": "2026-11-30"
+    },
+    {
+      "name": "MSX Pipeline & Sales Programs",
+      "what": "3 open opportunities ($1.1M Foundry pipeline + MACC renewal)",
+      "asOf": "2026-11-30"
+    },
+    {
+      "name": "Propensity Usage & ACR Export",
+      "what": "12 months ACR (Databricks, Fabric, Foundry) + M365 Copilot & Power BI",
+      "asOf": "Oct 2026"
+    }
+  ],
+  "gaps": [
+    "Confirm whether Contoso Health is currently on MCA-E or EA for the upcoming FY27 MACC renewal",
+    "Verify which Power BI semantic models sit directly on Databricks gold tables vs. Fabric OneLake"
+  ]
+}

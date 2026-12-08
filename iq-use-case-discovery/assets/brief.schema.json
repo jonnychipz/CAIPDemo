@@ -1,0 +1,498 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "brief.schema.json",
+ "title": "Microsoft IQ discovery brief",
+ "description": "Written by the iq-use-case-discovery skill and read by the iq-experience-builder skill (scaffold.py --brief). Counts and themes only, people as roles; computed fields are written by discovery.py score. Check with: python3 discovery.py check discovery-brief.json",
+ "type": "object",
+ "required": ["kind", "schemaVersion", "label", "run", "organization", "persona", "signals", "patterns", "useCases"],
+ "additionalProperties": false,
+ "properties": {
+  "kind": {"const": "microsoft-iq-discovery-brief"},
+  "schemaVersion": {"const": 1},
+  "label": {"const": "Suggestions drawn from patterns, not measurements"},
+  "run": {
+   "type": "object",
+   "required": ["date", "window", "mode", "consent"],
+   "additionalProperties": false,
+   "properties": {
+    "date": {"$ref": "#/$defs/date"},
+    "window": {
+     "type": "object", "required": ["days", "from", "to"], "additionalProperties": false,
+     "properties": {"days": {"type": "integer", "minimum": 7, "maximum": 180}, "from": {"$ref": "#/$defs/date"}, "to": {"$ref": "#/$defs/date"}}
+    },
+    "mode": {"enum": ["work-iq", "interview", "fixture"], "description": "work-iq: read through Work IQ; interview: what the person told you and pasted; fixture: invented test data"},
+    "host": {"type": "string", "maxLength": 80},
+    "consent": {
+     "type": "object", "required": ["scopeShown", "confirmed", "readOnly", "sources"], "additionalProperties": false,
+     "properties": {
+      "scopeShown": {"const": true},
+      "confirmed": {"type": "boolean"},
+      "by": {"type": "string", "maxLength": 120},
+      "readOnly": {"const": true},
+      "sources": {"type": "array", "minItems": 1, "maxItems": 10, "items": {"type": "string", "maxLength": 120}},
+      "excluded": {"type": "array", "maxItems": 10, "items": {"type": "string", "maxLength": 120}},
+      "files": {"type": "array", "maxItems": 4, "items": {"type": "string", "maxLength": 120}}
+     }
+    },
+    "calls": {
+     "type": "object", "additionalProperties": false,
+     "properties": {"ask": {"$ref": "#/$defs/count"}, "retrieve": {"$ref": "#/$defs/count"}, "fetch": {"$ref": "#/$defs/count"}, "search": {"$ref": "#/$defs/count"}, "callFunction": {"$ref": "#/$defs/count"}, "fabricIQ": {"$ref": "#/$defs/count"}}
+    },
+    "skipped": {
+     "type": "object", "additionalProperties": false,
+     "properties": {"sensitive": {"$ref": "#/$defs/count"}, "unavailable": {"type": "array", "maxItems": 12, "items": {"type": "string", "maxLength": 120}}}
+    },
+    "notes": {"type": "array", "maxItems": 8, "items": {"type": "string", "maxLength": 240}}
+   }
+  },
+  "organization": {
+   "type": "object", "required": ["name", "short", "fictional"], "additionalProperties": false,
+   "properties": {
+    "name": {"type": "string", "minLength": 1, "maxLength": 100},
+    "short": {"type": "string", "minLength": 1, "maxLength": 40},
+    "industry": {"type": "string", "maxLength": 80},
+    "department": {"type": "string", "maxLength": 80},
+    "fictional": {"type": "boolean"}
+   }
+  },
+  "persona": {
+   "type": "object", "required": ["role"], "additionalProperties": false,
+   "description": "The person whose work was discovered, as a role. Never a name.",
+   "properties": {
+    "role": {"$ref": "#/$defs/role"},
+    "team": {"type": "string", "maxLength": 80},
+    "reportsTo": {"$ref": "#/$defs/role"},
+    "focus": {"type": "array", "maxItems": 6, "items": {"type": "string", "maxLength": 120}}
+   }
+  },
+  "signals": {
+   "type": "object", "required": ["mail", "chat", "meetings", "tasks", "documents", "systems"], "additionalProperties": false,
+   "properties": {
+    "mail": {
+     "type": "object", "required": ["clusters"], "additionalProperties": false,
+     "properties": {"sent": {"type": ["integer", "null"], "minimum": 0}, "basis": {"$ref": "#/$defs/basis"}, "clusters": {"type": "array", "maxItems": 20, "items": {"$ref": "#/$defs/messageCluster"}}}
+    },
+    "chat": {
+     "type": "object", "required": ["clusters"], "additionalProperties": false,
+     "properties": {"sent": {"type": ["integer", "null"], "minimum": 0}, "basis": {"$ref": "#/$defs/basis"}, "clusters": {"type": "array", "maxItems": 20, "items": {"$ref": "#/$defs/messageCluster"}}}
+    },
+    "meetings": {
+     "type": "object", "required": ["recurring"], "additionalProperties": false,
+     "properties": {"total": {"type": ["integer", "null"], "minimum": 0}, "basis": {"$ref": "#/$defs/basis"}, "recurring": {"type": "array", "maxItems": 20, "items": {"$ref": "#/$defs/meeting"}}}
+    },
+    "tasks": {
+     "type": "object", "required": ["clusters"], "additionalProperties": false,
+     "properties": {"open": {"type": ["integer", "null"], "minimum": 0}, "done": {"type": ["integer", "null"], "minimum": 0}, "basis": {"$ref": "#/$defs/basis"}, "clusters": {"type": "array", "maxItems": 20, "items": {"$ref": "#/$defs/taskCluster"}}}
+    },
+    "documents": {
+     "type": "object", "required": ["items"], "additionalProperties": false,
+     "properties": {"basis": {"$ref": "#/$defs/basis"}, "items": {"type": "array", "maxItems": 30, "items": {"$ref": "#/$defs/document"}}}
+    },
+    "systems": {"type": "array", "maxItems": 24, "items": {"$ref": "#/$defs/system"}},
+    "semanticModels": {
+     "type": "object", "required": ["items"], "additionalProperties": false,
+     "description": "The Power BI semantic models the person works with and can open, and whether Copilot can answer from them. Names stay in the brief and the report; demos and guides use each model's generic label",
+     "properties": {"basis": {"$ref": "#/$defs/basis"}, "source": {"enum": ["fabric-iq", "copilot", "interview", "fixture"]}, "items": {"type": "array", "maxItems": 12, "items": {"$ref": "#/$defs/semanticModel"}}}
+    },
+    "content": {
+     "type": "object", "required": ["items"], "additionalProperties": false,
+     "description": "The SharePoint sites, libraries, pages and documents the person opens again and again: names, kinds and counts, never links or content. Names stay in the brief and the report; demos and guides use each item's generic label",
+     "properties": {"basis": {"$ref": "#/$defs/basis"}, "source": {"enum": ["item-insights", "copilot", "interview", "fixture"]}, "items": {"type": "array", "maxItems": 16, "items": {"$ref": "#/$defs/contentSource"}}}
+    },
+    "workbooks": {
+     "type": "object", "required": ["items"], "additionalProperties": false,
+     "description": "The Excel workbooks the person rebuilds or edits again and again: paraphrased titles, how often and what they start from, never cell contents",
+     "properties": {"basis": {"$ref": "#/$defs/basis"}, "source": {"enum": ["copilot", "item-insights", "interview", "fixture"]}, "items": {"type": "array", "maxItems": 12, "items": {"$ref": "#/$defs/workbook"}}}
+    },
+    "lookups": {
+     "type": "object", "required": ["items"], "additionalProperties": false,
+     "description": "The questions the person says they look up again and again, in their own nouns: what they said, never what they searched",
+     "properties": {"basis": {"const": "told"}, "items": {"type": "array", "maxItems": 8, "items": {"$ref": "#/$defs/lookup"}}}
+    },
+    "team": {
+     "type": "object", "required": ["optIn", "size", "themes"], "additionalProperties": false,
+     "description": "The team lens, only when a manager turned it on for this run (it is off by default): work themes from the team channel, shared plans and trackers, and requests sent to the manager; never 1:1 meetings, sentiment or performance; each theme involves at least 3 different people and nobody is named",
+     "properties": {
+      "optIn": {"const": true, "description": "The manager turned the team lens on for this run"},
+      "size": {"type": "integer", "minimum": 3, "maximum": 100, "description": "How many people the manager leads"},
+      "basis": {"$ref": "#/$defs/basis"},
+      "heldBack": {"type": "integer", "minimum": 0, "description": "Themes left out because fewer than 3 different people raised them; they are never written"},
+      "themes": {"type": "array", "maxItems": 8, "items": {"$ref": "#/$defs/teamTheme"}}
+     }
+    }
+   }
+  },
+  "patterns": {"type": "array", "minItems": 1, "maxItems": 20, "items": {"$ref": "#/$defs/pattern"}},
+  "useCases": {"type": "array", "minItems": 3, "maxItems": 7, "items": {"$ref": "#/$defs/useCase"}},
+  "skills": {"type": "array", "maxItems": 16, "items": {"$ref": "#/$defs/starterSkill"}, "description": "Starter skills the person could create this week, one to three per use case"},
+  "chosen": {"$ref": "#/$defs/chosen"}
+ },
+ "$defs": {
+  "date": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+  "count": {"type": "integer", "minimum": 0},
+  "basis": {"enum": ["exact", "about", "told", "estimate"], "description": "exact: counted from structured reads; about: from a Copilot summary; told: the person said it; estimate: your labeled estimate"},
+  "cadence": {"enum": ["daily", "weekly", "biweekly", "monthly", "quarterly", "ad-hoc"]},
+  "iq": {"enum": ["work", "fabric", "foundry", "web", "connector", "plugin"]},
+  "role": {"type": "string", "minLength": 1, "maxLength": 60, "description": "A role or team, never a person's name"},
+  "text": {"type": "string", "minLength": 1, "maxLength": 240},
+  "messageCluster": {
+   "type": "object", "required": ["id", "theme", "count", "basis", "cadence"], "additionalProperties": false,
+   "description": "Messages the person sends again and again: a paraphrased theme and a count, never a message",
+   "properties": {
+    "id": {"type": "string", "pattern": "^[mc][0-9]{1,2}$"},
+    "theme": {"type": "string", "minLength": 1, "maxLength": 120},
+    "count": {"$ref": "#/$defs/count"},
+    "basis": {"$ref": "#/$defs/basis"},
+    "cadence": {"$ref": "#/$defs/cadence"},
+    "cue": {"type": "string", "maxLength": 40, "description": "The recurring words, six at most (for example: following up)"},
+    "audience": {"enum": ["internal", "external", "both"]},
+    "attachments": {"$ref": "#/$defs/count"}
+   }
+  },
+  "meeting": {
+   "type": "object", "required": ["id", "purpose", "cadence", "occurrences"], "additionalProperties": false,
+   "properties": {
+    "id": {"type": "string", "pattern": "^e[0-9]{1,2}$"},
+    "purpose": {"type": "string", "minLength": 1, "maxLength": 120},
+    "cadence": {"$ref": "#/$defs/cadence"},
+    "occurrences": {"$ref": "#/$defs/count"},
+    "minutes": {"type": "integer", "minimum": 0, "maximum": 600},
+    "organizer": {"type": "boolean"},
+    "roles": {"type": "array", "maxItems": 8, "items": {"$ref": "#/$defs/role"}}
+   }
+  },
+  "taskCluster": {
+   "type": "object", "required": ["id", "theme", "count"], "additionalProperties": false,
+   "properties": {
+    "id": {"type": "string", "pattern": "^t[0-9]{1,2}$"},
+    "theme": {"type": "string", "minLength": 1, "maxLength": 120},
+    "count": {"$ref": "#/$defs/count"},
+    "basis": {"$ref": "#/$defs/basis"},
+    "source": {"enum": ["planner", "todo", "other"]}
+   }
+  },
+  "document": {
+   "type": "object", "required": ["id", "kind", "title", "level"], "additionalProperties": false,
+   "description": "A document that explains how the work runs: its kind, a paraphrased title and where it lives (a site or library name, never a link)",
+   "properties": {
+    "id": {"type": "string", "pattern": "^d[0-9]{1,2}$"},
+    "kind": {"enum": ["sop", "playbook", "process", "policy", "raci", "template", "tracker", "dashboard", "report", "checklist", "runbook", "other"]},
+    "title": {"type": "string", "minLength": 1, "maxLength": 120},
+    "level": {"enum": ["organization", "department", "team", "personal"]},
+    "location": {"type": "string", "maxLength": 80},
+    "updated": {"type": "string", "pattern": "^(\\d{4}-\\d{2}(-\\d{2})?)?$"},
+    "label": {"type": "string", "maxLength": 40, "description": "The sensitivity label name, when the document has one"}
+   }
+  },
+  "system": {
+   "type": "object", "required": ["id", "name", "category", "status"], "additionalProperties": false,
+   "properties": {
+    "id": {"type": "string", "pattern": "^s[0-9]{1,2}$"},
+    "name": {"type": "string", "minLength": 1, "maxLength": 60},
+    "category": {"enum": ["crm", "erp", "ticketing", "data-platform", "bi", "spreadsheet", "document", "collaboration", "line-of-business", "quality", "supply-chain", "hr", "finance", "analytics", "ai", "other"]},
+    "status": {"enum": ["in-use", "considered", "piloting", "retiring"]},
+    "evidence": {"$ref": "#/$defs/evidence"},
+    "basis": {"$ref": "#/$defs/basis"},
+    "iqPath": {"$ref": "#/$defs/iq", "description": "How agents would reach it: fabric (semantic models, OneLake), foundry (knowledge), work (Microsoft 365), web, connector (a Copilot connector or MCP server), plugin"},
+    "note": {"type": "string", "maxLength": 160}
+   }
+  },
+  "check": {"enum": ["yes", "no", "to-check"], "description": "to-check when a read-only run cannot see it; never guess"},
+  "semanticModel": {
+   "type": "object", "required": ["id", "name", "generic", "copilot"], "additionalProperties": false,
+   "properties": {
+    "id": {"type": "string", "pattern": "^b[0-9]{1,2}$"},
+    "name": {"type": "string", "minLength": 1, "maxLength": 80, "description": "The model's name in Power BI (private: the brief and the report only)"},
+    "generic": {"type": "string", "minLength": 1, "maxLength": 80, "description": "What it is in plain words, for demos and guides (for example: a supplier quality semantic model)"},
+    "workspace": {"type": "string", "maxLength": 80, "description": "Its workspace's name (private)"},
+    "reports": {"$ref": "#/$defs/count", "description": "Reports on this model that the person uses"},
+    "use": {
+     "type": "object", "additionalProperties": false,
+     "properties": {"count": {"$ref": "#/$defs/count"}, "basis": {"$ref": "#/$defs/basis"}, "what": {"type": "string", "maxLength": 160}}
+    },
+    "access": {"enum": ["view", "build", "write", "unknown"]},
+    "endorsement": {"enum": ["certified", "promoted", "none", "unknown"]},
+    "label": {"type": "string", "maxLength": 40, "description": "The sensitivity label name, when it has one"},
+    "copilot": {
+     "type": "object", "required": ["chat", "powerBI", "approved", "prepared"], "additionalProperties": false,
+     "properties": {
+      "chat": {"$ref": "#/$defs/check", "description": "Microsoft 365 Copilot Chat can answer from it (Fabric IQ): the person can view it and Fabric data is available in Microsoft 365 Copilot"},
+      "powerBI": {"$ref": "#/$defs/check", "description": "Copilot in Power BI works on it: its workspace is on a capacity with Copilot turned on"},
+      "approved": {"$ref": "#/$defs/check", "description": "Its owner marked it Approved for Copilot"},
+      "prepared": {"$ref": "#/$defs/check", "description": "Prep data for AI is set up: an AI data schema, AI instructions or verified answers"},
+      "note": {"type": "string", "maxLength": 160},
+      "status": {"enum": ["ready", "needs-prep", "to-check", "not-available"], "description": "Computed by discovery.py score"}
+     }
+    },
+    "roleUse": {"type": "string", "maxLength": 200, "description": "How Copilot over this model could help in the person's role"},
+    "systems": {"type": "array", "maxItems": 6, "items": {"type": "string", "pattern": "^s[0-9]{1,2}$"}}
+   }
+  },
+  "contentSource": {
+   "type": "object", "required": ["id", "kind", "title", "generic", "opened"], "additionalProperties": false,
+   "properties": {
+    "id": {"type": "string", "pattern": "^r[0-9]{1,2}$"},
+    "kind": {"enum": ["site", "library", "page", "news", "list", "folder", "document"]},
+    "title": {"type": "string", "minLength": 1, "maxLength": 120, "description": "The site, library or page name, or a paraphrased document title (private)"},
+    "generic": {"type": "string", "minLength": 1, "maxLength": 80, "description": "What it is in plain words, for demos and guides"},
+    "location": {"type": "string", "maxLength": 80, "description": "The site or library it lives in, never a link (private)"},
+    "level": {"enum": ["organization", "department", "team", "personal"]},
+    "opened": {
+     "type": "object", "required": ["count", "basis"], "additionalProperties": false,
+     "properties": {"count": {"$ref": "#/$defs/count"}, "basis": {"$ref": "#/$defs/basis"}, "unit": {"enum": ["documents", "visits"]}}
+    },
+    "cadence": {"$ref": "#/$defs/cadence"},
+    "lastUsed": {"type": "string", "pattern": "^(\\d{4}-\\d{2}(-\\d{2})?)?$"},
+    "what": {"type": "string", "maxLength": 160, "description": "What the person uses it for"},
+    "iqPath": {"enum": ["foundry", "work"], "description": "foundry: a knowledge source agents cite; work: the person's own files and pages through Work IQ"},
+    "documents": {"type": "array", "maxItems": 8, "items": {"type": "string", "pattern": "^d[0-9]{1,2}$"}},
+    "label": {"type": "string", "maxLength": 40, "description": "The sensitivity label name, when it has one"}
+   }
+  },
+  "workbook": {
+   "type": "object", "required": ["id", "title", "count", "basis", "iqPath"], "additionalProperties": false,
+   "properties": {
+    "id": {"type": "string", "pattern": "^w[0-9]{1,2}$"},
+    "title": {"type": "string", "minLength": 1, "maxLength": 120, "description": "Paraphrased: what the workbook is for, never a file name that names a person"},
+    "count": {"type": "integer", "minimum": 0, "description": "How many times the person rebuilt or edited it in the window"},
+    "basis": {"$ref": "#/$defs/basis"},
+    "cadence": {"$ref": "#/$defs/cadence"},
+    "from": {"type": "string", "maxLength": 80, "description": "What it starts from: an export, another workbook, a report"},
+    "iqPath": {"enum": ["fabric", "work"], "description": "fabric: the data behind it belongs in a semantic model; work: a working file the person reads as themselves"},
+    "patterns": {"type": "array", "maxItems": 4, "items": {"type": "string", "pattern": "^p[0-9]{1,2}$"}, "description": "The patterns it feeds, when the person said so; otherwise the report suggests a link from shared words"}
+   }
+  },
+  "lookup": {
+   "type": "object", "required": ["id", "question", "iq"], "additionalProperties": false,
+   "properties": {
+    "id": {"type": "string", "pattern": "^q[0-9]{1,2}$"},
+    "question": {"type": "string", "minLength": 1, "maxLength": 120, "description": "The question, paraphrased in the person's own nouns"},
+    "cadence": {"$ref": "#/$defs/cadence"},
+    "iq": {"enum": ["work", "fabric", "foundry", "web"], "description": "The IQ that would answer it"},
+    "patterns": {"type": "array", "maxItems": 4, "items": {"type": "string", "pattern": "^p[0-9]{1,2}$"}}
+   }
+  },
+  "teamTheme": {
+   "type": "object", "required": ["id", "kind", "title", "people", "where"], "additionalProperties": false,
+   "properties": {
+    "id": {"type": "string", "pattern": "^g[0-9]{1,2}$"},
+    "kind": {"enum": ["request", "process", "tool"], "description": "Work themes only: a request the team handles, a process it runs, a tool it works in"},
+    "title": {"type": "string", "minLength": 1, "maxLength": 100},
+    "people": {"type": "integer", "minimum": 3, "description": "How many different people raised it: at least 3"},
+    "where": {"type": "array", "minItems": 1, "maxItems": 4, "uniqueItems": true, "items": {"enum": ["team-channel", "shared-plan", "shared-tracker", "requests-to-you"]}, "description": "Where it shows up; never 1:1 meetings or private chats"},
+    "cue": {"type": "string", "maxLength": 40, "description": "The recurring words, six at most"},
+    "detail": {"type": "string", "maxLength": 200},
+    "ask": {"type": "string", "maxLength": 160, "description": "A question the manager could put to the team to check it"},
+    "patterns": {"type": "array", "maxItems": 4, "items": {"type": "string", "pattern": "^p[0-9]{1,2}$"}}
+   }
+  },
+  "starterSkill": {
+   "type": "object", "required": ["id", "useCase", "name", "title", "description", "when", "steps", "output", "where"], "additionalProperties": false,
+   "description": "A skill the person could create this week. Write it in plain words that name the kind of model, library or system, never the tenant's own names: uses carries the ids",
+   "properties": {
+    "id": {"type": "string", "pattern": "^k[0-9]{1,2}$"},
+    "useCase": {"type": "string", "pattern": "^u[0-9]{1,2}$"},
+    "name": {"type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Kebab-case; the skill's folder takes the same name"},
+    "title": {"type": "string", "minLength": 1, "maxLength": 60},
+    "description": {"type": "string", "minLength": 1, "maxLength": 1000, "description": "What it does and when to use it, with the phrases that trigger it: at most 1,000 characters, because publishing a plugin rejects longer descriptions"},
+    "when": {"type": "array", "minItems": 1, "maxItems": 6, "items": {"type": "string", "minLength": 1, "maxLength": 80}},
+    "steps": {"type": "array", "minItems": 2, "maxItems": 8, "items": {"type": "string", "minLength": 1, "maxLength": 200}},
+    "uses": {
+     "type": "object", "additionalProperties": false,
+     "properties": {
+      "iq": {"type": "array", "maxItems": 6, "items": {"$ref": "#/$defs/iq"}},
+      "models": {"type": "array", "maxItems": 4, "items": {"type": "string", "pattern": "^b[0-9]{1,2}$"}},
+      "content": {"type": "array", "maxItems": 6, "items": {"type": "string", "pattern": "^r[0-9]{1,2}$"}},
+      "systems": {"type": "array", "maxItems": 6, "items": {"type": "string", "pattern": "^s[0-9]{1,2}$"}}
+     }
+    },
+    "output": {"type": "string", "minLength": 1, "maxLength": 200},
+    "guardrails": {"type": "array", "maxItems": 4, "items": {"type": "string", "minLength": 1, "maxLength": 120}},
+    "where": {"enum": ["copilot-chat", "cowork", "plugin"], "description": "Where to start it: Microsoft 365 Copilot Chat, Copilot Cowork, or the business plugin"},
+    "stage": {"enum": ["copilot", "agent", "team", "plugin"], "description": "The evolution stage it serves"},
+    "outcomes": {
+     "type": "array", "maxItems": 6, "description": "Ways to improve this skill with Copilot: the report turns each into a prompt that carries the current SKILL.md",
+     "items": {
+      "type": "object", "required": ["label", "goal", "change"], "additionalProperties": false,
+      "properties": {
+       "label": {"type": "string", "minLength": 1, "maxLength": 40},
+       "why": {"type": "string", "maxLength": 80},
+       "goal": {"type": "string", "minLength": 1, "maxLength": 160, "description": "Completes the sentence: improve this skill so that ..."},
+       "change": {"type": "string", "minLength": 1, "maxLength": 300},
+       "icon": {"enum": ["trend", "flag", "report", "globe", "repeat", "chat", "mail", "target", "book", "approve", "calendar", "people", "shield", "search", "clock", "bolt", "sparkle", "grid", "doc", "task", "wrench"]}
+      }
+     }
+    }
+   }
+  },
+  "evidence": {
+   "type": "object", "additionalProperties": false,
+   "properties": {"mail": {"$ref": "#/$defs/count"}, "chat": {"$ref": "#/$defs/count"}, "meetings": {"$ref": "#/$defs/count"}, "tasks": {"$ref": "#/$defs/count"}, "documents": {"$ref": "#/$defs/count"}}
+  },
+  "pattern": {
+   "type": "object", "required": ["id", "kind", "title", "evidence", "basis", "perMonth", "minutesEach", "roles", "iq"], "additionalProperties": false,
+   "properties": {
+    "id": {"type": "string", "pattern": "^p[0-9]{1,2}$"},
+    "kind": {"enum": ["chaser", "status-update", "templated-message", "recurring-request", "approval", "handoff", "recurring-report", "recurring-meeting", "intake", "lookup", "reconciliation", "rework"]},
+    "title": {"type": "string", "minLength": 1, "maxLength": 100},
+    "evidence": {"$ref": "#/$defs/evidence"},
+    "signals": {"type": "array", "maxItems": 12, "items": {"type": "string", "pattern": "^[mcetd][0-9]{1,2}$"}},
+    "basis": {"$ref": "#/$defs/basis"},
+    "perMonth": {"type": "number", "minimum": 0, "maximum": 10000},
+    "minutesEach": {"type": "number", "minimum": 0, "maximum": 600, "description": "Hands-on minutes each time: a labeled estimate"},
+    "roles": {"type": "array", "minItems": 1, "maxItems": 8, "items": {"$ref": "#/$defs/role"}},
+    "systems": {"type": "array", "maxItems": 8, "items": {"type": "string", "pattern": "^s[0-9]{1,2}$"}},
+    "painWords": {"type": "array", "maxItems": 6, "items": {"type": "string", "maxLength": 40}},
+    "iq": {"type": "array", "minItems": 1, "maxItems": 6, "items": {"$ref": "#/$defs/iq"}},
+    "note": {"type": "string", "maxLength": 200},
+    "strength": {"type": "integer", "minimum": 1, "maximum": 5, "description": "Computed by discovery.py score"}
+   }
+  },
+  "rating": {
+   "type": "object", "required": ["value", "why"], "additionalProperties": false,
+   "properties": {"value": {"type": "integer", "minimum": 1, "maximum": 5}, "why": {"type": "string", "minLength": 1, "maxLength": 160}}
+  },
+  "stage": {
+   "type": "object", "required": ["stage", "text"], "additionalProperties": false,
+   "properties": {"stage": {"enum": ["today", "copilot", "agent", "team", "plugin"]}, "text": {"type": "string", "minLength": 1, "maxLength": 240}}
+  },
+  "useCase": {
+   "type": "object", "required": ["id", "name", "oneLine", "patterns", "iq", "shape", "why", "whatChanges", "firstStep", "evolution", "ratings"], "additionalProperties": false,
+   "properties": {
+    "id": {"type": "string", "pattern": "^u[0-9]{1,2}$"},
+    "name": {"type": "string", "minLength": 1, "maxLength": 70},
+    "oneLine": {"type": "string", "minLength": 1, "maxLength": 160},
+    "patterns": {"type": "array", "minItems": 1, "maxItems": 8, "items": {"type": "string", "pattern": "^p[0-9]{1,2}$"}},
+    "systems": {"type": "array", "maxItems": 10, "items": {"type": "string", "pattern": "^s[0-9]{1,2}$"}},
+    "iq": {
+     "type": "object", "additionalProperties": false, "description": "One line per IQ that fits; null or absent when it does not",
+     "properties": {
+      "work": {"type": ["string", "null"], "maxLength": 200}, "fabric": {"type": ["string", "null"], "maxLength": 200},
+      "foundry": {"type": ["string", "null"], "maxLength": 200}, "web": {"type": ["string", "null"], "maxLength": 200},
+      "connectors": {"type": ["string", "null"], "maxLength": 200}, "plugin": {"type": ["string", "null"], "maxLength": 200}
+     }
+    },
+    "shape": {"enum": ["assist", "agent", "team", "improve"], "description": "Where to start: assist in Microsoft 365 Copilot, one agent, a team of agents with a human decision, or improve an agent that exists"},
+    "why": {"type": "string", "minLength": 1, "maxLength": 400},
+    "whatChanges": {"type": "string", "minLength": 1, "maxLength": 300},
+    "firstStep": {"type": "string", "minLength": 1, "maxLength": 200},
+    "evolution": {"type": "array", "minItems": 5, "maxItems": 5, "items": {"$ref": "#/$defs/stage"}},
+    "ratings": {
+     "type": "object", "required": ["data", "approval", "value"], "additionalProperties": false,
+     "properties": {"data": {"$ref": "#/$defs/rating"}, "approval": {"$ref": "#/$defs/rating"}, "value": {"$ref": "#/$defs/rating"}}
+    },
+    "grounding": {
+     "type": "object", "additionalProperties": false, "description": "The semantic models and the content from the person's own work that ground this use case",
+     "properties": {
+      "models": {"type": "array", "maxItems": 4, "items": {"type": "string", "pattern": "^b[0-9]{1,2}$"}},
+      "content": {"type": "array", "maxItems": 6, "items": {"type": "string", "pattern": "^r[0-9]{1,2}$"}},
+      "note": {"type": "string", "maxLength": 200}
+     }
+    },
+    "orchestration": {"enum": ["sequential", "concurrent", "handoff", "group-chat", "magentic"], "description": "How its agents would work together when it scales: one of Microsoft Agent Framework's orchestration patterns"},
+    "factors": {
+     "type": "object", "additionalProperties": false, "description": "Computed by discovery.py score",
+     "properties": {"frequency": {"type": "integer"}, "effort": {"type": "integer"}, "people": {"type": "integer"}, "data": {"type": "integer"}, "approval": {"type": "integer"}, "value": {"type": "integer"}}
+    },
+    "evidenceTotal": {"type": "integer", "minimum": 0},
+    "perMonth": {"type": "number", "minimum": 0},
+    "hoursPerMonth": {"type": "number", "minimum": 0},
+    "score": {"type": "integer", "minimum": 0, "maximum": 100},
+    "rank": {"type": "integer", "minimum": 1}
+   }
+  },
+  "step": {
+   "type": "object", "required": ["step", "who", "systems", "minutes", "elapsed"], "additionalProperties": false,
+   "properties": {
+    "step": {"type": "string", "minLength": 1, "maxLength": 63},
+    "who": {"$ref": "#/$defs/role"},
+    "systems": {"type": "array", "minItems": 1, "maxItems": 5, "items": {"type": "string", "maxLength": 40}},
+    "minutes": {"type": "number", "minimum": 0, "maximum": 600},
+    "elapsed": {"type": "number", "minimum": 0, "maximum": 100000},
+    "handoff": {"type": "boolean"},
+    "pain": {"type": "string", "maxLength": 120}
+   }
+  },
+  "chosen": {
+   "type": "object", "required": ["useCase", "name", "appName", "recordNoun", "why", "process", "volume", "pains", "kpis", "data", "approvals", "humanDecision", "experiences", "lead", "openQuestions"], "additionalProperties": false,
+   "properties": {
+    "useCase": {"type": "string", "pattern": "^u[0-9]{1,2}$"},
+    "name": {"type": "string", "minLength": 1, "maxLength": 70},
+    "appName": {"type": "string", "minLength": 1, "maxLength": 40},
+    "recordNoun": {"type": "string", "minLength": 1, "maxLength": 30},
+    "recordNounPlural": {"type": "string", "maxLength": 32},
+    "why": {"type": "string", "minLength": 1, "maxLength": 400},
+    "alternatives": {"type": "array", "maxItems": 6, "items": {"type": "string", "pattern": "^u[0-9]{1,2}$"}},
+    "audience": {
+     "type": "object", "additionalProperties": false,
+     "properties": {"primary": {"type": "string", "maxLength": 80}, "secondary": {"type": "array", "maxItems": 5, "items": {"type": "string", "maxLength": 80}}, "goal": {"type": "string", "maxLength": 160}}
+    },
+    "process": {
+     "type": "object", "required": ["span", "basis", "today"], "additionalProperties": false,
+     "properties": {
+      "span": {"type": "string", "minLength": 1, "maxLength": 80},
+      "basis": {"const": "estimate"},
+      "today": {"type": "array", "minItems": 5, "maxItems": 9, "items": {"$ref": "#/$defs/step"}}
+     }
+    },
+    "volume": {
+     "type": "object", "required": ["perMonth", "basis"], "additionalProperties": false,
+     "properties": {"perMonth": {"type": "number", "exclusiveMinimum": 0, "maximum": 10000000}, "basis": {"$ref": "#/$defs/basis"}, "note": {"type": "string", "maxLength": 200}}
+    },
+    "pains": {
+     "type": "array", "minItems": 1, "maxItems": 6,
+     "items": {
+      "type": "object", "required": ["text", "evidence"], "additionalProperties": false,
+      "properties": {"text": {"type": "string", "minLength": 1, "maxLength": 160}, "evidence": {"type": "string", "minLength": 1, "maxLength": 120}, "patterns": {"type": "array", "maxItems": 6, "items": {"type": "string", "pattern": "^p[0-9]{1,2}$"}}}
+     }
+    },
+    "kpis": {
+     "type": "array", "minItems": 3, "maxItems": 5,
+     "items": {
+      "type": "object", "required": ["name", "baseline", "target", "owner", "cadence"], "additionalProperties": false,
+      "properties": {"name": {"type": "string", "minLength": 1, "maxLength": 80}, "baseline": {"type": "string", "maxLength": 120}, "target": {"type": "string", "maxLength": 120}, "owner": {"$ref": "#/$defs/role"}, "cadence": {"type": "string", "maxLength": 40}}
+     }
+    },
+    "data": {
+     "type": "object", "additionalProperties": false, "description": "The data each IQ would bring, as names and kinds, never content",
+     "properties": {
+      "work": {"$ref": "#/$defs/textList"}, "fabric": {"$ref": "#/$defs/textList"}, "foundry": {"$ref": "#/$defs/textList"},
+      "web": {"$ref": "#/$defs/textList"}, "connectors": {"$ref": "#/$defs/textList"}
+     }
+    },
+    "approvals": {
+     "type": "array", "minItems": 1, "maxItems": 5,
+     "items": {
+      "type": "object", "required": ["decision", "who"], "additionalProperties": false,
+      "properties": {"decision": {"type": "string", "minLength": 1, "maxLength": 120}, "who": {"$ref": "#/$defs/role"}, "when": {"type": "string", "maxLength": 120}}
+     }
+    },
+    "humanDecision": {"type": "string", "minLength": 1, "maxLength": 200},
+    "experiences": {
+     "type": "array", "minItems": 5, "maxItems": 5,
+     "items": {
+      "type": "object", "required": ["id", "fit", "why"], "additionalProperties": false,
+      "properties": {"id": {"enum": ["console", "copilot", "teams", "website", "voice"]}, "fit": {"enum": ["featured", "optional"]}, "why": {"type": "string", "minLength": 1, "maxLength": 200}}
+     }
+    },
+    "lead": {"enum": ["console", "copilot", "teams", "website", "voice"]},
+    "openQuestions": {"type": "array", "maxItems": 8, "items": {"type": "string", "minLength": 1, "maxLength": 200}},
+    "plugin": {
+     "type": "object", "required": ["name", "process"], "additionalProperties": false,
+     "description": "The business plugin this use case could become",
+     "properties": {
+      "name": {"type": "string", "minLength": 1, "maxLength": 60},
+      "owner": {"$ref": "#/$defs/role"},
+      "process": {"type": "string", "minLength": 1, "maxLength": 300},
+      "guidance": {"type": "array", "maxItems": 4, "items": {"type": "object", "required": ["level", "text"], "additionalProperties": false, "properties": {"level": {"enum": ["Process", "Scenario", "Case type"]}, "text": {"type": "string", "maxLength": 100}}}},
+      "skills": {"type": "array", "maxItems": 6, "items": {"type": "object", "required": ["name", "desc"], "additionalProperties": false, "properties": {"name": {"type": "string", "maxLength": 60}, "desc": {"type": "string", "maxLength": 120}}}},
+      "tools": {"type": "array", "maxItems": 8, "items": {"type": "object", "required": ["name", "access"], "additionalProperties": false, "properties": {"name": {"type": "string", "maxLength": 60}, "iq": {"enum": ["work", "fabric", "foundry", "web", "connector", "action"]}, "access": {"type": "string", "maxLength": 40}}}},
+      "sources": {"type": "array", "maxItems": 8, "items": {"type": "object", "required": ["title"], "additionalProperties": false, "properties": {"title": {"type": "string", "maxLength": 100}, "iq": {"$ref": "#/$defs/iq"}}}},
+      "approvals": {"type": "array", "maxItems": 5, "items": {"type": "string", "maxLength": 60}}
+     }
+    }
+   }
+  },
+  "textList": {"type": "array", "maxItems": 6, "items": {"type": "string", "minLength": 1, "maxLength": 140}}
+ }
+}
